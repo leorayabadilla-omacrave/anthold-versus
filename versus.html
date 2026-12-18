@@ -52,7 +52,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 .deckpg{max-width:1000px;width:100%}
 .deckpg::before,.deckpg::after{display:none}.deckpg .cf{position:sticky;bottom:-16px;z-index:2;margin:0 -20px -16px;padding:10px 20px 12px;background:var(--bone);border-top:2px solid var(--ink)} /* the buttons stay in reach while the cards scroll */
 .cx-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
-.cx-title{display:flex;align-items:center;gap:12px}.cx-title .sig svg{width:44px;height:52px;display:block}.cx-title h1{margin:0;font-size:40px;line-height:1}
+.cx-title{display:flex;align-items:center;gap:12px}.cx-title .sig svg{width:44px;height:52px;display:block}.cx-title h1{margin:0;font-size:40px;line-height:1}.cx-title>div{display:flex;flex-direction:column;gap:6px}
 .cx-load{display:grid;gap:6px;justify-items:end}.cx-load .tag b{color:var(--ink)}
 .slots{display:flex;gap:6px}
 .slot{width:62px;height:76px;display:grid;grid-template-rows:1fr auto;place-items:center;padding:4px;border:2px dashed rgba(23,17,14,.35);border-radius:6px;background:rgba(246,238,211,.6);color:var(--muted);box-shadow:none;cursor:default}
@@ -288,7 +288,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #units .hc .cfill{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,1)*100%);background:var(--ember);opacity:.85}
 #units .hc:not(.poor) .cfill{opacity:0}
 #units .hc:disabled{opacity:1;cursor:not-allowed}#units .hc.poor img{filter:saturate(.55)}
-#units .hc.busy::after{content:"Queue full";position:absolute;right:8px;bottom:6px;font:700 10px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--ember-d)}
+#units .hc.busy::after{content:attr(data-busy);position:absolute;right:8px;bottom:6px;font:700 10px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--ember-d)}
 #units .hc.full::after{content:none;position:absolute;right:8px;bottom:6px;font:700 10px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--ember-d)}
 #units .hc.merge{border-color:#b07d0a;box-shadow:0 0 0 2px #e2b33c,3px 3px 0 var(--ink)}
 #units .hc .cmerge{position:absolute;right:-6px;top:-10px;padding:2px 7px;border-radius:9px;background:#e2b33c;color:var(--ink);font:700 10px var(--body);text-transform:uppercase;letter-spacing:.05em;box-shadow:1px 1px 0 var(--ink)}
@@ -575,11 +575,11 @@ const CLASSES={
   ants:{name:"Ants",color:"#AB5236",pro:"Cheapest army; crowds of ants climb into ladders to reach flyers",con:"Every ant is fragile",perk:"Swarm: +4% damage for each ally ant nearby (up to +40%). Living ladder: each nearby ant adds a rung of reach toward flyers",species:["worker","fire","leafcutter","army","wingedant","bullet"],base:"mound"},
   beetles:{name:"Beetles",color:"#3a6b4f",pro:"Armor shrugs off small hits",con:"Slow and expensive",perk:"Armor: each armor point blocks 12% of every hit, up to half. Hard shells also halve poison and venom",species:["ladybug","bombardier","stag","rhino","dung"],base:"log"},
   butterflies:{name:"Butterflies",color:"#d9822b",pro:"Everything flies over the walkers",con:"Fragile, and wind throws them around",perk:"Flight: walkers that fight up close can't touch them",species:["monarch","swallowtail","morpho","hawkmoth","atlas"],base:"flower"},
-  flies:{name:"Flies",color:"#5a6a7a",pro:"Fastest army, all flying",con:"Every fly lives only 25 seconds",perk:"Short lives: flies expire on their own",species:["fruitfly","housefly","horsefly","botfly","robberfly"],base:"heap"},
+  flies:{name:"Flies",color:"#5a6a7a",pro:"Fastest army, all flying",con:"Every fly lives only 60 seconds",perk:"Short lives: flies expire on their own",species:["fruitfly","housefly","horsefly","botfly","robberfly"],base:"heap"},
   crickets:{name:"Crickets",color:"#6b8e23",pro:"Leaps, tunnels and battle songs",con:"Only reach flyers by pouncing, every few seconds",perk:"Song: field crickets speed up their allies' attacks. Pounce: any cricket leaps up at a flyer overhead",species:["camel","field","katydid","mole","weta"],base:"burrow"},
   scorpions:{name:"Scorpions",color:"#7a4a2a",pro:"The deadliest single units",con:"Very expensive and slow to hatch",perk:"Predators: few in number, each one counts",species:["pseudo","bark","vinegaroon","deathstalker","emperor"],base:"rock"},
-  bees:{name:"Bees",color:"#e0a020",pro:"A rich hive: more food, healing, deadly stings",con:"A honeybee dies after it stings",perk:"Hive: +15% food income",species:["honeybee","killer","forager","carpenter","bumble"],base:"hive"},
-  termites:{name:"Termites",color:"#c9a27a",pro:"Build walls, and the nest repairs itself",con:"The slowest army",perk:"Builders: the nest regrows 1 health a second",species:["alate","tworker","nasute","kamikaze","major"],base:"spire"},
+  bees:{name:"Bees",color:"#e0a020",pro:"A rich hive: more food, healing, deadly stings",con:"A honeybee dies after it stings",perk:"Hive: +8% food income",species:["honeybee","killer","forager","carpenter","bumble"],base:"hive"},
+  termites:{name:"Termites",color:"#c9a27a",pro:"Build walls, and the nest repairs itself",con:"The slowest army",perk:"Builders: the nest regrows 0.6 health a second until overtime",species:["alate","tworker","nasute","kamikaze","major"],base:"spire"},
 };
 // speed is px per frame; rate is attacks per second; range is reach in px (over 40 means it shoots)
 const SP={
@@ -769,12 +769,13 @@ function dealHand(p,slots){ // the first freed slot takes the Next card; any oth
   p.next=dealCard(p,p.hand);}
 function refreshHand(team){ // redeal all 3 choices for a little food, on a short cooldown
   const p=M.pl[team];if(!R||R.over||R.count>0||!p.hand||p.food<KC.reroll||(p.rerollT||0)>R.t)return false;
+  if(NET.role==="g"){if(team===0)netOrder(["r"]);return false;}
   p.food-=KC.reroll;p.rerollT=R.t+KC.rerollCd;p.next=null;dealHand(p,[0,1,2]);sfx("hatch",{x:R.bases[team].x,team});if(team===0)renderHand();return true;}
 const knightElix=id=>Math.max(2,Math.min(8,Math.round(SP[id].cost/10)));
 function cardCost(team,c){return c.startsWith("dis:")?DIS_ELIX[c.slice(4)]:knightElix(c);}
 const mergeN=(hand,i)=>SP[hand[i]]?hand.filter(c=>c===hand[i]).length:1;
 const playCost=(team,i,merge=true)=>{const p=M.pl[team],n=merge?mergeN(p.hand,i):1;return cardCost(team,p.hand[i])+(n-1);};
-const elixRate=i=>KC.elix.base*(R.ot?2:1)*(M.pl[i].m?M.pl[i].m.food:1); // a flat food rate (no workers); overtime doubles it
+const elixRate=i=>KC.elix.base*(R.ot?2:1)*(M.pl[i].m?M.pl[i].m.food*M.pl[i].m.inc/6:1); // m.inc is 6 with no perks // a flat food rate (no workers); overtime doubles it
 function cardInfo(cls,c){
   if(c.startsWith("dis:")){const k=c.slice(4);return{name:DIS[k].name,img:DIS_ART[k],pix:0,tag:"disaster",stats:"Disaster · hits the whole field",role:"Disaster",chips:disChips(DIS[k].desc),desc:DIS[k].desc.replace(/\s*1 s warning first\.?/,""),title:DIS[k].desc};}
   const sp=SP[c],m=M&&M.pl&&M.pl[0]&&M.pl[0].cls===cls?mods(M.pl[0]):{hp:1,dmg:1},role={w:"walker",f:"flyer",r:"ranged"}[roleOf(sp)];
@@ -786,11 +787,13 @@ const disChips=d=>{const g=(re,ic,t,f)=>{const m=re.exec(d);return m?`<i title="
   return g(/(\d+) damage/,"⚔","Damage",v=>v)+g(/for (\d+) s/,"⏱","Lasts",v=>v+" s")+g(/Nest: (\d+)%/,"⌂","Damage to the nest",v=>v+"%")+`<i title="It warns for 1 second before it strikes"><span>⚠</span>1 s</i>`;};
 const airShort=sp=>sp.air||sp.fly?"yes":sp.cls==="ants"?"ladder":sp.cls==="crickets"?"pounce":(sp.reach||0)>=40?"low":sp.cls==="termites"?"wall":"no"; // short anti-air word for the card; the tooltip has the full sentence
 function playCard(team,i,merge=true){ // play the i-th choice; with merge, matching knights play as one (the bot always merges, you choose); every slot used is dealt again
-  const p=M.pl[team],c=p.hand&&p.hand[i];if(!c||!R||R.over||R.count>0||NET.role==="g")return false;
-  const cost=playCost(team,i,merge),n=merge?mergeN(p.hand,i):1;if(p.food<cost)return false;
+  const p=M.pl[team],c=p.hand&&p.hand[i];if(!c||!R||R.over||R.count>0)return false;
+  if(NET.role==="g"){if(team!==0||p.lockT&&R.t<p.lockT[i])return false;p.lockT=p.lockT||[0,0,0];p.lockT[i]=R.t+.25;netOrder(["p",i,merge?1:0]);return true;} // online guest: the host plays it from its copy of this hand
+  if(p.lockT&&R.t<p.lockT[i])return false;const say=team===0&&!p.auto?toast:()=>{};
+  const cost=playCost(team,i,merge),n=merge?mergeN(p.hand,i):1;if(p.food<cost){say(`Not enough food: ${cost} needed`);return false;}
   if(c.startsWith("dis:")){const k=c.slice(4);p.dis[k]=1;R.disCd[team][k]=0;if(!cast(team,k))return false;}
-  else{if(capFull(team,c,n))return false;for(const u of spawn(team,c)){u.star=n;if(n>1){u.maxHp*=1+KC.merge*(n-1);u.hp=u.maxHp;}}if(n>1&&team===0)toast(`${SP[c].name} ×${n}: merged into one stronger knight`);}
-  p.food-=cost;if(c.startsWith("dis:"))p.disLock=R.t+KC.disLock;dealHand(p,p.hand.map((x,j)=>j===i||n>1&&x===c?j:-1).filter(j=>j>=0));sfx("hatch",{x:R.bases[team].x,team});
+  else{if(capFull(team,c,n)){say("Your army is full: wait for a knight to fall");return false;}for(const u of spawn(team,c)){u.star=n;if(n>1){u.maxHp*=1+KC.merge*(n-1);u.hp=u.maxHp;}}if(n>1&&team===0)toast(`${SP[c].name} ×${n}: merged into one stronger knight`);}
+  p.food-=cost;if(c.startsWith("dis:"))p.disLock=R.t+KC.disLock;{const dealt=p.hand.map((x,j)=>j===i||n>1&&x===c?j:-1).filter(j=>j>=0);dealHand(p,dealt);p.lockT=p.lockT||[0,0,0];for(const j of dealt)p.lockT[j]=R.t+.25;}sfx("hatch",{x:R.bases[team].x,team});
   if(team===0)renderHand();return true;}
 
 // ======================= boost cards: the collection =======================
@@ -813,9 +816,10 @@ const BOOSTS=[ // [id, name, rarity, class or null, {stat:value}]
 ].map(([id,name,rar,cls,fx])=>({id,name,rar,cls,fx}));
 const BOOST={};for(const b of BOOSTS)BOOST[b.id]=b;
 const boostText=b=>Object.entries(b.fx).map(([k,v])=>`+${Math.round(v*100)}% ${STAT[k][1]}`).join(", ");
-function collection(){ // what you own: {id:{lv,copies}}. For testing every card is owned.
-  let c={};try{c=JSON.parse(localStorage.getItem("anthold-collection"))||{};}catch(e){}
-  for(const b of BOOSTS)c[b.id]=c[b.id]||{lv:1,copies:0};return c;}
+let COLL=null;
+function collection(){ // what you own: {id:{lv,copies}}. For testing every card is owned. Read once: nothing writes it during play
+  if(COLL)return COLL;let c={};try{c=JSON.parse(localStorage.getItem("anthold-collection"))||{};}catch(e){}
+  for(const b of BOOSTS)c[b.id]=c[b.id]||{lv:1,copies:0};return COLL=c;}
 const boostsFor=cls=>BOOSTS.filter(b=>!b.cls||b.cls===cls);
 function loadLoadout(cls){try{const d=JSON.parse(localStorage.getItem("anthold-loadout-"+cls));if(Array.isArray(d))return d.filter(id=>BOOST[id]&&(!BOOST[id].cls||BOOST[id].cls===cls)).slice(0,KC.loadout);}catch(e){}
   return["jelly","edge","march"];}
@@ -825,14 +829,16 @@ function setOrder(team,k){if(!R||!(k==="advance"||k==="hold"))return;R.order[tea
 // ======================= match state =======================
 let M=null,R=null,state="menu",aim=null,paused=false;
 const mkPlayer=(cls,team)=>({cls,team,ups:{},dis:{},food:40,cds:{},bot:team===1,pts:0,tac:{},tacLv:{},free:0});
-function mods(p){ // class perks plus whatever power-ups this player has drafted
+function mods(p){ // class perks plus whatever power-ups this player has drafted; worked out once per tick in a match
+  if(state==="play"&&R&&p.m&&p.mT===R.t)return p.m;
   const m={hp:1,dmg:1,inc:6,cd:1,cost:1,baseHp:1300,guard:.4,guardRate:1,guardR:170,speed:1,armor:0,regen:p.cls==="termites"?.6:0,venom:0,immune:0,hardy:1,maxlife:0,flag:{}};
   for(const k in p.ups){const fx=UPS[k].fx,lv=p.ups[k]||1;for(const a in fx){if(a==="flag")m.flag[fx.flag]=1;else if(!UP_SCALE.includes(a))m[a]+=fx[a];else if(a==="cd"||a==="cost")m[a]*=Math.pow(fx[a],lv);else m[a]+=fx[a]*lv;}}
   if(p.tac){m.speed+=.2*(p.tac.march||0);m.inc+=1.5*(p.tac.patch||0);m.baseHp+=250*(p.tac.wall||0);} // tactic values are their level
   m.rate=1;m.food=1;m.nest=1;
   if(p.boosts){const col=p.bot?null:collection();for(const id of p.boosts){const b=BOOST[id];if(!b||b.cls&&b.cls!==p.cls)continue;const lv=col?col[id].lv:1;for(const k in b.fx)m[k]+=b.fx[k]*(1+.25*(lv-1));}} // boost cards
-  if(p.cls==="bees")m.inc*=1.15;
+  if(p.cls==="bees")m.inc*=1.08; // tuned by simulation: +15% made bees win 71%
   if(p.cls==="flies")m.cost*=1.12;if(p.cls==="scorpions")m.cost*=.88; // class balance: flies a little dearer, scorpions a little cheaper
+  if(state==="play"&&R){p.m=m;p.mT=R.t;}
   return m;
 }
 const has=(team,flag)=>!!mods(M.pl[team]).flag[flag];
@@ -859,7 +865,7 @@ function startRound(preview){
      disCd:[{},{}],botT:0,callT:[15,15],winner:-1,count:3,fightT:0,hits:[],rally:[0,0],waves:[],stand:[0,0],frenzy:[0,0],wv:[],front:WW/2,mark:0,tac:["charge","charge"],clashT:1e9,clashN:0,clash:null,order:["advance","advance"],waveT:KC.wave.first};
   M.pl[0].auto=autoOn&&NET.role!=="g";if(NET.role==="g"&&autoOn)setTimeout(()=>netOrder(["a",1]),500);
   M.pl.forEach((p,i)=>{p.food=KC.elix.start;p.cds={};p.free=0;p.ups={};p.dis={};p.tac={};
-    if(!p.boosts)p.boosts=i===0&&!p.bot?loadLoadout(p.cls):randomLoadout(p.cls);p.hand=[null,null,null];p.next=null;p.disLock=0;p.rerollT=0;dealHand(p,[0,1,2]);});
+    if(!p.boosts)p.boosts=i===0&&!p.bot?loadLoadout(p.cls):randomLoadout(p.cls).slice(0,i&&M.pl[0].boosts?M.pl[0].boosts.length:KC.loadout);p.hand=[null,null,null];p.next=null;p.disLock=0;p.rerollT=0;dealHand(p,[0,1,2]);});
   R.bases.forEach((b,i)=>{b.max=b.hp=KC.nest*mods(M.pl[i]).nest;});
   for(const p of M.pl)p.workers=0;
   baked=null;show(null);renderDock();state="play";paused=false;aim=null;
@@ -953,7 +959,7 @@ function spawn(team,id,x){
   for(let k=0;k<n;k++){
     let ux=x??(R.bases[team].x+dir*(36+Math.random()*16));
     const hp=sp.hp*m.hp*(id==="maggot"&&m.flag.pit?2:1);
-    const u={id:++R.nid,team,sp,dir,x:ux+k*dir*8,y:0,hp,maxHp:hp,cd:Math.random()*.4,st:{},life:sp.life?sp.life+m.maxlife:0,shield:sp.shield?sp.shield+(m.flag.leaf?3:0):0,kills:0,chargeT:0,born:R.t,
+    const u={id:++R.nid,team,sp,dir,x:ux+k*dir*8,y:0,hp,maxHp:hp,cd:Math.random()*.4,st:{},life:(sp.life||(sp.cls==="flies"?60:0))?(sp.life||60)+m.maxlife:0,shield:sp.shield?sp.shield+(m.flag.leaf?3:0):0,kills:0,chargeT:0,born:R.t,
       alt:0,baseAlt:0,flyT:0,restT:0,dive:0,diveAlt:0,pounceCd:0,ladder:0,climb:0,hopH:40,onWall:false,under:!!sp.burrow,charged:false,built:false,leapCd:0,cocoon:0,revived:false,shred:0,flash:0,dead:false,bob:Math.random()*6,home:sp.forage?R.bases[team].x+dir*(20+Math.random()*40):0,muster:false};
     if(u.muster&&(u.x-musterX(team))*dir>40)u.muster=false; // an ambush that lands at the front joins the fight
     if(DEPLOY[sp.cls].pupa&&id!=="maggot"&&!sp.bug&&(sp.cost>=30||sp.fly)){u.pupa=DEPLOY[sp.cls].pupa;} // beetles pupate, butterflies chrysalis
@@ -1117,7 +1123,7 @@ function stepUnits(){
     if(u.chargeT>0)u.chargeT-=DT;
     if(u.dead)continue;
     if(u.flash>0)u.flash--;
-    if(u.sp.life&&!u.worker&&(u.life-=DT)<=0){die(u,null);continue;} // workers never age out
+    if(u.life&&!u.worker&&(u.life-=DT)<=0){die(u,null);continue;} // workers never age out
     if(u.cocoon>0){if((u.cocoon-=DT)<=0){u.hp=u.maxHp*.5;}continue;}
     if(u.pupa>0){u.pupa-=DT;continue;} // still pupating at the nest
     if(u.sp.fly&&!u.sp.forage){ // flyers tire: they land to rest, and dive to bite
@@ -1442,16 +1448,16 @@ function update(){
   cosmetics();for(const u of R.units){if(u.kbv)u.kbv*=.78;if(u.toss>0)u.toss--;}
   if(R.shakeT>0)R.shakeT--;
   if(R.t>KC.ot&&!R.ot){R.ot=1;R.shakeT=30;say(-1,"Overtime! Food income doubled");}
-  if(R.t>KC.round){if(!R.fin){R.fin=1;say(-1,"The nests are crumbling!");}const k=8+(R.t-KC.round)*.4;for(let i=0;i<2;i++)hurtBase(i,k*DT,"ot");} // last resort: both nests crumble faster and faster
-  if(R.t>360&&!R.over)endRound(R.bases[0].hp/R.bases[0].max>=R.bases[1].hp/R.bases[1].max?0:1);
+  if(R.t>KC.round){if(!R.fin){R.fin=1;say(-1,"The nests are crumbling!");}const k=8+(R.t-KC.round)*.4,h=R.bases.map(b=>b.hp-k*DT);if(h[0]<=0&&h[1]<=0){R.bases.forEach(b=>b.hp=0);endRound(h[0]===h[1]?-1:h[0]>h[1]?0:1);}else for(let i=0;i<2;i++)hurtBase(i,k*DT,"ot");} // last resort: both nests crumble faster and faster
+  if(R.t>360&&!R.over){const a=R.bases[0].hp/R.bases[0].max,b=R.bases[1].hp/R.bases[1].max;endRound(a===b?-1:a>b?0:1);}
 }
 function endRound(w){
-  if(R.over)return;R.over=true;R.winner=w;sfx(w===0?"win":"lose");M.score[w]++;M.lastWinner=w;
+  if(R.over)return;R.over=true;R.winner=w;sfx(w===0?"win":"lose");if(w>=0)M.score[w]++;M.lastWinner=w;
   state="rend";
   const done=true,pn=CLASSES[M.pl[0].cls].name,en=CLASSES[M.pl[1].cls].name;
   $("rTag").textContent=`${Math.floor(R.t/60)}:${String(Math.floor(R.t%60)).padStart(2,"0")} of battle`;
-  $("rTitle").textContent=done?(w===0?"Your colony wins the war!":"Your colony has fallen"):(w===0?"Round won!":"Round lost");
-  $("rText").textContent=done?(w===0?`You broke the ${en}' nest.`:`The ${en} broke your nest.`)
+  $("rTitle").textContent=w<0?"A draw":done?(w===0?"Your colony wins the war!":"Your colony has fallen"):(w===0?"Round won!":"Round lost");
+  $("rText").textContent=w<0?"Both nests fell in the same moment.":done?(w===0?`You broke the ${en}' nest.`:`The ${en} broke your nest.`)
     :"";
   $("rGo").textContent=done?"Back to the menu":"Next round";
   $("rGo").onclick=done?menu:()=>{M.round++;draftScreen();};
@@ -2613,22 +2619,23 @@ function deckScreen(){ // the collection: your boost cards as trading cards; pic
   $("dkGo").onclick=()=>{saveLoadout(cls,load);newMatch(cls,pickDiff);M.pl[0].boosts=[...load];startRound();};
   show("draft");}
 function renderOrder(){const a=R&&R.order[0]==="advance";for(const[id,on]of[["ordAdv",a],["ordHold",!a]]){const el=$(id);if(el){el.setAttribute("aria-pressed",on);el.classList.toggle("on",on);}}}
+// HUD writes only touch the page when a value changes, so an idle frame costs no style recalculation
+const setT=(e,v)=>{v=String(v);if(e.textContent!==v)e.textContent=v;},setS=(e,k,v)=>{v=String(v);if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v);},setD=(e,v)=>{if(e.dataset.w!==v)e.dataset.w=v;};
 function hud(){
   if(!R||state!=="play"&&state!=="draft")return; // the score strip stays current behind the council pop-up
   const p=M.pl[0],m=mods(p);
   if(hud.cls!==p.cls+M.pl[1].cls){hud.cls=p.cls+M.pl[1].cls;$("pName").innerHTML=`<span class="sig">${sigilSVG(p.cls,22)}</span>${CLASSES[p.cls].name}`;$("eName").innerHTML=`${CLASSES[M.pl[1].cls].name}<span class="sig">${sigilSVG(M.pl[1].cls,22)}</span>`;}
-  $("pHp").style.width=R.bases[0].hp/R.bases[0].max*100+"%";$("eHp").style.width=R.bases[1].hp/R.bases[1].max*100+"%";
-  $("pHpN").textContent=Math.ceil(R.bases[0].hp);$("eHpN").textContent=Math.ceil(R.bases[1].hp);
-  {const left=Math.max(0,KC.round-R.t);$("rnd").textContent=R.t>KC.round?"The nests are crumbling":`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,"0")}${R.ot?" · overtime":""}`;$("pips").innerHTML="";}
-  $("food").textContent=Math.floor(p.food);$("inc").textContent=`+${elixRate(0).toFixed(1)}/s`;$("eBar").style.width=p.food/KC.elix.max*100+"%";$("dock").style.setProperty("--food",(p.food/KC.elix.max*100).toFixed(1)+"%");document.querySelector("#dock .food").classList.toggle("max",p.food>=KC.elix.max-.01); // the food panel fills like a meter
+  setS($("pHp"),"width",R.bases[0].hp/R.bases[0].max*100+"%");setS($("eHp"),"width",R.bases[1].hp/R.bases[1].max*100+"%");
+  setT($("pHpN"),Math.ceil(R.bases[0].hp));setT($("eHpN"),Math.ceil(R.bases[1].hp));
+  {const left=Math.max(0,KC.round-R.t);setT($("rnd"),R.t>KC.round?"The nests are crumbling":`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,"0")}${R.ot?" · overtime":""}`);{const pp=$("pips");if(pp.firstChild)pp.innerHTML="";}}
+  setT($("food"),Math.floor(p.food));setT($("inc"),`+${elixRate(0).toFixed(1)}/s`);setS($("eBar"),"width",p.food/KC.elix.max*100+"%");setS($("dock"),"--food",(p.food/KC.elix.max*100).toFixed(1)+"%");document.querySelector("#dock .food").classList.toggle("max",p.food>=KC.elix.max-.01); // the food panel fills like a meter
   {const n=Math.ceil(armyLoad(0)-.01),box=$("clashBox");box.classList.toggle("near",n>=KC.cap-2); // only shown near the cap
-   $("ordT").textContent=n>=KC.cap?"Army full":"Army almost full";$("ordF").textContent=`${n} of ${KC.cap} slots`;}
-  {const rb=$("hRe");if(rb){const left=Math.max(0,(p.rerollT||0)-R.t);rb.disabled=left>0||p.food<KC.reroll;rb.style.setProperty("--p",(1-left/KC.rerollCd).toFixed(3));rb.classList.toggle("poor",left>0);}}
-  if(p.hand)p.hand.forEach((c,i)=>{const el=$("h_"+i);if(!el)return;const cost=playCost(0,i,false),full=!!SP[c]&&capFull(0,c,1),busy=!disReady(0,c);{const mb=el.querySelector(".cmerge");if(mb)mb.classList.toggle("poor",p.food<playCost(0,i,true)||capFull(0,c,mergeN(p.hand,i)));}el.disabled=p.food<cost||full||busy;el.classList.toggle("busy",busy);
-    el.querySelector(".ec").textContent=cost;el.querySelector(".ccost").dataset.w=p.food<cost?Math.ceil((cost-p.food)/elixRate(0))+"s":""; /* how long until you can afford it */el.style.setProperty("--p",Math.min(1,p.food/cost).toFixed(3));el.classList.toggle("poor",p.food<cost);el.classList.toggle("full",full);});
-  if(0){const sb=$("standBtn"),v=R.stand[0],fz=R.frenzy[0]>0;sb.disabled=v<1||R.count>0;sb.classList.toggle("fz",fz&&v<1);sb.style.setProperty("--v",Math.round((fz&&v<1?R.frenzy[0]/STAND.frenzy:v)*100)+"%");const nb=R.bases[0];$("standTxt").textContent=v>=1?"Call the Swarm!":fz?`Frenzy ${Math.ceil(R.frenzy[0])}s`:!nb["ls0.65"]?"at 65% nest":!nb["ls0.3"]?"at 30% nest":"spent";$("fzEdge").style.opacity=frK(0).toFixed(2);}
+   setT($("ordT"),n>=KC.cap?"Army full":"Army almost full");setT($("ordF"),`${n} of ${KC.cap} slots`);}
+  {const rb=$("hRe");if(rb){const left=Math.max(0,(p.rerollT||0)-R.t);rb.disabled=left>0||p.food<KC.reroll;setS(rb,"--p",(1-left/KC.rerollCd).toFixed(3));rb.classList.toggle("poor",left>0);}}
+  if(p.hand)p.hand.forEach((c,i)=>{const el=$("h_"+i);if(!el)return;const cost=playCost(0,i,false),full=!!SP[c]&&capFull(0,c,1),busy=!disReady(0,c);{const mb=el.querySelector(".cmerge");if(mb)mb.classList.toggle("poor",p.food<playCost(0,i,true)||capFull(0,c,mergeN(p.hand,i)));}el.disabled=p.food<cost||full||busy;el.classList.toggle("busy",busy);if(busy){const why=R.count>0?"Get ready":disEngine().queue.length>=2?"Queue full":"Recharging";if(el.dataset.busy!==why)el.dataset.busy=why;}
+    setT(el.querySelector(".ec"),cost);setD(el.querySelector(".ccost"),p.food<cost?Math.ceil((cost-p.food)/elixRate(0))+"s":""); /* how long until you can afford it */setS(el,"--p",Math.min(1,p.food/cost).toFixed(3));el.classList.toggle("poor",p.food<cost);el.classList.toggle("full",full);});
   for(const k in p.dis){const el=$("d_"+k);if(!el)continue;const c=Math.max(0,R.disCd[0][k]||0),n=p.dis[k],rg=regenOf(p,k),left=disLeft(0,k);el.disabled=left<1;el.className="card dis"+(aim&&aim.type===k?" on":"");
-    el.querySelector("em").textContent=left>0?(n>1?left+"× ready":"ready"):Math.ceil(c-(n-1)*rg)+"s";el.querySelector(".cd").style.width=c>0?((c-1e-6)%rg/rg*100)+"%":"0";}
+    setT(el.querySelector("em"),left>0?(n>1?left+"× ready":"ready"):Math.ceil(c-(n-1)*rg)+"s");setS(el.querySelector(".cd"),"width",c>0?((c-1e-6)%rg/rg*100)+"%":"0");}
 }
 const reachText=sp=>sp.air||sp.fly?"Hits flyers.":sp.cls==="ants"?"Climbs into ant ladders to reach flyers.":sp.cls==="crickets"?"Pounces at flyers overhead.":(sp.reach||0)>=60?"Reaches low flyers.":(sp.reach||0)>=40?"Reaches very low flyers.":sp.cls==="termites"?"Reaches flyers from atop a mound wall, or when they land.":"Reaches flyers only when they dive or land.";
 let pickCls=null,pickDiff="normal";
@@ -2649,7 +2656,7 @@ function menu(){
     b.setAttribute("aria-pressed",pickCls===k);b.onclick=()=>{pickCls=k;menu();};b.ondblclick=()=>{pickCls=k;deckScreen();};box.appendChild(b);}
   {const c=CLASSES[pickCls],el=$("clsSum");el.innerHTML=c?`<span class="pro">+ ${c.pro}</span><span class="con">− ${c.con}</span><button id="sumDos">Units and relics →</button>`:`<span class="hint">Tap a colony to pick it. Double-tap to pick and start.</span>`;if(c)$("sumDos").onclick=()=>dossier(pickCls);}
   $("clsInfo").hidden=true;
-  const db=$("diffs");db.innerHTML="";for(const[k,L]of Object.entries(BOT_LEVELS)){const b=document.createElement("button");b.textContent=L.name;b.className=pickDiff===k?"on":"";b.onclick=()=>{pickDiff=k;menu();};db.appendChild(b);}
+  const db=$("diffs");db.innerHTML="";for(const[k,L]of Object.entries(BOT_LEVELS)){const b=document.createElement("button");b.textContent=L.name;b.title=L.inc===1?"The bot gets the same food as you":`The bot gets ${Math.round(Math.abs(L.inc-1)*100)}% ${L.inc>1?"more":"less"} food than you`;b.setAttribute("aria-label",`${L.name}. ${b.title}`);b.className=pickDiff===k?"on":"";b.onclick=()=>{pickDiff=k;menu();};db.appendChild(b);}
   $("startMatch").disabled=!pickCls;$("startMatch").onclick=()=>deckScreen();
   show("menu");if(!menuAnim.on){menuAnim.on=1;requestAnimationFrame(menuAnim);}
 }
@@ -3263,13 +3270,16 @@ function menuAnim(now){ // every visible canvas on the menu: species march, flut
 }
 function goLandscape(){if(!matchMedia("(pointer:coarse)").matches||document.fullscreenElement)return;const el=document.documentElement;
   try{const p=el.requestFullscreen?el.requestFullscreen({navigationUI:"hide"}):null;if(p)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape")).catch(()=>{}).then(resize);}catch(e){}}
+const DRAFT_HTML=$("draft").innerHTML;
 function draftScreen(){
+  if(!$("dGo"))$("draft").innerHTML=DRAFT_HTML;
   if(M.round===1)goLandscape();
   startRound(true);state="draft"; // lay out the coming battlefield behind the council
  const p=M.pl[0],bought=M.online?null:botDraft(M.pl[1]);councilPoints(p);
   let o=councilOffer(p),rerolls=0;const cart={u:new Set(),d:new Set(),t:new Set()};
   const spent=()=>[...cart.u].reduce((n,k)=>n+UP_COST[k],0)+[...cart.d].reduce((n,k)=>n+DIS_COST[k],0)+[...cart.t].reduce((n,k)=>n+TACTICS[k].cost,0);
-  $("dTag").textContent=`Round ${M.round} of 3 · ${M.score[0]} to ${M.score[1]} · ${MAPS[(M.round-1)%MAPS.length].name}`;
+  $("dTag").textContent=MAPS[(M.round-1)%MAPS.length].name;
+  {const on=!M.online;document.querySelector("#draft .cols").hidden=!on;document.querySelector("#draft .pts").hidden=!on;$("dRe").hidden=!on;}
   $("dTitle").textContent=M.round===1?`${CLASSES[p.cls].name} versus ${CLASSES[M.pl[1].cls].name}`:"War council";
   const render=()=>{
     const left=p.pts-spent();
@@ -3284,11 +3294,11 @@ function draftScreen(){
     $("dRe").onclick=()=>{p.pts-=rc;rerolls++;o=councilOffer(p);cart.u.clear();cart.d.clear();cart.t.clear();render();};
   };
   render();
-  $("dBot").textContent=bought?`The ${CLASSES[M.pl[1].cls].name} bought ${bought.length?bought.join(", "):"nothing, saving their points"}.`:"Your opponent is holding their own war council.";
-  $("dGo").disabled=false;$("dGo").textContent="To battle";
+  $("dBot").textContent=bought?`The ${CLASSES[M.pl[1].cls].name} bought ${bought.length?bought.join(", "):"nothing, saving their points"}.`:"Both players bring their relics. The match starts when you are both ready.";
+  $("dGo").disabled=false;$("dGo").textContent=M.online?"Ready":"To battle";
   $("dGo").onclick=()=>{p.pts-=spent();for(const k of cart.u)grant(p,"u",k);for(const k of cart.d)grant(p,"d",k);for(const k of cart.t)grant(p,"t",k);if(!M.online)return startRound();
     $("dGo").disabled=true;$("dGo").textContent="Waiting for your opponent…";
-    if(NET.role==="h")NET.ready=M.round;else{NET.sent=M.round;NET.rm.presence({d:{rd:M.round,u:p.ups,d:p.dis,t:p.tac}}).catch(()=>{});}};
+    if(NET.role==="h")NET.ready=M.round;else{NET.sent=M.round;NET.rm.presence({d:{rd:M.round,u:p.ups,d:p.dis,t:p.tac,b:loadLoadout(p.cls)}}).catch(()=>{});}};
   show("draft");
 }
 
@@ -3395,7 +3405,7 @@ function netSnap(){ // host: the battle in about 3 KB of presence
   let ws="";for(const w of R.walls)ws+=enc(w.x+300,2)+enc(w.hp/w.maxHp*63,1)+enc((w.team?1:0)|(w.flash>0?2:0),1);
   const p=M.pl[1],cd={};for(const k in p.cds)if(p.cds[k]>0)cd[k]=Math.round(p.cds[k]*10)/10;const dc={};for(const k in R.disCd[1])if(R.disCd[1][k]>0)dc[k]=Math.round(R.disCd[1][k]*10)/10;
   return{t:Math.round(R.t*100)/100,n:Math.round(R.count*100)/100,ft:Math.round(R.fightT*100)/100,sh:R.shakeT,ov:R.over?1:0,w:R.winner,
-    b:R.bases.map(b=>[Math.round(b.hp*10)/10,b.max,b.flash,(b["ls0.65"]?1:0)|(b["ls0.3"]?2:0)]),st:R.stand.slice(),f:Math.round(p.food*10)/10,fr:p.free,cd,dc,mu:[musterCounts(0),musterCounts(1)],fl:Math.round(R.front),mk:R.mark,ct:Math.round(R.clashT*10)/10,tc:[R.tac[0],R.tac[1]],cl:R.clash&&!R.clash.done?1:0,cn:R.clashN,fz:R.frenzy.map(v=>Math.round(v*10)/10),
+    b:R.bases.map(b=>[Math.round(b.hp*10)/10,b.max,b.flash,(b["ls0.65"]?1:0)|(b["ls0.3"]?2:0)]),st:R.stand.slice(),f:Math.round(p.food*10)/10,fr:p.free,cd,dc,mu:[musterCounts(0),musterCounts(1)],fl:Math.round(R.front),mk:R.mark,ct:Math.round(R.clashT*10)/10,tc:[R.tac[0],R.tac[1]],cl:R.clash&&!R.clash.done?1:0,cn:R.clashN,fz:R.frenzy.map(v=>Math.round(v*10)/10),hd:p.hand,nx:p.next,rr:Math.round(Math.max(0,(p.rerollT||0)-R.t)*10)/10,
     u:us,s:sh,h:hs,wl:ws,ef:R.effects.map(e=>[e.id&4095,DISK.indexOf(e.type),e.c,Math.round(e.x),Math.round(e.t*10),Math.round(e.dur*10)]),wv:R.waves.map(w=>[Math.round(w.x),w.team,Math.round(w.t*100)]),e:NET.log};
 }
 function netTick(){ // every frame, both seats
@@ -3407,7 +3417,8 @@ function netTick(){ // every frame, both seats
     const g=NET.gp;
     if(state==="draft"&&NET.ready===M.round&&g&&g.d&&g.d.rd===M.round){netDraftIn(M.pl[1],g.d);startRound();}
     if(state==="play"&&g&&Array.isArray(g.i))for(const o of g.i)if(Array.isArray(o)&&o[0]>NET.inSeq){NET.inSeq=o[0];
-      if(o[1]==="h"&&CLASSES[M.pl[1].cls].species.includes(o[2]))hatch(1,o[2]);
+      if(o[1]==="p"&&(o[2]|0)===o[2]&&o[2]>=0&&o[2]<KC.hand)playCard(1,o[2],!!o[3]);
+      else if(o[1]==="r")refreshHand(1);
       else if(o[1]==="c"&&DIS[o[2]])cast(1,o[2],mx(+o[3]||0));else if(o[1]==="s")callSwarm(1);else if(o[1]==="a")M.pl[1].auto=!!o[2];else if(o[1]==="k"&&TACS[o[2]]&&!(R.clash&&!R.clash.done))R.tac[1]=o[2];}
     const ph=state==="draft"?"draft":R&&(state==="play"||state==="rend")?"play":"lobby";
     if(ph==="play"){if(++NET.frame%4===0){const snap=netSnap();let j=JSON.stringify(snap).length;while(j>3700&&snap.u.length){snap.u.pop();j=JSON.stringify(snap).length;}NET.rm.presence({ph,rd:M.round,g:snap}).catch(()=>{});}NET.ph=ph;}
@@ -3416,6 +3427,7 @@ function netTick(){ // every frame, both seats
     const h=NET.hp;if(!h)return;
     if(state==="draft"&&NET.sent===M.round&&h.ph==="play"&&h.rd===M.round){startRound();NET.um.clear();NET.eff.clear();NET.evSeen=h.g&&h.g.e&&h.g.e.length?h.g.e[h.g.e.length-1][0]:NET.evSeen;}
     if(state==="play"&&h.ph==="play"&&h.rd===M.round&&h.g&&h!==NET.applied){NET.applied=h;netApply(h.g);}
+    if(state==="play"&&R&&!R.over&&NET.gT&&now-NET.gT>8000){toast("The host's game stopped. Back to the menu.");NET.gT=0;netLeave();menu();return;}
   }
 }
 function netDraftIn(p,d){ // host: the guest's council picks, checked against what exists
@@ -3423,11 +3435,13 @@ function netDraftIn(p,d){ // host: the guest's council picks, checked against wh
   p.ups={};for(const k in obj(d.u))if(UPS[k]&&UPS[k].cls===p.cls)p.ups[k]=canLevel(k)?lv(d.u[k]):1;
   p.dis={};for(const k in obj(d.d))if(DIS[k])p.dis[k]=Math.max(0,Math.min(2,d.d[k]|0));
   p.tac={};for(const k in obj(d.t))if(TACTICS[k])p.tac[k]=lv(d.t[k]);
+  if(Array.isArray(d.b))p.boosts=[...new Set(d.b)].filter(id=>BOOST[id]&&(!BOOST[id].cls||BOOST[id].cls===p.cls)).slice(0,KC.loadout);
 }
 function netApply(g){ // guest: lay the host's snapshot over the local, mirrored round
   const L=R;if(Math.abs(L.t-g.t)>.3)L.t=g.t;L.count=g.n;L.fightT=g.ft;L.shakeT=Math.max(L.shakeT,g.sh|0);
   g.b.forEach((b,i)=>{const o=L.bases[1-i];o.hp=b[0];o.max=b[1];o.flash=Math.max(o.flash,b[2]);o["ls0.65"]=b[3]&1;o["ls0.3"]=b[3]&2;});
-  L.stand=[g.st[1],g.st[0]];const p=M.pl[0];p.food=g.f;p.free=g.fr;p.cds=g.cd||{};L.disCd[0]=g.dc||{};if(g.fl!=null)L.front=mx(+g.fl);if(g.mk!=null)L.mark=-g.mk;if(g.ct!=null)L.clashT=+g.ct;if(g.cn!=null)L.clashN=+g.cn;if(Array.isArray(g.tc)&&g.cl)L.clash={done:false,tac:[TACS[g.tc[1]]?g.tc[1]:"charge",TACS[g.tc[0]]?g.tc[0]:"charge"],w:[-1,-1]};else if(!g.cl)L.clash=null;if(Array.isArray(g.mu))L.muNet=[g.mu[1],g.mu[0]];if(Array.isArray(g.fz)){const f=[+g.fz[1]||0,+g.fz[0]||0];for(let i=0;i<2;i++)if(f[i]>L.frenzy[i]+1)standBanner(i);L.frenzy=f;}
+  NET.gT=performance.now();
+  L.stand=[g.st[1],g.st[0]];const p=M.pl[0];if(Array.isArray(g.hd)&&g.hd.length===KC.hand&&g.hd.every(c=>typeof c==="string"&&(SP[c]||c.startsWith("dis:")))){const ch=g.hd.join()!==(p.hand||[]).join();p.hand=g.hd.slice();p.next=g.nx;if(ch)renderHand();}if(g.rr!=null)p.rerollT=L.t+(+g.rr||0);p.food=g.f;p.free=g.fr;p.cds=g.cd||{};L.disCd[0]=g.dc||{};if(g.fl!=null)L.front=mx(+g.fl);if(g.mk!=null)L.mark=-g.mk;if(g.ct!=null)L.clashT=+g.ct;if(g.cn!=null)L.clashN=+g.cn;if(Array.isArray(g.tc)&&g.cl)L.clash={done:false,tac:[TACS[g.tc[1]]?g.tc[1]:"charge",TACS[g.tc[0]]?g.tc[0]:"charge"],w:[-1,-1]};else if(!g.cl)L.clash=null;if(Array.isArray(g.mu))L.muNet=[g.mu[1],g.mu[0]];if(Array.isArray(g.fz)){const f=[+g.fz[1]||0,+g.fz[0]||0];for(let i=0;i<2;i++)if(f[i]>L.frenzy[i]+1)standBanner(i);L.frenzy=f;}
   const seen=new Set();
   for(const s of g.u)for(let i=0;i+13<=s.length;i+=13){
     const id=dec(s,i,2),sp=SP[SPK[dec(s,i+2,1)]],x=mx(dec(s,i+3,2)-300),alt=dec(s,i+5,1)*3,f=dec(s,i+8,2);if(!sp)continue;seen.add(id);
@@ -3446,7 +3460,7 @@ function netApply(g){ // guest: lay the host's snapshot over the local, mirrored
   L.effects=ef;L.waves=g.wv.map(([x,team,t])=>({x:mx(x),team:1-team,t:t/100}));
   for(const e of g.e)if(e[0]>NET.evSeen){NET.evSeen=e[0];
     if(e[1]==="t")toast(String(e[2]));else if(e[1]==="b"){const b=$("disBanner");b.querySelector("b").textContent=String(e[2]);b.querySelector("span").textContent=String(e[3]||" ");b.className=e[4]==="foe"?"foe":"you";b.hidden=false;b.style.animation="none";void b.offsetWidth;b.style.animation="";clearTimeout(disIntro.t);disIntro.t=setTimeout(()=>{b.hidden=true;},2200);}else if(e[1]==="s"){const o={type:e[5],kind:e[5],big:!!e[6]};if(e[3]>=0)o.x=e[3];if(e[4]>=0)o.team=e[4];sfx(String(e[2]),o);}}
-  if(g.ov&&!L.over)endRound(1-g.w);
+  if(g.ov&&!L.over)endRound(g.w<0?-1:1-g.w);
 }
 function netGuestStep(){ // the guest's frame: no battle logic, just glide toward the latest snapshot and play the cosmetics
   if(R.count>0)return;if(R.fightT>0)R.fightT-=DT;R.t+=DT;
@@ -3474,7 +3488,7 @@ function resize(){
 let AC=null,OUT,MUS,FX,NOISE,soundOn=true,musMode="",mStep=0,mNext=0,sfxLast={};
 try{soundOn=localStorage.getItem("anthold-sound")!=="off";}catch(e){}
 function audioInit(){
-  if(AC){if(AC.state==="suspended")AC.resume();return;}
+  if(AC){if(AC.state!=="running"&&!document.hidden)AC.resume();return;}
   const C=window.AudioContext||window.webkitAudioContext;if(!C)return;AC=new C();
   OUT=AC.createGain();OUT.gain.value=soundOn?.75:0;OUT.connect(AC.destination);
   MUS=AC.createGain();MUS.gain.value=.32;MUS.connect(OUT);FX=AC.createGain();FX.gain.value=.6;FX.connect(OUT);
@@ -3485,6 +3499,11 @@ function audioInit(){
   setInterval(music,60);
 }
 addEventListener("pointerdown",audioInit);addEventListener("keydown",audioInit);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){if(AC&&AC.state==="running")AC.suspend();if(state==="play"&&M&&!M.online)pause();}
+  else{lastT=0;if(AC&&AC.state!=="running")AC.resume();}
+});
+addEventListener("pagehide",()=>{if(AC&&AC.state==="running")AC.suspend();});
 function setSound(on){soundOn=on;try{localStorage.setItem("anthold-sound",on?"on":"off");}catch(e){}if(OUT)OUT.gain.setTargetAtTime(on?.75:0,AC.currentTime,.05);
   for(const id of["sndMenu","sndBtn","sndPause"]){const b=$(id);if(b){b.textContent=on?"Sound on":"Sound off";b.setAttribute("aria-pressed",on);}}}
 const panOf=x=>x==null||typeof WW==="undefined"?0:Math.max(-.8,Math.min(.8,x/WW*1.6-.8));
@@ -3579,10 +3598,11 @@ function music(){
 }
 let lastT=0,acc=0;
 function frame(now){
+  requestAnimationFrame(frame);
+  try{
   acc=Math.min(acc+Math.min(.1,((now||0)-(lastT||now||0))/1000),4*DT);lastT=now; // fixed 60 steps a second whatever the screen draws: a slow phone no longer plays in slow motion
   if(state==="play"){let n=0;while(acc>=DT&&n++<4){NET.role==="g"?netGuestStep():update();acc-=DT;if(R.over)break;}if(R.over)renderDock();}
   netTick();
-  if(state==="play"&&R&&!R.over){const p=M.pl[0];if(Object.keys(p.dis).filter(k=>p.dis[k]>0).length!==$("dis").children.length)renderDock();}
   const d=DPR(),S=scale,O=ox,P=oy;scale*=d;ox*=d;oy*=d;
   ctx=main;main.imageSmoothingEnabled=true;draw();
   main.setTransform(scale,0,0,scale,ox+shake[0]*scale,oy+shake[1]*scale);main.imageSmoothingEnabled=true;main.imageSmoothingQuality="high";flush(main);ctx=main;drawOver();
@@ -3590,7 +3610,8 @@ function frame(now){
   if(!GRAIN)GRAIN=main.createPattern(grainTile(),"repeat"); // film grain, re-rolled twelve times a second
   {const t=calm?0:(performance.now()/83|0),gx=t*97%256,gy=t*57%256;main.setTransform(1,0,0,1,-gx,-gy);main.fillStyle=GRAIN;main.fillRect(0,0,main.canvas.width+gx,main.canvas.height+gy);main.setTransform(1,0,0,1,0,0);}
   scale=S;ox=O;oy=P;
-  hud();requestAnimationFrame(frame);
+  hud();
+  }catch(err){console.error(err);const t=performance.now();if(!(t-(frame.errT||-1e9)<10000)){frame.errT=t;toast("Something went wrong. Quit to the menu to restart.");}}
 }
 addEventListener("resize",resize);addEventListener("orientationchange",()=>setTimeout(resize,250));
 setSound(soundOn);resize();menu();frame();
