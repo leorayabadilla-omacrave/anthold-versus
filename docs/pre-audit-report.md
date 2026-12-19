@@ -13,7 +13,7 @@ Severity:
 
 ---
 
-## Status after the fix pass (not committed yet)
+## Status after the fix pass (commit 568e1d4)
 
 | Finding | Status | How it was checked |
 |---|---|---|
@@ -34,7 +34,8 @@ Severity:
 | Hidden bot food bonus | **Fixed** | Each difficulty button says how much food the bot gets, and screen readers read it too. The bot now brings as many relics as you do. |
 | Dead `if(0)` HUD block | **Removed** | |
 | #4, #7, #9 Image memory, 15 MB load, sprite caches | **Open** | This is the big job: move the art out to files and load one arena at a time. |
-| Tutorial, card-cost rounding, merge pricing, smarter bot | **Open** | These are design decisions. |
+| Merge pricing | **Fixed** (design pass) | See below. |
+| Tutorial, card-cost rounding | **Open** | These are design decisions. |
 | "Relics" title overlap | **Not a bug** | Measured: the boxes don't overlap. It's the heading's offset-shadow style, which looks muddy at 22 px. |
 
 **Balance after the perk fixes:**
@@ -53,6 +54,35 @@ Severity:
 | Termites | 32% |
 
 - Caveat: 28 matches per colony carry about ±18% noise. Termites scored 50% and 61% in earlier runs of the same code. Fine-tuning needs roughly 500 or more matches per colony.
+
+---
+
+## Design pass: placement and decks
+
+Answers the main design finding: the player had too few real decisions in a match.
+
+**What changed**
+- **Placement.** Drag a knight onto your side of the field, or tap the card and then the field. You can drop it anywhere from your nest to 60% of the way to the middle; the rest of the field is shaded. Tapping a card twice sends it from the nest as before. Number keys pick a card.
+- **Decks.** Each colony brings an 8-card deck, built on the pre-match screen (up to 3 copies of a knight, up to 2 disasters, one copy of each disaster). The deck cycles in order: you hold 3, the 4th shows as Next, and a played card goes to the back. Random draws and the 15-second disaster lockout are gone. Refresh sends all 3 cards to the back for 1 food.
+- **Merge pricing.** Each extra copy now costs half a card more (it was a flat +1 food). A merge that would cost more than a full bar of 10 food merges fewer copies.
+- **Bot.** On Normal and Hard the bot meets the nearest threat on its side, and otherwise drops behind its front line (ranged knights stand further back). On Easy it always uses the nest. The bot brings a default deck with a random disaster. Online, the guest sends its deck with its relics, and its drop spot is mirrored to the host's field and clamped there.
+- **Nest health** went from 1400 to 1900 to keep match length up (below).
+
+**Does skill matter now? [Tested, in-page simulation]**
+- Mirror matches: same colony, same deck, same food and the same card logic; only one side used placement. The placing side won **25 of 32 (78%)**, from both sides of the field.
+
+**Match length [Tested]**
+
+| Build | Median of 16 matches |
+|---|---|
+| Before (random hand) | 177 s |
+| Deck, everyone sends from the nest | 144 s |
+| Deck and placement, nest 1400 | 108 s |
+| Deck and placement, nest 1900 (shipped) | 143 s |
+
+- Some Flies matches still end in about 60 to 75 s. Flies are fast flyers, so this is a colony-identity question to tune next.
+
+**Not tested:** online play with placement and decks (needs two players in a claude.ai room).
 
 ---
 

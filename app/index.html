@@ -322,6 +322,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #units .card.reroll b{font:700 24px/1 var(--body)}#units .card.reroll small{display:block;font:700 10px var(--body);color:var(--muted)}
 #units .card.reroll .cfill{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,1)*100%);background:var(--ember)}#units .card.reroll:not(.poor) .cfill{opacity:0}
 #units .card.reroll:disabled{opacity:.6}
+#units .hc{touch-action:none}#dock #units .card.next img{width:40px!important;height:40px!important;object-fit:contain;transform:none!important;position:static!important}.deckpg .cx-head{flex-wrap:wrap}.deckpg #dkDeck{flex-wrap:wrap}.deckpg #dkDeck .slot{width:56px;height:68px}.deckpg .tc-art{overflow:hidden}.deckpg .tc-art img.art{width:100%!important;height:100%!important;border:0;border-radius:50%;object-fit:cover}#units .hc.armed{outline:3px solid var(--ember);outline-offset:2px;transform:translateY(-6px)}
 
 #dock .card.hire{position:relative;display:grid;align-content:center;justify-items:start;gap:2px;min-width:0;padding:4px 10px;overflow:hidden}
 #dock .card.hire b{font:700 13px var(--body);text-transform:uppercase;letter-spacing:.04em}#dock .card.hire small{display:block;font:600 11px var(--body);color:var(--muted)}
@@ -539,12 +540,13 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
   <h1>Paused</h1>
   <div class="rules">
   <p><b>Goal.</b> Break the enemy nest before they break yours. In the last minute (overtime) food comes twice as fast; when the clock runs out, both nests start to crumble.</p>
-  <p><b>Food and cards.</b> Food fills a bar from 0 to 10. You always hold 3 cards, knights or disasters: tap one (or press 1 to 3) to play it, and a new card takes its place. ↻ Refresh (R) deals 3 new cards for 1 food.</p>
-  <p><b>Merge.</b> Hold two or three of the same knight and you can merge them (Merge button, or Shift + its number): one knight with +60% health and damage per extra copy, for one card's price plus 1 food per copy. Or send just one.</p>
+  <p><b>Deck.</b> You bring 8 cards (build it before the match). You hold 3, the next one waits beside them, and a played card goes to the back of the deck. ↻ Refresh (R) sends all 3 to the back for 1 food.</p>
+  <p><b>Placing.</b> Drag a knight onto your side of the field (the lit part, most of the way to the middle) to drop it there, or tap the card and then the field. Tap a card twice to send it from your nest. Food fills a bar from 0 to 10.</p>
+  <p><b>Merge.</b> Hold two or three of the same knight and you can merge them (Merge button, or Shift + its number): one knight with +60% health and damage per extra copy, for half a card's price more per copy. Or send just one.</p>
   <p><b>Roles.</b> ■ Walkers beat ● ranged, ● ranged beat ▲ flyers, ▲ flyers beat ■ walkers. Flyers are out of a walker's reach until they dive or land; ants climb into ladders, crickets pounce, and long tails, horns and claws reach low flyers.</p>
-  <p><b>Disasters.</b> At most one is dealt at a time, and none for 15 seconds after you play one. Each warns for 1 second, then strikes the enemy.</p>
+  <p><b>Disasters.</b> Up to 2 in a deck. Each warns for 1 second, then strikes the enemy.</p>
   <p><b>Army.</b> Up to 12 knights. Every 20 seconds each nest also sends a free wave of plain insects.</p>
-  <p><b>Keys.</b> 1 to 3 play · Shift + number merges · R refresh · A auto · P pause · M sound.</p>
+  <p><b>Keys.</b> 1 to 3 pick a card (press again to send it from the nest) · Shift + number merges · R refresh · A auto · P pause · M sound.</p>
   </div>
   <div class="row"><button class="go" id="resume">Resume</button><button id="sndPause" aria-pressed="true">Sound on</button><button id="pQuit">Quit match</button></div>
 </div></div>
@@ -745,9 +747,9 @@ const BOT_LEVELS={easy:{name:"Easy",inc:.8,think:1.2,cast:6},normal:{name:"Norma
 // One lane, one 4-minute round: destroy the enemy nest. Food trickles in and workers add more; hatch knights (12 at most);
 // one order for the army (Advance / Hold). Every attack plays its full animation and lands on the impact frame;
 // every 4th attack is the species' special. Overtime at 3:00 doubles food; from 4:00 both nests crumble.
-const KC={nest:1400,round:240,ot:180,cap:12,start:150,baseInc:1,workerCost:4,workerMax:6,workerInc:.5,workerCd:2,size:100,hold:.5,gap:14,rank:3,
+const KC={nest:1900,round:240,ot:180,cap:12,start:150,baseInc:1,workerCost:4,workerMax:6,workerInc:.5,workerCd:2,size:100,hold:.5,gap:14,rank:3,
   impact:4/8,special:4,specialDmg:1.75,stagger:.15,startWorkers:2,
-  elix:{max:10,start:6,base:.6},wave:{first:6,every:20,n:3},hand:3,merge:.6,loadout:6,disLock:15,reroll:1,rerollCd:6}; // a 0-10 food bar, free insect waves, 3 dealt choices (matching knights can merge: +60% health and damage per extra copy), up to 6 boost cards
+  elix:{max:10,start:6,base:.6},wave:{first:6,every:20,n:3},hand:3,merge:.6,mergeCost:.5,deck:8,deckCopies:3,deckDis:2,dropReach:.6,loadout:6,disLock:15,reroll:1,rerollCd:6}; // deck: 8 cards that cycle in order (up to 3 of a knight, up to 2 disasters); mergeCost: each extra merged copy costs half a card more; dropReach: how far toward midfield you can drop a knight (share of the way) // a 0-10 food bar, free insect waves, 3 dealt choices (matching knights can merge: +60% health and damage per extra copy), up to 6 boost cards
 const isWorker=u=>!!(u.worker||u.sp.forage);
 const workerId=team=>CLASSES[M.pl[team].cls].species[0]; // a class's workers are its starter species, gathering instead of fighting
 const workersOf=team=>M.pl[team].workers||0; // workers are a count: they gather off-field, raising food income
@@ -760,24 +762,34 @@ function hireWorker(team){ // a worker: stands at the food patch in front of the
   const p=M.pl[team];if(!R||R.over||R.count>0||p.food<KC.workerCost||(p.cds.worker||0)>0||workersOf(team)>=KC.workerMax)return false;
   p.food-=KC.workerCost;p.cds.worker=KC.workerCd;addWorker(team);sfx("hatch",{x:R.bases[team].x,team});return true;}
 function addWorker(team){M.pl[team].workers=(M.pl[team].workers||0)+1;}
-// ======================= the battle draw =======================
-// You are always dealt 3 choices from your class's pool: knights or disasters. Playing one refreshes its slot.
-// Two or more matching knights in the deal merge when played: one stronger knight (stars), costing 1 more food per extra copy.
-const battlePool=cls=>[...CLASSES[cls].species.filter(id=>!SP[id].forage).map(id=>[id,3]),...Object.keys(DIS).map(k=>["dis:"+k,.25])];
-// a disaster is about 1 deal in 8; never two in the choices at once, and none for KC.disLock seconds after one is played
-function dealCard(p,keep=[]){const noDis=keep.some(c=>c&&c.startsWith("dis:"))||R&&(p.disLock||0)>R.t,pool=battlePool(p.cls).filter(([c])=>!(noDis&&c.startsWith("dis:")));
-  let r=Math.random()*pool.reduce((n,[,w])=>n+w,0);for(const[c,w]of pool)if((r-=w)<=0)return c;return pool[0][0];}
-function dealHand(p,slots){ // the first freed slot takes the Next card; any others are dealt fresh; then a new Next is dealt
-  slots.forEach((j,n)=>{p.hand[j]=n===0&&p.next?p.next:dealCard(p,p.hand.filter((x,k)=>k!==j&&!slots.slice(n).includes(k)));});
-  p.next=dealCard(p,p.hand);}
+// ======================= the battle deck =======================
+// Each colony brings a deck of 8: knights (up to 3 copies each) and up to 2 disasters. It cycles in order:
+// you hold 3, the 4th waits as Next, and a played card goes to the back, so you always know what is coming.
+// Matching knights in hand can merge into one stronger knight (stars).
+const deckPool=cls=>[...CLASSES[cls].species.filter(id=>!SP[id].forage),...Object.keys(DIS).map(k=>"dis:"+k)];
+function deckOk(cls,d){if(!Array.isArray(d)||d.length!==KC.deck)return false;const pool=deckPool(cls),n={};let dis=0;
+  for(const c of d){if(!pool.includes(c))return false;n[c]=(n[c]||0)+1;if(c.startsWith("dis:")){dis++;if(n[c]>1)return false;}else if(n[c]>KC.deckCopies)return false;}return dis<=KC.deckDis;}
+function defaultDeck(cls,dis="hail"){ // every knight once, second copies of the cheapest, and one disaster
+  const ks=CLASSES[cls].species.filter(id=>!SP[id].forage),cheap=[...ks].sort((a,b)=>SP[a].cost-SP[b].cost),d=[...ks];
+  for(let k=0;d.length<KC.deck-1;k++)d.push(cheap[k%cheap.length]);return[...d.slice(0,KC.deck-1),"dis:"+dis];}
+const botDeck=cls=>{const k=Object.keys(DIS);return defaultDeck(cls,k[Math.random()*k.length|0]);};
+function loadDeck(cls){try{const d=JSON.parse(localStorage.getItem("anthold-deck-"+cls));if(deckOk(cls,d))return d;}catch(e){}return defaultDeck(cls);}
+function saveDeck(cls,d){try{localStorage.setItem("anthold-deck-"+cls,JSON.stringify(d));}catch(e){}}
+function shuffleDeck(p){const d=(deckOk(p.cls,p.deck)?p.deck:defaultDeck(p.cls)).slice();for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]];}
+  p.hand=d.slice(0,KC.hand);p.q=d.slice(KC.hand);p.next=p.q[0];}
+function dealHand(p,slots){for(const j of slots)p.q.push(p.hand[j]);for(const j of slots)p.hand[j]=p.q.shift();p.next=p.q[0];} // played cards go to the back; the front of the deck fills their slots
 function refreshHand(team){ // redeal all 3 choices for a little food, on a short cooldown
   const p=M.pl[team];if(!R||R.over||R.count>0||!p.hand||p.food<KC.reroll||(p.rerollT||0)>R.t)return false;
   if(NET.role==="g"){if(team===0)netOrder(["r"]);return false;}
-  p.food-=KC.reroll;p.rerollT=R.t+KC.rerollCd;p.next=null;dealHand(p,[0,1,2]);sfx("hatch",{x:R.bases[team].x,team});if(team===0)renderHand();return true;}
+  p.food-=KC.reroll;p.rerollT=R.t+KC.rerollCd;dealHand(p,[0,1,2]);if(team===0)place=null;sfx("hatch",{x:R.bases[team].x,team});if(team===0)renderHand();return true;}
 const knightElix=id=>Math.max(2,Math.min(8,Math.round(SP[id].cost/10)));
 function cardCost(team,c){return c.startsWith("dis:")?DIS_ELIX[c.slice(4)]:knightElix(c);}
-const mergeN=(hand,i)=>SP[hand[i]]?hand.filter(c=>c===hand[i]).length:1;
-const playCost=(team,i,merge=true)=>{const p=M.pl[team],n=merge?mergeN(p.hand,i):1;return cardCost(team,p.hand[i])+(n-1);};
+const mergeCost=(base,n)=>Math.round(base*(1+KC.mergeCost*(n-1))); // +60% health and damage per extra copy for +50% price: a small reward, not a must
+const mergeN=(hand,i)=>{if(!SP[hand[i]])return 1;let n=hand.filter(c=>c===hand[i]).length;while(n>1&&mergeCost(knightElix(hand[i]),n)>KC.elix.max)n--;return n;};
+const playCost=(team,i,merge=true)=>{const p=M.pl[team],n=merge?mergeN(p.hand,i):1;return mergeCost(cardCost(team,p.hand[i]),n);};
+const dropEdge=team=>R.bases[team].x+(team?-1:1)*Math.abs(WW/2-R.bases[team].x)*KC.dropReach; // the farthest a knight can drop: most of the way to midfield, so a drop is never a free rush
+const deployX=(team,x)=>{if(x==null||!isFinite(x))return undefined;const dir=team?-1:1,lo=R.bases[team].x+dir*40,hi=dropEdge(team);
+  return dir>0?Math.max(lo,Math.min(hi,x)):Math.min(lo,Math.max(hi,x));};
 const elixRate=i=>KC.elix.base*(R.ot?2:1)*(M.pl[i].m?M.pl[i].m.food*M.pl[i].m.inc/6:1); // m.inc is 6 with no perks // a flat food rate (no workers); overtime doubles it
 function cardInfo(cls,c){
   if(c.startsWith("dis:")){const k=c.slice(4);return{name:DIS[k].name,img:DIS_ART[k],pix:0,tag:"disaster",stats:"Disaster · hits the whole field",role:"Disaster",chips:disChips(DIS[k].desc),desc:DIS[k].desc.replace(/\s*1 s warning first\.?/,""),title:DIS[k].desc};}
@@ -789,15 +801,15 @@ function cardInfo(cls,c){
 const disChips=d=>{const g=(re,ic,t,f)=>{const m=re.exec(d);return m?`<i title="${t}"><span>${ic}</span>${f(m[1])}</i>`:"";}; // a disaster's numbers, read from its description
   return g(/(\d+) damage/,"⚔","Damage",v=>v)+g(/for (\d+) s/,"⏱","Lasts",v=>v+" s")+g(/Nest: (\d+)%/,"⌂","Damage to the nest",v=>v+"%")+`<i title="It warns for 1 second before it strikes"><span>⚠</span>1 s</i>`;};
 const airShort=sp=>sp.air||sp.fly?"yes":sp.cls==="ants"?"ladder":sp.cls==="crickets"?"pounce":(sp.reach||0)>=40?"low":sp.cls==="termites"?"wall":"no"; // short anti-air word for the card; the tooltip has the full sentence
-function playCard(team,i,merge=true){ // play the i-th choice; with merge, matching knights play as one (the bot always merges, you choose); every slot used is dealt again
+function playCard(team,i,merge=true,x){ // play the i-th card at spot x (none: from the nest); with merge, matching knights play as one (the bot always merges, you choose); every card used goes to the back of the deck
   const p=M.pl[team],c=p.hand&&p.hand[i];if(!c||!R||R.over||R.count>0)return false;
-  if(NET.role==="g"){if(team!==0||p.lockT&&R.t<p.lockT[i])return false;p.lockT=p.lockT||[0,0,0];p.lockT[i]=R.t+.25;netOrder(["p",i,merge?1:0]);return true;} // online guest: the host plays it from its copy of this hand
+  if(NET.role==="g"){if(team!==0||p.lockT&&R.t<p.lockT[i])return false;p.lockT=p.lockT||[0,0,0];p.lockT[i]=R.t+.25;place=null;netOrder(["p",i,merge?1:0,x==null?-1:Math.round(mx(x))]);renderHand();return true;} // online guest: the host plays it from its copy of this hand
   if(p.lockT&&R.t<p.lockT[i])return false;const say=team===0&&!p.auto?toast:()=>{};
   const cost=playCost(team,i,merge),n=merge?mergeN(p.hand,i):1;if(p.food<cost){say(`Not enough food: ${cost} needed`);return false;}
   if(c.startsWith("dis:")){const k=c.slice(4);p.dis[k]=1;R.disCd[team][k]=0;if(!cast(team,k))return false;}
-  else{if(capFull(team,c,n)){say("Your army is full: wait for a knight to fall");return false;}for(const u of spawn(team,c)){u.star=n;if(n>1){u.maxHp*=1+KC.merge*(n-1);u.hp=u.maxHp;}}if(n>1&&team===0)toast(`${SP[c].name} ×${n}: merged into one stronger knight`);}
-  p.food-=cost;if(c.startsWith("dis:"))p.disLock=R.t+KC.disLock;{const dealt=p.hand.map((x,j)=>j===i||n>1&&x===c?j:-1).filter(j=>j>=0);dealHand(p,dealt);p.lockT=p.lockT||[0,0,0];for(const j of dealt)p.lockT[j]=R.t+.25;}sfx("hatch",{x:R.bases[team].x,team});
-  if(team===0)renderHand();return true;}
+  else{if(capFull(team,c,n)){say("Your army is full: wait for a knight to fall");return false;}for(const u of spawn(team,c,deployX(team,x))){u.star=n;if(n>1){u.maxHp*=1+KC.merge*(n-1);u.hp=u.maxHp;}}if(n>1&&team===0)toast(`${SP[c].name} ×${n}: merged into one stronger knight`);}
+  p.food-=cost;{const dealt=[i,...p.hand.map((h,j)=>j!==i&&h===c?j:-1).filter(j=>j>=0)].slice(0,n);dealHand(p,dealt);p.lockT=p.lockT||[0,0,0];for(const j of dealt)p.lockT[j]=R.t+.25;}sfx("hatch",{x:deployX(team,x)??R.bases[team].x,team});
+  if(team===0){place=null;renderHand();}return true;}
 
 // ======================= boost cards: the collection =======================
 // Cards you collect and bring into battle (up to 6). Universal cards boost any class; the rest only their own class.
@@ -830,7 +842,7 @@ function saveLoadout(cls,d){try{localStorage.setItem("anthold-loadout-"+cls,JSON
 const randomLoadout=cls=>boostsFor(cls).sort(()=>Math.random()-.5).slice(0,KC.loadout).map(b=>b.id);
 function setOrder(team,k){if(!R||!(k==="advance"||k==="hold"))return;R.order[team]=k;if(team===0){say(0,k==="advance"?"Advance! The army marches on their nest":"Hold the line!");if(typeof renderOrder==="function")renderOrder();}}
 // ======================= match state =======================
-let M=null,R=null,state="menu",aim=null,paused=false;
+let M=null,R=null,state="menu",aim=null,paused=false,place=null,drag=null;
 const mkPlayer=(cls,team)=>({cls,team,ups:{},dis:{},food:40,cds:{},bot:team===1,pts:0,tac:{},tacLv:{},free:0});
 function mods(p){ // class perks plus whatever power-ups this player has drafted; worked out once per tick in a match
   if(state==="play"&&R&&p.m&&p.mT===R.t)return p.m;
@@ -868,7 +880,7 @@ function startRound(preview){
      disCd:[{},{}],botT:0,callT:[15,15],winner:-1,count:3,fightT:0,hits:[],rally:[0,0],waves:[],stand:[0,0],frenzy:[0,0],wv:[],front:WW/2,mark:0,tac:["charge","charge"],clashT:1e9,clashN:0,clash:null,order:["advance","advance"],waveT:KC.wave.first};
   M.pl[0].auto=autoOn&&NET.role!=="g";if(NET.role==="g"&&autoOn)setTimeout(()=>netOrder(["a",1]),500);
   M.pl.forEach((p,i)=>{p.food=KC.elix.start;p.cds={};p.free=0;p.ups={};p.dis={};p.tac={};
-    if(!p.boosts)p.boosts=i===0&&!p.bot?loadLoadout(p.cls):randomLoadout(p.cls).slice(0,i&&M.pl[0].boosts?M.pl[0].boosts.length:KC.loadout);p.hand=[null,null,null];p.next=null;p.disLock=0;p.rerollT=0;dealHand(p,[0,1,2]);});
+    if(!p.boosts)p.boosts=i===0&&!p.bot?loadLoadout(p.cls):randomLoadout(p.cls).slice(0,i&&M.pl[0].boosts?M.pl[0].boosts.length:KC.loadout);if(!deckOk(p.cls,p.deck))p.deck=i===0&&!p.bot?loadDeck(p.cls):botDeck(p.cls);p.rerollT=0;shuffleDeck(p);});place=null;
   R.bases.forEach((b,i)=>{b.max=b.hp=KC.nest*mods(M.pl[i]).nest;});
   for(const p of M.pl)p.workers=0;
   baked=null;show(null);renderDock();state="play";paused=false;aim=null;
@@ -1360,22 +1372,27 @@ function cast(team,type){ // a disaster card: queue it (warning first); false wh
 function stepEffects(){const eng=disEngine();eng.advance(DT);R.effects=eng.active&&eng.active.phase==="active"?[eng.active]:[];}
 
 // ======================= the bot =======================
+function botX(team,c){ // where the bot drops a knight: easy always uses the nest; otherwise meet the closest threat on its half, or join the front, ranged knights a step behind
+  const sp=SP[c];if(!sp||M.diff==="easy")return undefined;const dir=team?-1:1,b=R.bases[team].x,d=u=>(u.x-b)*dir,back=sp.range>40?150:50;
+  const foes=R.units.filter(u=>u.team!==team&&!u.dead&&!isWorker(u)&&d(u)<Math.abs(WW/2-b));
+  if(foes.length)return b+dir*(Math.min(...foes.map(d))-back);
+  const mine=R.units.filter(u=>u.team===team&&!u.dead&&!isWorker(u));return mine.length?b+dir*(Math.max(...mine.map(d))-back):undefined;}
 function botThink(team){
   const p=M.pl[team],e=1-team,cls=CLASSES[p.cls],mine=R.units.filter(u=>u.team===team&&!u.dead&&!isWorker(u)),theirs=R.units.filter(u=>u.team===e&&!u.dead&&!isWorker(u));
   const near=theirs.filter(u=>Math.abs(u.x-R.bases[team].x)<450).length,want={easy:3,normal:5,hard:6}[M.diff]||5;
   // the order: hold until the army is worth clearly more than theirs (or overtime), and always hold when they are at the door
-  const hand=p.hand||[],can=i=>p.food>=playCost(team,i)&&(SP[hand[i]]?!capFull(team,hand[i],mergeN(hand,i)):disReady(team,hand[i]));
-  if(theirs.length>=5||near>=3){const d=hand.findIndex((c,i)=>c.startsWith("dis:")&&can(i));if(d>=0){playCard(team,d);return;}} // a disaster on a real force
+  const hand=p.hand||[],play=i=>playCard(team,i,true,botX(team,hand[i])),can=i=>p.food>=playCost(team,i)&&(SP[hand[i]]?!capFull(team,hand[i],mergeN(hand,i)):disReady(team,hand[i]));
+  if(theirs.length>=5||near>=3){const d=hand.findIndex((c,i)=>c.startsWith("dis:")&&can(i));if(d>=0){play(d);return;}} // a disaster on a real force
   const fc=[0,0,0];for(const u of theirs)fc["wfr".indexOf(roleOf(u.sp))]++;const dom=fc.some(Boolean)?"wfr"[fc.indexOf(Math.max(...fc))]:null;
   const flyers=theirs.filter(isAir).length,aa=mine.filter(u=>reachOf(u)>=90).length;
   const opts=hand.map((c,i)=>({c,i})).filter(o=>SP[o.c]).map(o=>{const sp=SP[o.c];let w=1;if(dom){const r=roleOf(sp);if(r===counterOf(dom))w*=1.8;else if(BEATS[dom]===r)w*=.6;}
     if(flyers>aa&&(sp.air||sp.fly||(sp.reach||0)>=60||sp.cls==="ants"||sp.cls==="crickets"))w+=2.5;
     if(near>0&&sp.cost>40)w*=.4;w*=mergeN(hand,o.i);return{...o,w};});
-  const full=p.food>=KC.elix.max-.5,any=()=>{const k=hand.findIndex((c,i)=>can(i));if(k>=0)playCard(team,k);};
+  const full=p.food>=KC.elix.max-.5,any=()=>{const k=hand.findIndex((c,i)=>can(i));if(k>=0)play(k);};
   if(!opts.length){if(full&&!refreshHand(team))any();return;} // no knights dealt: refresh, or play what there is
   if(!p.pick||!opts.some(o=>o.c===p.pick)){let r=Math.random()*opts.reduce((n,o)=>n+o.w,0);for(const o of opts)if((r-=o.w)<=0){p.pick=o.c;break;}}
-  if(near>0){const cheap=opts.filter(o=>can(o.i)).sort((a,b)=>playCost(team,a.i)-playCost(team,b.i))[0];if(cheap){playCard(team,cheap.i);p.pick=null;return;}}
-  const pi=hand.indexOf(p.pick);if(pi>=0&&can(pi)){playCard(team,pi);p.pick=null;}else if(full){p.pick=null;any();}
+  if(near>0){const cheap=opts.filter(o=>can(o.i)).sort((a,b)=>playCost(team,a.i)-playCost(team,b.i))[0];if(cheap){play(cheap.i);p.pick=null;return;}}
+  const pi=hand.indexOf(p.pick);if(pi>=0&&can(pi)){play(pi);p.pick=null;}else if(full){p.pick=null;any();}
 }
 // what each pick costs at the War Council (power-ups by strength, disasters by reach)
 const UP_COST={a_pairs:2,a_formic:2,a_trail:1,a_swarm:3,a_queen:2,a_leaf:1,b_elytra:3,b_charge:2,b_acid:2,b_fort:1,b_horn:2,b_hide:1,f_toxic:2,f_iris:2,f_silk:3,f_tail:1,f_nectar:2,f_scale:2,
@@ -2540,9 +2557,13 @@ function drawOver(){ // drawn after the bug sprites, so impacts and the countdow
     ctx.globalAlpha=1;}
   for(const w of R.waves){const g=groundY(w.x);ctx.globalAlpha=1-w.t;ctx.strokeStyle=w.team?EMBER:INK;ctx.lineWidth=6*(1-w.t)+1;ctx.beginPath();ctx.ellipse(w.x,g-30,40+w.t*320,20+w.t*120,0,Math.PI,0);ctx.stroke();
     ctx.strokeStyle=BONE;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(w.x,g-30,30+w.t*300,14+w.t*110,0,Math.PI,0);ctx.stroke();ctx.globalAlpha=1;}
-  for(const u of R.units)if(R.t-(u.born??-9)<1&&!u.under&&!u.sp.fly&&Math.abs(u.x-R.bases[u.team].x)<160){const k=1-(R.t-u.born)/1;ctx.globalAlpha=k*.8;ctx.strokeStyle=BONE;ctx.lineWidth=2;ctx.beginPath();ctx.arc(u.x,posY(u)-12,16,0,7);ctx.stroke();ctx.globalAlpha=1;} // hatch shield
+  for(const u of R.units)if(R.t-(u.born??-9)<1&&!u.under&&!u.sp.fly){const k=1-(R.t-u.born)/1;ctx.globalAlpha=k*.8;ctx.strokeStyle=BONE;ctx.lineWidth=2;ctx.beginPath();ctx.arc(u.x,posY(u)-12,16,0,7);ctx.stroke();ctx.globalAlpha=1;} // hatch shield
   if(state==="play"&&R.order&&R.order[0]==="hold"){const x=holdX(0),g=groundY(x),on=R.order[0]==="hold";ctx.save();ctx.globalAlpha=on?.75:.3;ctx.setLineDash([6,6]);ctx.strokeStyle=INK;ctx.lineWidth=2; // your hold line
     ctx.beginPath();ctx.moveTo(x,g+4);ctx.lineTo(x,g-90);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=INK;ctx.font="700 13px 'Barlow Condensed',sans-serif";ctx.textAlign="center";ctx.fillText("hold line",x,g-96);ctx.restore();}
+  if(state==="play"&&place&&!R.over){const h=dropEdge(0);ctx.save();ctx.globalAlpha=.22;ctx.fillStyle=INK;ctx.fillRect(h,0,WW-h,WH); // the far side, where you can't drop
+    ctx.globalAlpha=.85;ctx.setLineDash([8,6]);ctx.strokeStyle=BONE;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(h,0);ctx.lineTo(h,WH);ctx.stroke();ctx.setLineDash([]);
+    if(place.x!=null){const x=deployX(0,place.x),g=groundY(x);ctx.globalAlpha=.9;ctx.fillStyle=EMBER;ctx.beginPath();ctx.ellipse(x,g,28,8,0,0,7);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.stroke();
+      ctx.beginPath();ctx.moveTo(x,g);ctx.lineTo(x,g-80);ctx.stroke();}ctx.restore();}
   drawTunnels(clock);drawDisasters(clock);
   if(state==="play"&&(R.count>0||R.fightT>0)){ // three, two, one, fight
     const n=R.count>0?String(Math.ceil(R.count)):"Fight!",fr=R.count>0?R.count%1:R.fightT/.8,s=1+Math.max(0,fr-.7)*1.6;
@@ -2581,33 +2602,53 @@ function renderDock(){
   for(const id of["standBtn","tugWrap","fzEdge","dis"])if($(id))$(id).style.display="none"; // the old clash-era controls
   $("clashBox").innerHTML=`<b id="ordT">Army</b><span id="ordF"></span>`;renderHand();
 }
-function renderHand(){ // your 3 dealt choices: cost, art, stats and what it does; matching knights show the merge
+function renderHand(){ // your 3 cards: cost, art, stats and what it does; matching knights show the merge
   const p=M.pl[0],box=$("units");if(!p.hand)return;box.innerHTML="";
   const prev=renderHand.prev||[];renderHand.prev=[...p.hand]; // cards that changed since the last draw deal in
+  if(place&&prev[place.i]!==p.hand[place.i])place=null; // the picked card left the hand
   p.hand.forEach((c,i)=>{const f=cardInfo(p.cls,c),n=mergeN(p.hand,i),b=document.createElement("button");b.className="card hc"+(n>1?" merge":"")+(c.startsWith("dis:")?" dis":"");b.id="h_"+i;
     b.title=f.title+(n>1?` You hold ${n}: press Merge (or Shift+${i+1}) to play them as one knight with +${Math.round(KC.merge*(n-1)*100)}% health and damage.`:"");
     b.innerHTML=`<span class="ccost"><em class="ec"></em></span><span class="cart"><img class="${f.pix?"pix":"art"}" src="${f.img}" alt=""></span><span class="cbody"><b><kbd>${i+1}</kbd>${f.name}</b><span class="crole">${f.role}</span>${f.chips?`<span class="cchips">${f.chips}</span>`:""}<span class="cdesc">${f.desc}</span></span>`+
       (n>1?`<span class="cmerge" title="Play all ${n} as one knight: +${Math.round(KC.merge*(n-1)*100)}% health and damage"><em>Merge ×${n}</em> <small>${playCost(0,i,true)} food <s>${playCost(0,i,false)*n}</s></small><span class="cbonus">♥ ${Math.round(f.hp*(1+KC.merge*(n-1)))} · ⚔ ${Math.round(f.dmg*(1+KC.merge*(n-1)))} · +${Math.round(KC.merge*(n-1)*100)}%</span></span><span class="csend">Send 1 · ${playCost(0,i,false)}</span>`:"")+`<i class="cfill"></i>`;
-    b.style.setProperty("--cc",SIGIL[p.cls].col);if(prev[i]!==c)b.classList.add("deal");
-    b.onclick=e=>playCard(0,i,!!e.target.closest(".cmerge"));box.appendChild(b);});
+    b.style.setProperty("--cc",SIGIL[p.cls].col);if(prev[i]!==c)b.classList.add("deal");if(place&&place.i===i)b.classList.add("armed");
+    b.onpointerdown=e=>{if(e.button>0)return;drag={i,merge:!!e.target.closest(".cmerge"),sx:e.clientX,sy:e.clientY,moved:false};};
+    b.onclick=e=>{if(e.detail===0)armCard(i,!!e.target.closest(".cmerge"));}; // keyboard activation; taps and drags go through pointer events
+    box.appendChild(b);});
+  if(p.next){const f=cardInfo(p.cls,p.next),nx=document.createElement("div");nx.className="card next";nx.title="Next card: "+f.name;nx.innerHTML=`<small>Next</small><img class="${f.pix?"pix":"art"}" src="${f.img}" alt="${f.name}">`;box.appendChild(nx);}
   const rb=document.createElement("button");rb.className="card reroll";rb.id="hRe";rb.title=`Refresh: deal 3 new choices (${KC.reroll} food, then ${KC.rerollCd} s to recharge). Key R`;
   rb.innerHTML=`<b>↻</b><small>${KC.reroll} food</small><i class="cfill"></i>`;rb.onclick=()=>refreshHand(0);box.appendChild(rb);}
 function deckScreen(){ // the collection: your boost cards as trading cards; pick up to 6 for this class's loadout
   const cls=pickCls;if(!cls)return;let load=loadLoadout(cls),tab="all";const col=collection(),ORDER=["legend","ultra","rare","common"];
   const art=b=>b.cls?sigilSVG(b.cls,44):`<span class="gl">${STAT[Object.keys(b.fx)[0]][0]}</span>`;
-  $("draft").innerHTML=`<div class="page deckpg"><header class="cx-head"><div class="cx-title"><span class="sig">${sigilSVG(cls,44)}</span><div><span class="tag">${KNIGHT_NAME[cls]}</span><h1>Relics</h1></div></div>
+  let deck=loadDeck(cls);tab="deck";
+  $("draft").innerHTML=`<div class="page deckpg"><header class="cx-head"><div class="cx-title"><span class="sig">${sigilSVG(cls,44)}</span><div><span class="tag">${KNIGHT_NAME[cls]}</span><h1>Deck and relics</h1></div></div>
+    <div class="cx-load"><span class="tag">Battle deck · <b id="dkDN"></b></span><div class="slots" id="dkDeck"></div></div>
     <div class="cx-load"><span class="tag">Relics you bring · <b id="dkN"></b></span><div class="slots" id="dkSlots"></div></div></header>
     <nav class="cx-tabs" id="dkTabs"></nav>
     <div class="cx-grid" id="dkPool"></div>
     <footer class="cf"><button id="dkBack">Back</button><button id="dkClr">Clear</button><span class="sp1"></span><small class="cx-note">Every relic unlocked for testing · values are placeholders</small><button class="go" id="dkGo">To battle</button></footer></div>`;
   const toggle=id=>{if(load.includes(id))load=load.filter(x=>x!==id);else if(load.length>=KC.loadout){toast(`You can bring ${KC.loadout} relics: take one out first`);return;}else load=[...load,id];draw();};
+  const cnt=c=>deck.filter(x=>x===c).length,add=c=>{const dis=c.startsWith("dis:");
+    if(deck.length>=KC.deck)return toast(`A deck holds ${KC.deck} cards: take one out first`);
+    if(dis&&cnt(c))return toast("One copy of each disaster");if(dis&&deck.filter(x=>x.startsWith("dis:")).length>=KC.deckDis)return toast(`Up to ${KC.deckDis} disasters`);
+    if(!dis&&cnt(c)>=KC.deckCopies)return toast(`Up to ${KC.deckCopies} copies of a knight`);deck=[...deck,c];draw();};
+  const drawDeck=()=>{const box=$("dkDeck");box.innerHTML="";for(let k=0;k<KC.deck;k++){const c=deck[k],e=document.createElement("button");e.className="slot"+(c?" on":"");
+      if(c){const f=cardInfo(cls,c);e.style.setProperty("--rc",c.startsWith("dis:")?EMBER:SIGIL[cls].col);e.title=`${f.name} (${cardCost(0,c)} food). Tap to take it out.`;e.innerHTML=`<i><img class="${f.pix?"pix":"art"}" src="${f.img}" alt="" style="width:34px;height:34px;object-fit:contain"></i><b>${f.name}</b>`;e.onclick=()=>{deck=deck.filter((x,j)=>j!==k);draw();};}
+      else{e.disabled=true;e.innerHTML=`<i>+</i>`;e.title="Empty slot: tap a card below";}box.appendChild(e);}
+    $("dkDN").textContent=`${deck.length} of ${KC.deck}`;};
   const draw=()=>{
-    const tabs=[["all","All"],["uni","Universal"],["cls",CLASSES[cls].name]];
+    drawDeck();$("dkClr").textContent=tab==="deck"?"Default deck":"Clear";
+    const tabs=[["deck","Cards"],["all","All relics"],["uni","Universal"],["cls",CLASSES[cls].name]];
     $("dkTabs").innerHTML=tabs.map(([k,n])=>`<button data-k="${k}" aria-pressed="${tab===k}">${n}</button>`).join("");
     for(const b of $("dkTabs").children)b.onclick=()=>{tab=b.dataset.k;draw();};
     $("dkSlots").innerHTML="";for(let k=0;k<KC.loadout;k++){const id=load[k],b=id&&BOOST[id],e=document.createElement("button");e.className="slot"+(b?" on":"");
       if(b){e.style.setProperty("--rc",RARITY[b.rar].col);e.title=`${b.name}: ${boostText(b)}. Tap to take it out.`;e.innerHTML=`<i>${art(b)}</i><b>${b.name}</b>`;e.onclick=()=>toggle(id);}
       else{e.disabled=true;e.innerHTML=`<i>+</i>`;e.title="Empty slot: tap a relic below";}$("dkSlots").appendChild(e);}
+    if(tab==="deck"){const box=$("dkPool");box.innerHTML="";
+      for(const c of deckPool(cls)){const f=cardInfo(cls,c),n=cnt(c),dis=c.startsWith("dis:"),e=document.createElement("button");e.className="tc";e.style.setProperty("--rc",dis?EMBER:SIGIL[cls].col);e.setAttribute("aria-pressed",n>0);
+        e.title=`${f.name}: ${f.desc} Tap to add a copy.`;e.innerHTML=`<span class="tc-rar">${cardCost(0,c)} food · ${dis?"disaster":f.role.replace(/<[^>]*>/g,"")}</span><span class="tc-art"><img class="${f.pix?"pix":"art"}" src="${f.img}" alt="" style="width:62px;height:62px;object-fit:contain"></span><b class="tc-name">${f.name}</b><span class="tc-kind">${f.stats}</span>${n?`<span class="tc-chk" aria-hidden="true">×${n}</span>`:""}`;
+        e.onclick=()=>add(c);box.appendChild(e);}
+      $("dkN").textContent=`${load.length} of ${KC.loadout}`;return;}
     const list=boostsFor(cls).filter(b=>tab==="all"||(tab==="uni"?!b.cls:!!b.cls)).sort((a,b)=>ORDER.indexOf(a.rar)-ORDER.indexOf(b.rar)||!!b.cls-!!a.cls);
     const box=$("dkPool");box.innerHTML="";
     for(const b of list){const r=RARITY[b.rar],c=col[b.id],on=load.includes(b.id),need=c.lv*2,e=document.createElement("button");
@@ -2618,8 +2659,8 @@ function deckScreen(){ // the collection: your boost cards as trading cards; pic
         <span class="tc-foot"><em>Lv ${c.lv}</em><i class="bar"><i style="width:${Math.min(100,c.copies/need*100)}%"></i></i><small>${c.copies}/${need}</small></span>${on?`<span class="tc-chk" aria-hidden="true">✓</span>`:""}`;
       e.onclick=()=>toggle(b.id);box.appendChild(e);}
     $("dkN").textContent=`${load.length} of ${KC.loadout}`;};
-  draw();$("dkBack").onclick=()=>menu();$("dkClr").onclick=()=>{load=[];draw();};
-  $("dkGo").onclick=()=>{saveLoadout(cls,load);newMatch(cls,pickDiff);M.pl[0].boosts=[...load];startRound();};
+  draw();$("dkBack").onclick=()=>menu();$("dkClr").onclick=()=>{if(tab==="deck")deck=defaultDeck(cls);else load=[];draw();};
+  $("dkGo").onclick=()=>{if(!deckOk(cls,deck)){tab="deck";draw();toast(`Your deck needs ${KC.deck} cards`);return;}saveDeck(cls,deck);saveLoadout(cls,load);newMatch(cls,pickDiff);M.pl[0].boosts=[...load];M.pl[0].deck=[...deck];startRound();};
   show("draft");}
 function renderOrder(){const a=R&&R.order[0]==="advance";for(const[id,on]of[["ordAdv",a],["ordHold",!a]]){const el=$(id);if(el){el.setAttribute("aria-pressed",on);el.classList.toggle("on",on);}}}
 // HUD writes only touch the page when a value changes, so an idle frame costs no style recalculation
@@ -3301,22 +3342,35 @@ function draftScreen(){
   $("dGo").disabled=false;$("dGo").textContent=M.online?"Ready":"To battle";
   $("dGo").onclick=()=>{p.pts-=spent();for(const k of cart.u)grant(p,"u",k);for(const k of cart.d)grant(p,"d",k);for(const k of cart.t)grant(p,"t",k);if(!M.online)return startRound();
     $("dGo").disabled=true;$("dGo").textContent="Waiting for your opponent…";
-    if(NET.role==="h")NET.ready=M.round;else{NET.sent=M.round;NET.rm.presence({d:{rd:M.round,u:p.ups,d:p.dis,t:p.tac,b:loadLoadout(p.cls)}}).catch(()=>{});}};
+    if(NET.role==="h")NET.ready=M.round;else{NET.sent=M.round;NET.rm.presence({d:{rd:M.round,u:p.ups,d:p.dis,t:p.tac,b:loadLoadout(p.cls),k:loadDeck(p.cls)}}).catch(()=>{});}};
   show("draft");
 }
 
 // ======================= input =======================
 function world(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left-ox)/scale,(e.clientY-r.top-oy)/scale];}
+// place: a picked knight card waiting for a spot {i,merge,x}; drag: a card being dragged from the dock
+function armCard(i,merge){const p=M.pl[0],c=p.hand&&p.hand[i];if(!c||state!=="play")return;
+  if(!SP[c]){playCard(0,i,merge);return;} // a disaster hits the whole field: no spot to pick
+  if(place&&place.i===i&&place.merge===merge){playCard(0,i,merge);return;} // tapped twice: send it from the nest
+  place={i,merge,x:null};if(!armCard.told){armCard.told=1;toast("Tap your side of the field to drop it there. Tap the card again to send it from the nest.");}renderHand();}
+const overField=e=>document.elementFromPoint(e.clientX,e.clientY)===cv; // the bare field, not the dock or a bar over it
+addEventListener("pointermove",e=>{
+  if(drag&&!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>14){drag.moved=true;if(SP[M.pl[0].hand[drag.i]]){place={i:drag.i,merge:drag.merge,x:null};renderHand();}else drag=null;}
+  if(place)place.x=overField(e)?world(e)[0]:null;});
+addEventListener("pointerup",e=>{const d=drag;drag=null;if(!d||state!=="play")return;
+  if(!d.moved){armCard(d.i,d.merge);return;}
+  if(place&&overField(e))playCard(0,place.i,place.merge,world(e)[0]);else{place=null;renderHand();}}); // released over the dock: cancelled
+addEventListener("pointercancel",()=>{drag=null;});
 cv.addEventListener("pointermove",e=>{if(aim)aim.x=world(e)[0];});
-cv.addEventListener("pointerdown",e=>{if(state!=="play"||!aim)return;const[x]=world(e);cast(0,aim.type,x);renderDock();});
-cv.addEventListener("contextmenu",e=>{e.preventDefault();aim=null;});
+cv.addEventListener("pointerdown",e=>{if(state!=="play")return;if(place&&!drag){playCard(0,place.i,place.merge,world(e)[0]);return;}if(!aim)return;const[x]=world(e);cast(0,aim.type,x);renderDock();});
+cv.addEventListener("contextmenu",e=>{e.preventDefault();aim=null;if(place){place=null;renderHand();}});
 addEventListener("keydown",e=>{
   if(state!=="play")return;
-  if(e.key==="Escape"){aim=null;return;}
+  if(e.key==="Escape"){aim=null;if(place){place=null;renderHand();}return;}
   if(e.key==="p"||e.key==="P"){pause();return;}
   if(e.key==="a"||e.key==="A"){setAuto(!autoOn);return;}
   if(e.key==="r"||e.key==="R"){refreshHand(0);return;}
-  const d=/^Digit(\d)$/.exec(e.code),i=d?+d[1]-1:+e.key-1;if(i>=0&&i<KC.hand){playCard(0,i,e.shiftKey);return;} // Shift+number merges
+  const d=/^Digit(\d)$/.exec(e.code),i=d?+d[1]-1:+e.key-1;if(i>=0&&i<KC.hand){armCard(i,e.shiftKey);return;} // a number picks the card (again: send it from the nest); Shift+number merges
 });
 function pause(){if(state!=="play")return;if(M&&M.online){toast("An online match can't be paused");return;}state="pause";show("pause");}
 $("sndMenu").onclick=$("sndBtn").onclick=$("sndPause").onclick=()=>setSound(!soundOn);
@@ -3420,7 +3474,7 @@ function netTick(){ // every frame, both seats
     const g=NET.gp;
     if(state==="draft"&&NET.ready===M.round&&g&&g.d&&g.d.rd===M.round){netDraftIn(M.pl[1],g.d);startRound();}
     if(state==="play"&&g&&Array.isArray(g.i))for(const o of g.i)if(Array.isArray(o)&&o[0]>NET.inSeq){NET.inSeq=o[0];
-      if(o[1]==="p"&&(o[2]|0)===o[2]&&o[2]>=0&&o[2]<KC.hand)playCard(1,o[2],!!o[3]);
+      if(o[1]==="p"&&(o[2]|0)===o[2]&&o[2]>=0&&o[2]<KC.hand)playCard(1,o[2],!!o[3],typeof o[4]==="number"&&o[4]>=0?o[4]:undefined);
       else if(o[1]==="r")refreshHand(1);
       else if(o[1]==="c"&&DIS[o[2]])cast(1,o[2],mx(+o[3]||0));else if(o[1]==="s")callSwarm(1);else if(o[1]==="a")M.pl[1].auto=!!o[2];else if(o[1]==="k"&&TACS[o[2]]&&!(R.clash&&!R.clash.done))R.tac[1]=o[2];}
     const ph=state==="draft"?"draft":R&&(state==="play"||state==="rend")?"play":"lobby";
@@ -3438,6 +3492,7 @@ function netDraftIn(p,d){ // host: the guest's council picks, checked against wh
   p.ups={};for(const k in obj(d.u))if(UPS[k]&&UPS[k].cls===p.cls)p.ups[k]=canLevel(k)?lv(d.u[k]):1;
   p.dis={};for(const k in obj(d.d))if(DIS[k])p.dis[k]=Math.max(0,Math.min(2,d.d[k]|0));
   p.tac={};for(const k in obj(d.t))if(TACTICS[k])p.tac[k]=lv(d.t[k]);
+  if(deckOk(p.cls,d.k))p.deck=d.k.slice();
   if(Array.isArray(d.b))p.boosts=[...new Set(d.b)].filter(id=>BOOST[id]&&(!BOOST[id].cls||BOOST[id].cls===p.cls)).slice(0,KC.loadout);
 }
 function netApply(g){ // guest: lay the host's snapshot over the local, mirrored round
