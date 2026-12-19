@@ -3662,18 +3662,25 @@ function music(){
     mNext+=step;mStep++;}
 }
 let lastT=0,acc=0;
+function tween(a){ // draw each knight and shot where it is between the last two 60 Hz steps, so motion stays smooth on 90/120 Hz screens and uneven frames; returns the undo
+  if(!R||a>=1)return()=>{};const U=[],S=[];
+  for(const u of R.units)if(u.x0!=null){U.push([u,u.x,u.alt]);u.x=u.x0+(u.x-u.x0)*a;if(u.a0!=null&&u.alt!=null)u.alt=u.a0+(u.alt-u.a0)*a;}
+  for(const s of R.shots)if(s.x0!=null){S.push([s,s.x,s.y]);s.x=s.x0+(s.x-s.x0)*a;s.y=s.y0+(s.y-s.y0)*a;}
+  return()=>{for(const[u,x,al]of U){u.x=x;u.alt=al;}for(const[s,x,y]of S){s.x=x;s.y=y;}};}
 function frame(now){
   requestAnimationFrame(frame);
   try{
   acc=Math.min(acc+Math.min(.1,((now||0)-(lastT||now||0))/1000),4*DT);lastT=now; // fixed 60 steps a second whatever the screen draws: a slow phone no longer plays in slow motion
-  if(state==="play"){let n=0;while(acc>=DT&&n++<4){NET.role==="g"?netGuestStep():update();acc-=DT;if(R.over)break;}if(R.over)renderDock();}
+  if(state==="play"){let n=0;while(acc>=DT&&n++<4){for(const u of R.units){u.x0=u.x;u.a0=u.alt;}for(const s of R.shots){s.x0=s.x;s.y0=s.y;}NET.role==="g"?netGuestStep():update();acc-=DT;if(R.over)break;}if(R.over)renderDock();}
   netTick();
   const d=DPR(),S=scale,O=ox,P=oy;scale*=d;ox*=d;oy*=d;
+  const untween=tween(state==="play"&&R&&!R.over?Math.min(1,acc/DT):1);try{
   ctx=main;main.imageSmoothingEnabled=true;draw();
   main.setTransform(scale,0,0,scale,ox+shake[0]*scale,oy+shake[1]*scale);main.imageSmoothingEnabled=true;main.imageSmoothingQuality="high";flush(main);ctx=main;drawOver();
+  }finally{untween();}
   if(baked&&R){main.setTransform(1,0,0,1,0,0);main.imageSmoothingEnabled=true;main.drawImage(baked.front,0,0);}
-  if(!GRAIN)GRAIN=main.createPattern(grainTile(),"repeat"); // film grain, re-rolled twelve times a second
-  {const t=calm?0:(performance.now()/83|0),gx=t*97%256,gy=t*57%256;main.setTransform(1,0,0,1,-gx,-gy);main.fillStyle=GRAIN;main.fillRect(0,0,main.canvas.width+gx,main.canvas.height+gy);main.setTransform(1,0,0,1,0,0);}
+  if(!GRAIN)GRAIN=main.createPattern(grainTile(),"repeat"); // film grain, held still: re-rolled 12 times a second it flickered over everything and read as a low frame rate
+  {const gx=0,gy=0;main.setTransform(1,0,0,1,-gx,-gy);main.fillStyle=GRAIN;main.fillRect(0,0,main.canvas.width+gx,main.canvas.height+gy);main.setTransform(1,0,0,1,0,0);}
   scale=S;ox=O;oy=P;
   hud();
   }catch(err){console.error(err);const t=performance.now();if(!(t-(frame.errT||-1e9)<10000)){frame.errT=t;toast("Something went wrong. Quit to the menu to restart.");}}
