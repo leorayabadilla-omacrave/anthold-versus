@@ -2380,21 +2380,21 @@ function draw(){
     if(u.under){if(Math.random()<.2)R.puffs.push({x:u.x,y:groundY(u.x)-2,vx:0,vy:-.5,life:20});continue;}
     if(u.pupa>0){pod(u.x,y-12,8,13);continue;}
     if(u.cocoon>0){pod(u.x,y-14,9,15);continue;}
-    const sh=spr.height/(spr.k||1)*px,hop=u.hop>0?-Math.sin(u.hop/20*Math.PI)*(u.hopH||40):0,
-      bob=calm||grounded?0:fl?(u.sp.cls==="butterflies"?Math.sin(clock*9*Math.PI/2+u.id)*3.5:Math.sin(clock*7+u.id)*1.8+Math.sin(clock*31+u.id)*.5):-Math.abs(Math.sin((u.stride||0)*Math.PI*2))*(WALK_PNG[u.sp.id]?.8:3.2)*(u.sp.size||1), // the fitted walks bob on their own
+    const sheet=hasAnim(u.sp),sh=spr.height/(spr.k||1)*px,hop=u.hop>0?-Math.sin(u.hop/20*Math.PI)*(u.hopH||40):0,
+      bob=calm||grounded?0:fl?(u.sp.cls==="butterflies"?Math.sin(clock*9*Math.PI/2+u.id)*3.5:Math.sin(clock*7+u.id)*1.8+Math.sin(clock*31+u.id)*.5):sheet?0:-Math.abs(Math.sin((u.stride||0)*Math.PI*2))*(WALK_PNG[u.sp.id]?.8:3.2)*(u.sp.size||1), // the fitted walks bob on their own
       kk=u.cd*(u.sp.rate||1),eng=R.t-(u.engT??-9)<.15,ranged=u.sp.range>40,
-      lunge=calm||!eng?0:kk>.72&&kk<=1.01?Math.sin((1-kk)/.28*Math.PI):0, // snap out and back right after a strike
-      wind=calm||!eng?0:kk<.22?(.22-kk)/.22:0, // rear back just before the next blow
+      lunge=calm||!eng||sheet?0:kk>.72&&kk<=1.01?Math.sin((1-kk)/.28*Math.PI):0, // snap out and back right after a strike
+      wind=calm||!eng||sheet?0:kk<.22?(.22-kk)/.22:0, // rear back just before the next blow
       pose=calm||!eng?0:wind>0?1:lunge>.1?2:0,pspr=animPose(u,spr,eng&&!calm,kk,wind,lunge,clock)||(pose?bugSprite(u.sp,0,u.team,pose):spr), // wind-up and strike are drawn with the attacking body part
-      jit=u.flash>0&&!calm?(Math.random()-.5)*3:0,yy=y-sh/2+hop+bob+2-wind*(ranged?0:1.5)-(u.toss>0?Math.sin(u.toss/16*Math.PI)*14:0),
-      tilt=(!fl&&u.stride>0&&!u.atk?u.dir*(.05+Math.sin((u.stride||0)*Math.PI*4)*.02):0)+(ranged?0:-u.dir*wind*.1+u.dir*lunge*.06)+(u.toss>0?-u.dir*Math.sin(u.toss/16*Math.PI)*.5:0)+(fl&&!grounded?u.dir*(u.pitch+.07):0)+(calm?0:(fl?Math.sin(clock*3+u.id)*.06:Math.sin((u.stride||0)*Math.PI*2)*.04)+(u.hop>0?u.dir*.35*Math.cos(u.hop/20*Math.PI):0));
+      jit=u.flash>0&&!calm&&!sheet?(Math.random()-.5)*3:0,yy=y-sh/2+hop+bob+2-wind*(ranged?0:1.5)-(u.toss>0?Math.sin(u.toss/16*Math.PI)*14:0),
+      tilt=(!sheet&&!fl&&u.stride>0&&!u.atk?u.dir*(.05+Math.sin((u.stride||0)*Math.PI*4)*.02):0)+(ranged?0:-u.dir*wind*.1+u.dir*lunge*.06)+(u.toss>0?-u.dir*Math.sin(u.toss/16*Math.PI)*.5:0)+(fl&&!grounded?u.dir*(u.pitch+.07):0)+(calm||sheet&&!fl?0:(fl?Math.sin(clock*3+u.id)*.06:Math.sin((u.stride||0)*Math.PI*2)*.04)+(u.hop>0?u.dir*.35*Math.cos(u.hop/20*Math.PI):0));
     {const fk=frK(u.team);if(fk>0){const fl2=calm?0:Math.sin(clock*14+u.id);ctx.globalAlpha=fk*(.3+.12*fl2);ctx.fillStyle=EMBER;ctx.beginPath();ctx.ellipse(u.x,yy,(15+3*fl2)*(u.sp.size||1),12,0,0,7);ctx.fill(); // frenzy: a flickering ember glow and speed streaks, fading with the frenzy
       if(!calm&&!eng){ctx.globalAlpha=fk*.7;ctx.strokeStyle=EMBER;ctx.lineWidth=2;ctx.lineCap="round";for(const o of[-6,0,6]){const L=10+((clock*40+u.id*7+o)%12);ctx.beginPath();ctx.moveTo(u.x-u.dir*(16+L),yy+o);ctx.lineTo(u.x-u.dir*16,yy+o);ctx.stroke();}}ctx.globalAlpha=1;}}
     {const hk=fl?Math.max(.3,1-altOf(u)/160):1,sz=Math.pow(u.sp.size||1,.6)*(u.star>1?1+.15*(u.star-1):1)*(u.vet?VET.scale:1),gy=groundY(u.x)-1+dep(u); // the one shadow every knight casts (the sprites carry none): sized to the knight, fading as a flyer climbs
      ctx.fillStyle="rgba(23,17,14,.13)";ctx.globalAlpha=hk;ctx.beginPath();ctx.ellipse(u.x,gy,26*sz*hk,6*sz*hk,0,0,7);ctx.fill();
      ctx.fillStyle="rgba(23,17,14,.2)";ctx.beginPath();ctx.ellipse(u.x,gy,17*sz*hk,3.6*sz*hk,0,0,7);ctx.fill();ctx.globalAlpha=1;}
     if(isTroop(u.sp)){const hk=fl?Math.max(.35,1-altOf(u)/160):1,rx=25*(u.sp.size||1)*hk,ry=6*hk,gy=groundY(u.x)-1+dep(u);ctx.fillStyle=TEAMC[u.team];ctx.globalAlpha=.3*hk;ctx.beginPath();ctx.ellipse(u.x,gy,rx,ry,0,0,7);ctx.fill();ctx.globalAlpha=hk;ctx.strokeStyle=TEAMC[u.team];ctx.lineWidth=2.5;ctx.stroke();ctx.globalAlpha=1;} // knights look alike on both sides: a team ring at their feet
-    const qx=u.x+u.dir*(ranged?-lunge*2:lunge*5-wind*2)+jit+(u.kbv||0),ol=isTroop(u.sp)?[[-3.5,0],[3.5,0],[0,-3.5],[0,3.5]].map(([a,b])=>sprite2(teamSprite(pspr,u.team),qx+a,yy+b,tilt,px,u.dir<0)):[];
+    const qx=u.x+u.dir*(ranged?-lunge*2:lunge*5-wind*2)+jit+(u.kbv||0),ol=[]; // no team halo round the knight: it buried the art; the ring at its feet says whose it is
     const q=sprite2(pspr,qx,yy,tilt,px,u.dir<0);
     if(u.hop>0){q.h*=1.12;q.w*=.92;}else if(lunge>0&&!ranged){q.w*=1+.06*lunge;q.h*=1-.04*lunge;}for(const o of ol){o.w=q.w;o.h=q.h;}
     if(u.flash>3&&!calm){ctx.globalAlpha=.7;const fq=sprite2(flashSprite(pspr),q.x,q.y,q.a,px,u.dir<0);fq.w=q.w;fq.h=q.h;ctx.globalAlpha=1;} // struck: flash pale
@@ -3663,10 +3663,15 @@ function music(){
 }
 let lastT=0,acc=0;
 function tween(a){ // draw each knight and shot where it is between the last two 60 Hz steps, so motion stays smooth on 90/120 Hz screens and uneven frames; returns the undo
-  if(!R||a>=1)return()=>{};const U=[],S=[];
-  for(const u of R.units)if(u.x0!=null){U.push([u,u.x,u.alt]);u.x=u.x0+(u.x-u.x0)*a;if(u.a0!=null&&u.alt!=null)u.alt=u.a0+(u.alt-u.a0)*a;}
-  for(const s of R.shots)if(s.x0!=null){S.push([s,s.x,s.y]);s.x=s.x0+(s.x-s.x0)*a;s.y=s.y0+(s.y-s.y0)*a;}
+  if(!R)return()=>{};const U=[],S=[];
+  for(const u of R.units){U.push([u,u.x,u.alt]);if(u.x0!=null&&a<1){u.x=u.x0+(u.x-u.x0)*a;if(u.a0!=null&&u.alt!=null)u.alt=u.a0+(u.alt-u.a0)*a;}}
+  spread();
+  if(a<1)for(const s of R.shots)if(s.x0!=null){S.push([s,s.x,s.y]);s.x=s.x0+(s.x-s.x0)*a;s.y=s.y0+(s.y-s.y0)*a;}
   return()=>{for(const[u,x,al]of U){u.x=x;u.alt=al;}for(const[s,x,y]of S){s.x=x;s.y=y;}};}
+function spread(){ // drawing only: melee knights bunched on one spot step back into a file so each can be seen; the rules keep the real spot
+  // ponytail: shots and hits still aim at the real spot, so one can land a body or two ahead of a knight at the back of a file
+  for(const t of[0,1]){const d=t?-1:1,f=R.units.filter(u=>u.team===t&&!u.dead&&isTroop(u.sp)&&!u.sp.fly&&u.sp.range<=40).sort((p,q)=>(q.x-p.x)*d);let lim=null;const back=R.bases[t].x+d*110; // never filed back into their own nest
+    for(const u of f){const gap=40*Math.pow(u.sp.size||1,.6);let tx=lim==null?u.x:d>0?Math.min(u.x,lim-gap):Math.max(u.x,lim+gap);if((tx-back)*d<0)tx=d>0?Math.max(tx,Math.min(u.x,back)):Math.min(tx,Math.max(u.x,back));lim=tx;u.sx=(u.sx||0)+(tx-u.x-(u.sx||0))*.15;u.x+=u.sx;}}}
 function frame(now){
   requestAnimationFrame(frame);
   try{
