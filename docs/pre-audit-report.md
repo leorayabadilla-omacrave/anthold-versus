@@ -84,6 +84,17 @@ Answers the main design finding: the player had too few real decisions in a matc
 
 **Not tested:** online play with placement and decks (needs two players in a claude.ai room).
 
+## Visual pass: battle readability
+
+- **Team colours.** Blue is always you, red always them: a team-coloured outline around every knight, a filled ring at its feet, its health bar and the top nest bar. The old team ring never drew, because its knight check read an image table that is now empty; that is fixed.
+- **Bigger knights** (+17%), drawn in shallow ranks so a crowd no longer collapses into one blob. Attackers at a nest spread along its front.
+- **Battle cards** show art, name, role and cost; stats and descriptions stay in the deck builder.
+- **Drop feedback:** a placed knight lands with a dust burst and a small shake.
+- **Disaster banner** is slimmer and sits near the top instead of covering the middle of the field.
+- **End screen:** knights hatched, knights lost and nest damage for both sides, plus a Rematch button (offline).
+- **Bugs fixed:** card cost badges no longer draw over the end screen; nest health never shows below zero.
+- **Still open:** mixed art styles (painted arenas, pixel knights, paper interface), frequent text pop-ups over the field, and the main menu's web-page feel.
+
 ---
 
 ## Blockers

@@ -33,7 +33,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 .who{font:400 24px/1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side b{font:700 17px var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
 .bar{display:inline-block;width:min(220px,22vw);height:12px;background:var(--paper);border:2px solid var(--ink)}
-.bar i{display:block;height:100%;background:var(--ink);transition:width .15s}
+.bar i{display:block;height:100%;background:#2f78d6;transition:width .15s}
 .bar.red i{background:var(--ember);margin-left:auto}
 #score{text-align:center}
 #rnd{display:block;font:400 22px/1 var(--display)}
@@ -322,7 +322,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #units .card.reroll b{font:700 24px/1 var(--body)}#units .card.reroll small{display:block;font:700 10px var(--body);color:var(--muted)}
 #units .card.reroll .cfill{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,1)*100%);background:var(--ember)}#units .card.reroll:not(.poor) .cfill{opacity:0}
 #units .card.reroll:disabled{opacity:.6}
-#units .hc{touch-action:none}#dock #units .card.next img{width:40px!important;height:40px!important;object-fit:contain;transform:none!important;position:static!important}.deckpg .cx-head{flex-wrap:wrap}.deckpg #dkDeck{flex-wrap:wrap}.deckpg #dkDeck .slot{width:56px;height:68px}.deckpg .tc-art{overflow:hidden}.deckpg .tc-art img.art{width:100%!important;height:100%!important;border:0;border-radius:50%;object-fit:cover}#units .hc.armed{outline:3px solid var(--ember);outline-offset:2px;transform:translateY(-6px)}
+#units .hc{touch-action:none}.overlay{z-index:50}#disBanner{top:9%!important}#disBanner>div{padding:3px 0 6px!important;box-shadow:0 4px 0 var(--ember),0 -4px 0 var(--ember)!important}#disBanner.foe>div{box-shadow:0 4px 0 var(--ink),0 -4px 0 var(--ink)!important}#disBanner span{font-size:11px!important}#disBanner b{font-size:clamp(26px,4.6vw,52px)!important}.rstats{border-collapse:collapse;font:600 15px/1.3 var(--body);margin:4px 0 6px}.rstats th{text-align:left;font-weight:600;color:var(--muted);padding:3px 18px 3px 0}.rstats td{text-align:right;font-weight:700;padding:3px 0 3px 18px;font-variant-numeric:tabular-nums}.rstats thead td{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.rstats tr+tr th,.rstats tr+tr td{border-top:1px solid rgba(23,17,14,.15)}#dock #units .hc .cchips,#dock #units .hc .cdesc{display:none!important}#dock #units .hc:not(.merge) .crole{grid-row:2/4;align-self:center;font-size:15px!important}#dock #units .card.next img{width:40px!important;height:40px!important;object-fit:contain;transform:none!important;position:static!important}.deckpg .cx-head{flex-wrap:wrap}.deckpg #dkDeck{flex-wrap:wrap}.deckpg #dkDeck .slot{width:56px;height:68px}.deckpg .tc-art{overflow:hidden}.deckpg .tc-art img.art{width:100%!important;height:100%!important;border:0;border-radius:50%;object-fit:cover}#units .hc.armed{outline:3px solid var(--ember);outline-offset:2px;transform:translateY(-6px)}
 
 #dock .card.hire{position:relative;display:grid;align-content:center;justify-items:start;gap:2px;min-width:0;padding:4px 10px;overflow:hidden}
 #dock .card.hire b{font:700 13px var(--body);text-transform:uppercase;letter-spacing:.04em}#dock .card.hire small{display:block;font:600 11px var(--body);color:var(--muted)}
@@ -532,7 +532,8 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
   <span class="tag" id="rTag"></span>
   <h1 id="rTitle"></h1>
   <p id="rText"></p>
-  <div><button class="go" id="rGo">Next round</button></div>
+  <table class="rstats" id="rStats"></table>
+  <div class="row"><button class="go" id="rAgain">Rematch</button><button id="rGo">Next round</button></div>
 </div></div>
 
 <div id="rotate" aria-live="polite"><div><b>Turn your phone sideways</b><span>The meadow is wide. Play in landscape.</span></div></div>
@@ -807,7 +808,8 @@ function playCard(team,i,merge=true,x){ // play the i-th card at spot x (none: f
   if(p.lockT&&R.t<p.lockT[i])return false;const say=team===0&&!p.auto?toast:()=>{};
   const cost=playCost(team,i,merge),n=merge?mergeN(p.hand,i):1;if(p.food<cost){say(`Not enough food: ${cost} needed`);return false;}
   if(c.startsWith("dis:")){const k=c.slice(4);p.dis[k]=1;R.disCd[team][k]=0;if(!cast(team,k))return false;}
-  else{if(capFull(team,c,n)){say("Your army is full: wait for a knight to fall");return false;}for(const u of spawn(team,c,deployX(team,x))){u.star=n;if(n>1){u.maxHp*=1+KC.merge*(n-1);u.hp=u.maxHp;}}if(n>1&&team===0)toast(`${SP[c].name} ×${n}: merged into one stronger knight`);}
+  else{if(capFull(team,c,n)){say("Your army is full: wait for a knight to fall");return false;}if(x!=null){const dx=deployX(team,x);for(let k=0;k<12;k++)R.puffs.push({x:dx+(Math.random()-.5)*36,y:groundY(dx)-2,vx:(Math.random()-.5)*2.6,vy:-Math.random()*1.4,life:30});R.shakeT=Math.max(R.shakeT||0,4);}
+    for(const u of spawn(team,c,deployX(team,x))){u.star=n;if(n>1){u.maxHp*=1+KC.merge*(n-1);u.hp=u.maxHp;}}if(n>1&&team===0)toast(`${SP[c].name} ×${n}: merged into one stronger knight`);}
   p.food-=cost;{const dealt=[i,...p.hand.map((h,j)=>j!==i&&h===c?j:-1).filter(j=>j>=0)].slice(0,n);dealHand(p,dealt);p.lockT=p.lockT||[0,0,0];for(const j of dealt)p.lockT[j]=R.t+.25;}sfx("hatch",{x:deployX(team,x)??R.bases[team].x,team});
   if(team===0){place=null;renderHand();}return true;}
 
@@ -875,7 +877,7 @@ const BASE_X=[130,1270];
 function startRound(preview){
   const map0=MAPS[M.arena||0],map=NET.role==="g"?{...map0,terrain:map0.terrain.map(([x,y])=>[mx(x),y]).reverse()}:map0; // the guest plays from the left too, so its field is the host's, mirrored
   R={map,ground:smooth(map.terrain.map(([x,y])=>[x,y+KC.laneDepth]),3), // the measured line is the floor's back rim; walk a little way into the floor so feet and nests sit on it
-    t:0,units:[],shots:[],effects:[],walls:[],fx:[],puffs:[],nid:0,over:false,shakeT:0,
+    t:0,units:[],shots:[],effects:[],walls:[],fx:[],puffs:[],nid:0,over:false,shakeT:0,made:[0,0],
      bases:M.pl.map((p,i)=>({x:BASE_X[i],hp:KC.nest,max:KC.nest,gcd:1,flash:0})),
      disCd:[{},{}],botT:0,callT:[15,15],winner:-1,count:3,fightT:0,hits:[],rally:[0,0],waves:[],stand:[0,0],frenzy:[0,0],wv:[],front:WW/2,mark:0,tac:["charge","charge"],clashT:1e9,clashN:0,clash:null,order:["advance","advance"],waveT:KC.wave.first};
   M.pl[0].auto=autoOn&&NET.role!=="g";if(NET.role==="g"&&autoOn)setTimeout(()=>netOrder(["a",1]),500);
@@ -980,7 +982,7 @@ function spawn(team,id,x){
     if(DEPLOY[sp.cls].pupa&&id!=="maggot"&&!sp.bug&&(sp.cost>=30||sp.fly)){u.pupa=DEPLOY[sp.cls].pupa;} // beetles pupate, butterflies chrysalis
     if(sp.fly){const a=AIR[sp.cls]||AIR.flies;u.baseAlt=a[0]+Math.random()*(a[1]-a[0]);u.alt=0; // hatches on the ground and takes off
 u.flyT=(sp.steady?14:a[2])*(.6+Math.random()*.4);}
-    R.units.push(u);out.push(u);
+    R.units.push(u);out.push(u);if(isTroop(sp))R.made[team]++;
   }
   return out;
 }
@@ -1075,7 +1077,7 @@ function pickTarget(u){ // nearest enemy in reach, roughly ahead; walls block wa
     const d=Math.abs(e.x-u.x);if(d<=reach+(e.sp.size||1)*6&&d<bd){bd=d;best=e;}
   }
   if(!best&&!isAir(u))for(const w of R.walls){if(w.team===u.team||w.hp<=0)continue;const dx=(w.x-u.x)*u.dir;if(dx>-10&&dx<reach+18&&dx<bd){bd=dx;best=w;}}
-  if(!best){const b=R.bases[1-u.team];if(Math.abs(b.x-u.x)<NEST.r+reach)best=b;}
+  if(!best){const b=R.bases[1-u.team];if(Math.abs(b.x-u.x)<NEST.r+reach+(u.id*13)%40)best=b;}
   return best;
 }
 
@@ -1479,15 +1481,21 @@ function endRound(w){
   $("rTitle").textContent=w<0?"A draw":done?(w===0?"Your colony wins the war!":"Your colony has fallen"):(w===0?"Round won!":"Round lost");
   $("rText").textContent=w<0?"Both nests fell in the same moment.":done?(w===0?`You broke the ${en}' nest.`:`The ${en} broke your nest.`)
     :"";
-  $("rGo").textContent=done?"Back to the menu":"Next round";
+  {const alive=t=>R.units.filter(u=>u.team===t&&!u.dead&&isTroop(u.sp)).length,dmg=t=>Math.round(R.bases[1-t].max-Math.max(0,R.bases[1-t].hp)),
+    row=(k,a,b)=>`<tr><th>${k}</th><td>${a}</td><td>${b}</td></tr>`;
+   $("rStats").innerHTML=`<thead><tr><th></th><td>You</td><td>${en}</td></tr></thead>`+row("Knights hatched",R.made[0],R.made[1])+row("Knights lost",R.made[0]-alive(0),R.made[1]-alive(1))+row("Nest damage dealt",dmg(0),dmg(1));}
+  $("rGo").textContent=done?"Menu":"Next round";$("rGo").className=M.online?"go":"";
   $("rGo").onclick=done?menu:()=>{M.round++;draftScreen();};
+  $("rAgain").hidden=!!M.online;$("rAgain").onclick=()=>{const a=M.pl[0],b=M.pl[1].cls,d=M.diff;newMatch(a.cls,d);M.pl[1]=mkPlayer(b,1);M.pl[0].boosts=a.boosts;M.pl[0].deck=a.deck;startRound();};
   setTimeout(()=>{if(state==="rend")show("rend");},1200);
 }
 
 // ======================= ink-and-ember bugs: flat brush silhouettes, bone ring eyes, folk markings, printed a hair off-register =======================
 // your army is ink with ember markings; the enemy is ember with ink markings. Each frame re-jitters the brush edge so lines boil like hand-drawn animation.
 // pose 0 = moving, 1 = wind-up, 2 = strike: every attack is drawn with the body part that delivers it (see WEAPON).
-const KRES=4,INKC="#17110e",EMBER="#cf3d26",BONE="#f6eed3",PAPER="#ebe2c0";
+const KRES=4,INKC="#17110e",EMBER="#cf3d26",BONE="#f6eed3",PAPER="#ebe2c0",TEAMC=["#2f78d6",EMBER]; // team colours: blue is always you, red always them
+const isTroop=sp=>!sp.bug&&sp.id!=="maggot"&&!sp.forage; // a played knight: not a free wave insect, a maggot or a forager
+const dep=u=>u.sp.fly?0:((u.id*7)%5-2)*4; // a little depth per walker, so a crowd stands in ranks instead of one blob
 function shade(hex,amt){const n=parseInt(hex.slice(1),16),f=v=>Math.round(amt>0?v+(255-v)*amt:v*(1+amt));return"rgb("+f(n>>16&255)+","+f(n>>8&255)+","+f(n&255)+")";}
 function seeded(n){let s=Math.abs(n|0)%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647;}
 const hashStr=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h;};
@@ -1505,6 +1513,7 @@ const WEAPON=sp=>sp.plan==="ant"?(sp.id==="bullet"||sp.id==="fire"?"sting":sp.ja
   :sp.plan==="cricket"?(sp.kick?"kick":"bite")
   :sp.plan==="scorpion"?(sp.whip?"spray":sp.notail||sp.grab?"pinch":"sting"):"bite";
 const spriteCache={};
+function teamSprite(s,t){s.tm=s.tm||[];if(!s.tm[t]){const o=document.createElement("canvas");o.width=s.width;o.height=s.height;o.k=s.k;const g=o.getContext("2d");g.drawImage(s,0,0);g.globalCompositeOperation="source-in";g.fillStyle=TEAMC[t];g.fillRect(0,0,o.width,o.height);s.tm[t]=o;}return s.tm[t];} // a solid team-colour silhouette, drawn just behind the knight as an outline
 function flashSprite(s){if(!s.fl){const o=document.createElement("canvas");o.width=s.width;o.height=s.height;o.k=s.k;const g=o.getContext("2d");g.drawImage(s,0,0);g.globalCompositeOperation="source-in";g.fillStyle=BONE;g.fillRect(0,0,o.width,o.height);s.fl=o;}return s.fl;} // a pale silhouette for the hit flash
 // ======================= species models: redesigned bodies for all 41 species (see mockups/species-models and mockups/species-sheets)
 // drawn side-on in ink, ember and bone, fitted to each species' old sprite length so sizes and hitboxes don't change
@@ -2368,9 +2377,9 @@ function draw(){
     const m=c=>{c.moveTo(w.x-18,g);c.quadraticCurveTo(w.x-12,g-46*k,w.x,g-48*k);c.quadraticCurveTo(w.x+12,g-46*k,w.x+18,g);c.closePath();};
     ctx.fillStyle=w.flash>0?EMBER:INK;ctx.beginPath();m(ctx);ctx.fill();tri2(ctx,w.x,g-22*k,7,w.flash>0?INK:EMBER);if(w.flash>0)w.flash--;}
   // units: ink-and-ember bugs that bob, lean, lunge when they strike and stretch when they leap
-  for(const u of R.units){
-    const y=posY(u),fl=u.sp.fly,ph=clock*(fl?(u.sp.cls==="butterflies"?9:24):10)+u.id,grounded=fl&&(u.restT>0||altOf(u)<4),
-      spr=animSprite(u.sp,0,grounded||calm||u.still&&!u.atk?0:Math.floor((u.stride||0)*8)%8)||bugSprite(u.sp,grounded?4:(ph|0)&3,u.team),px=2.4*(u.vet?VET.scale:1)*(u.star>1?1+.15*(u.star-1):1),vy=y-(u.lastY??y);u.lastY=y;u.pitch=(u.pitch||0)*.85+Math.max(-.45,Math.min(.45,vy*.07))*.15; // nose follows the climb or dive
+  for(const u of [...R.units].sort((a,b)=>dep(a)-dep(b))){ // back ranks first
+    const y=posY(u)+dep(u),fl=u.sp.fly,ph=clock*(fl?(u.sp.cls==="butterflies"?9:24):10)+u.id,grounded=fl&&(u.restT>0||altOf(u)<4),
+      spr=animSprite(u.sp,0,grounded||calm||u.still&&!u.atk?0:Math.floor((u.stride||0)*8)%8)||bugSprite(u.sp,grounded?4:(ph|0)&3,u.team),px=2.8*(u.vet?VET.scale:1)*(u.star>1?1+.15*(u.star-1):1),vy=y-(u.lastY??y);u.lastY=y;u.pitch=(u.pitch||0)*.85+Math.max(-.45,Math.min(.45,vy*.07))*.15; // nose follows the climb or dive
     if(u.under){if(Math.random()<.2)R.puffs.push({x:u.x,y:groundY(u.x)-2,vx:0,vy:-.5,life:20});continue;}
     if(u.pupa>0){pod(u.x,y-12,8,13);continue;}
     if(u.cocoon>0){pod(u.x,y-14,9,15);continue;}
@@ -2384,15 +2393,16 @@ function draw(){
       tilt=(!fl&&u.stride>0&&!u.atk?u.dir*(.05+Math.sin((u.stride||0)*Math.PI*4)*.02):0)+(ranged?0:-u.dir*wind*.1+u.dir*lunge*.06)+(u.toss>0?-u.dir*Math.sin(u.toss/16*Math.PI)*.5:0)+(fl&&!grounded?u.dir*(u.pitch+.07):0)+(calm?0:(fl?Math.sin(clock*3+u.id)*.06:Math.sin((u.stride||0)*Math.PI*2)*.04)+(u.hop>0?u.dir*.35*Math.cos(u.hop/20*Math.PI):0));
     {const fk=frK(u.team);if(fk>0){const fl2=calm?0:Math.sin(clock*14+u.id);ctx.globalAlpha=fk*(.3+.12*fl2);ctx.fillStyle=EMBER;ctx.beginPath();ctx.ellipse(u.x,yy,(15+3*fl2)*(u.sp.size||1),12,0,0,7);ctx.fill(); // frenzy: a flickering ember glow and speed streaks, fading with the frenzy
       if(!calm&&!eng){ctx.globalAlpha=fk*.7;ctx.strokeStyle=EMBER;ctx.lineWidth=2;ctx.lineCap="round";for(const o of[-6,0,6]){const L=10+((clock*40+u.id*7+o)%12);ctx.beginPath();ctx.moveTo(u.x-u.dir*(16+L),yy+o);ctx.lineTo(u.x-u.dir*16,yy+o);ctx.stroke();}}ctx.globalAlpha=1;}}
-    {const hk=fl?Math.max(.3,1-altOf(u)/160):1,sz=Math.pow(u.sp.size||1,.6)*(u.star>1?1+.15*(u.star-1):1)*(u.vet?VET.scale:1),gy=groundY(u.x)-1; // the one shadow every knight casts (the sprites carry none): sized to the knight, fading as a flyer climbs
+    {const hk=fl?Math.max(.3,1-altOf(u)/160):1,sz=Math.pow(u.sp.size||1,.6)*(u.star>1?1+.15*(u.star-1):1)*(u.vet?VET.scale:1),gy=groundY(u.x)-1+dep(u); // the one shadow every knight casts (the sprites carry none): sized to the knight, fading as a flyer climbs
      ctx.fillStyle="rgba(23,17,14,.13)";ctx.globalAlpha=hk;ctx.beginPath();ctx.ellipse(u.x,gy,26*sz*hk,6*sz*hk,0,0,7);ctx.fill();
      ctx.fillStyle="rgba(23,17,14,.2)";ctx.beginPath();ctx.ellipse(u.x,gy,17*sz*hk,3.6*sz*hk,0,0,7);ctx.fill();ctx.globalAlpha=1;}
-    if(isKnight(u.sp)&&!(fl&&altOf(u)>20)){ctx.strokeStyle=u.team?EMBER:INK;ctx.lineWidth=2;ctx.globalAlpha=.75;ctx.beginPath();ctx.ellipse(u.x,groundY(u.x)-1,23*(u.sp.size||1),5,0,0,7);ctx.stroke();ctx.globalAlpha=1;} // knights look alike on both sides: a team ring at their feet
-    const q=sprite2(pspr,u.x+u.dir*(ranged?-lunge*2:lunge*5-wind*2)+jit+(u.kbv||0),yy,tilt,px,u.dir<0);
-    if(u.hop>0){q.h*=1.12;q.w*=.92;}else if(lunge>0&&!ranged){q.w*=1+.06*lunge;q.h*=1-.04*lunge;}
+    if(isTroop(u.sp)){const hk=fl?Math.max(.35,1-altOf(u)/160):1,rx=25*(u.sp.size||1)*hk,ry=6*hk,gy=groundY(u.x)-1+dep(u);ctx.fillStyle=TEAMC[u.team];ctx.globalAlpha=.3*hk;ctx.beginPath();ctx.ellipse(u.x,gy,rx,ry,0,0,7);ctx.fill();ctx.globalAlpha=hk;ctx.strokeStyle=TEAMC[u.team];ctx.lineWidth=2.5;ctx.stroke();ctx.globalAlpha=1;} // knights look alike on both sides: a team ring at their feet
+    const qx=u.x+u.dir*(ranged?-lunge*2:lunge*5-wind*2)+jit+(u.kbv||0),ol=isTroop(u.sp)?[[-3.5,0],[3.5,0],[0,-3.5],[0,3.5]].map(([a,b])=>sprite2(teamSprite(pspr,u.team),qx+a,yy+b,tilt,px,u.dir<0)):[];
+    const q=sprite2(pspr,qx,yy,tilt,px,u.dir<0);
+    if(u.hop>0){q.h*=1.12;q.w*=.92;}else if(lunge>0&&!ranged){q.w*=1+.06*lunge;q.h*=1-.04*lunge;}for(const o of ol){o.w=q.w;o.h=q.h;}
     if(u.flash>3&&!calm){ctx.globalAlpha=.7;const fq=sprite2(flashSprite(pspr),q.x,q.y,q.a,px,u.dir<0);fq.w=q.w;fq.h=q.h;ctx.globalAlpha=1;} // struck: flash pale
-    if(u.hp<u.maxHp){const by=yy-sh/2-7;ctx.fillStyle=BONE;ctx.fillRect(u.x-13,by,26,4);ctx.fillStyle=u.team?EMBER:INK;ctx.fillRect(u.x-13,by,26*Math.max(0,u.hp/u.maxHp),4);ctx.strokeStyle=INK;ctx.lineWidth=1;ctx.strokeRect(u.x-13,by,26,4);}
-    {ctx.font="700 12px 'Barlow Condensed',sans-serif";ctx.textAlign="center";ctx.globalAlpha=.7;ctx.fillStyle=u.team?EMBER:INK;ctx.fillText(ROLE_GLYPH[roleOf(u.sp)],u.x-u.dir*16,yy-sh/2+2);ctx.globalAlpha=1;ctx.textAlign="start";} // role mark
+    if(u.hp<u.maxHp){const by=yy-sh/2-9,bw=32;ctx.fillStyle=INK;ctx.fillRect(u.x-bw/2-1.5,by-1.5,bw+3,8);ctx.fillStyle=BONE;ctx.fillRect(u.x-bw/2,by,bw,5);ctx.fillStyle=TEAMC[u.team];ctx.fillRect(u.x-bw/2,by,bw*Math.max(0,u.hp/u.maxHp),5);}
+    {ctx.font="700 12px 'Barlow Condensed',sans-serif";ctx.textAlign="center";ctx.globalAlpha=.85;ctx.fillStyle=TEAMC[u.team];ctx.fillText(ROLE_GLYPH[roleOf(u.sp)],u.x-u.dir*16,yy-sh/2+2);ctx.globalAlpha=1;ctx.textAlign="start";} // role mark
     if(u.vet){const vy=yy-sh/2-(u.hp<u.maxHp?17:10);ctx.fillStyle="#e2b33c";ctx.strokeStyle=INK;ctx.lineWidth=1.4;for(const o of[0,5]){ctx.beginPath();ctx.moveTo(u.x-6,vy+o-3);ctx.lineTo(u.x,vy+o+1);ctx.lineTo(u.x+6,vy+o-3);ctx.lineTo(u.x+6,vy+o);ctx.lineTo(u.x,vy+o+4);ctx.lineTo(u.x-6,vy+o);ctx.closePath();ctx.fill();ctx.stroke();}} // the veteran's gold chevrons
     if(u.star>1){const sy=yy-sh/2-(u.hp<u.maxHp?18:10);ctx.font="700 13px system-ui,sans-serif";ctx.textAlign="center";ctx.lineWidth=3;ctx.strokeStyle=INK;const t="★".repeat(u.star);ctx.strokeText(t,u.x,sy);ctx.fillStyle="#e2b33c";ctx.fillText(t,u.x,sy);ctx.textAlign="start";} // a merged knight
     if(u.st.burn>0)sprite2(FLAME[((clock*10+u.id)|0)&1],u.x,yy-10,0,1.6);
@@ -2670,7 +2680,7 @@ function hud(){
   const p=M.pl[0],m=mods(p);
   if(hud.cls!==p.cls+M.pl[1].cls){hud.cls=p.cls+M.pl[1].cls;$("pName").innerHTML=`<span class="sig">${sigilSVG(p.cls,22)}</span>${CLASSES[p.cls].name}`;$("eName").innerHTML=`${CLASSES[M.pl[1].cls].name}<span class="sig">${sigilSVG(M.pl[1].cls,22)}</span>`;}
   setS($("pHp"),"width",R.bases[0].hp/R.bases[0].max*100+"%");setS($("eHp"),"width",R.bases[1].hp/R.bases[1].max*100+"%");
-  setT($("pHpN"),Math.ceil(R.bases[0].hp));setT($("eHpN"),Math.ceil(R.bases[1].hp));
+  setT($("pHpN"),Math.max(0,Math.ceil(R.bases[0].hp)));setT($("eHpN"),Math.max(0,Math.ceil(R.bases[1].hp)));
   {const left=Math.max(0,KC.round-R.t);setT($("rnd"),R.t>KC.round?"The nests are crumbling":`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,"0")}${R.ot?" · overtime":""}`);{const pp=$("pips");if(pp.firstChild)pp.innerHTML="";}}
   setT($("food"),Math.floor(p.food));setT($("inc"),`+${elixRate(0).toFixed(1)}/s`);setS($("eBar"),"width",p.food/KC.elix.max*100+"%");setS($("dock"),"--food",(p.food/KC.elix.max*100).toFixed(1)+"%");document.querySelector("#dock .food").classList.toggle("max",p.food>=KC.elix.max-.01); // the food panel fills like a meter
   {const n=Math.ceil(armyLoad(0)-.01),box=$("clashBox");box.classList.toggle("near",n>=KC.cap-2); // only shown near the cap
