@@ -576,8 +576,8 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
   <div class="row"><button class="go" id="resume">Resume</button><button id="sndPause" aria-pressed="true">Sound on</button><button id="pQuit">Quit match</button></div>
   <div class="rules"><h2>How to play</h2>
   <p><b>Goal.</b> Break their nest before they break yours. Food doubles in the last minute; when the clock runs out both nests crumble.</p>
-  <p><b>Lanes.</b> The field has three. Knights fight whoever is in their own lane; ranged knights also reach the next one, and flyers reach them all. Drag the field to look around.</p>
-  <p><b>Playing a knight.</b> Drag a card onto a lane on your side, or tap the card and then the lane. Tap a card twice to send it from your nest.</p>
+  <p><b>The field.</b> Knights march down one path and fight whoever they meet. Drag the field to look around.</p>
+  <p><b>Playing a knight.</b> Drag a card onto your side of the field, or tap the card and then the field. Tap a card twice to send it from your nest.</p>
   <p><b>Merging.</b> Two or three of the same knight can merge into one stronger one: +60% health and damage for each extra copy, at half price.</p>
   <p><b>Roles.</b> ■ Walkers beat ● ranged, ● ranged beat ▲ flyers, ▲ flyers beat ■ walkers.</p>
   <p><b>Disasters.</b> They warn for a second, then strike the enemy's side or army.</p>
@@ -916,7 +916,7 @@ function startRound(preview){
     t:0,units:[],shots:[],effects:[],walls:[],fx:[],puffs:[],nid:0,over:false,shakeT:0,made:[0,0],
      bases:M.pl.map((p,i)=>({x:BASE_X[i],hp:KC.nest,max:KC.nest,gcd:1,flash:0})),
      disCd:[{},{}],botT:0,callT:[15,15],winner:-1,count:3,fightT:0,hits:[],rally:[0,0],waves:[],stand:[0,0],frenzy:[0,0],wv:[],front:WW/2,mark:0,pops:[],stop:0,tac:["charge","charge"],clashT:1e9,clashN:0,clash:null,order:["advance","advance"],waveT:KC.wave.first};
-  LANE_DY.splice(0,3,...(map.lanes||[-110,-40,30])); // the creek only has its bridge to walk on
+  LANE_DY.fill((map.lanes||[0,-40])[1]); // the creek walks its bridge
   M.pl[0].auto=autoOn&&NET.role!=="g";if(NET.role==="g"&&autoOn)setTimeout(()=>netOrder(["a",1]),500);
   M.pl.forEach((p,i)=>{p.food=KC.elix.start;p.cds={};p.free=0;p.ups={};p.dis={};p.tac={};
     if(!p.boosts)p.boosts=i===0&&!p.bot?loadLoadout(p.cls):(p.bot&&M.diff!=="hard"?["jelly","edge","march"]:randomLoadout(p.cls)).slice(0,i&&M.pl[0].boosts?M.pl[0].boosts.length:KC.loadout); // only the hard bot brings rare relics
@@ -1009,8 +1009,7 @@ function setAuto(on){ // the player's Auto toggle: the bot's brain plays your si
 }
 
 // ======================= units =======================
-function autoLane(team){const v=[0,0,0],b=R.bases[team].x;for(const e of R.units)if(e.team!==team&&!e.dead&&!isAir(e)&&e.lane!=null)v[e.lane]+=(e.sp.cost||10)/(e.sp.n||1)/(1+Math.abs(e.x-b)/400);const m=Math.max(...v);return m>0?v.indexOf(m):Math.random()*LANES|0;}
-function spawn(team,id,x,lane){const ln=lane??autoLane(team);
+function spawn(team,id,x,lane){const ln=0;
   const p=M.pl[team],sp=SP[id],m=mods(p),dir=team?-1:1,n=(sp.n||1)*((id==="worker"&&m.flag.pairs)||(id==="alate"&&m.flag.alatePairs)?2:1),out=[];
   for(let k=0;k<n;k++){
     let ux=x??(R.bases[team].x+dir*(36+Math.random()*16));
@@ -1426,9 +1425,6 @@ function cast(team,type){ // a disaster card: queue it (warning first); false wh
 function stepEffects(){const eng=disEngine();eng.advance(DT);R.effects=eng.active&&eng.active.phase==="active"?[eng.active]:[];}
 
 // ======================= the bot =======================
-function botLane(team){if(M.diff==="easy")return Math.random()*LANES|0;const b=R.bases[team].x,half=Math.abs(WW/2-b),th=[0,0,0],bal=[0,0,0];
-  for(const u of R.units){if(u.dead||isWorker(u)||isAir(u)||u.lane==null)continue;const v=(u.sp.cost||10)/(u.sp.n||1);if(u.team!==team){bal[u.lane]+=v;if(Math.abs(u.x-b)<half)th[u.lane]+=v;}else bal[u.lane]-=v;}
-  const m=Math.max(...th);if(m>0)return th.indexOf(m);if(bal.every(v=>v===bal[0]))return Math.random()*LANES|0;return bal.indexOf(Math.min(...bal));}
 function botX(team,c,ln){ // where the bot drops a knight: easy always uses the nest; otherwise meet the closest threat on its half, or join the front, ranged knights a step behind
   const sp=SP[c];if(!sp||M.diff==="easy")return undefined;const dir=team?-1:1,b=R.bases[team].x,d=u=>(u.x-b)*dir,back=sp.range>40?150:50;
   const foes=R.units.filter(u=>u.team!==team&&!u.dead&&!isWorker(u)&&(ln==null||isAir(u)||u.lane===ln)&&d(u)<Math.abs(WW/2-b));
@@ -1438,7 +1434,7 @@ function botThink(team){
   const p=M.pl[team],e=1-team,cls=CLASSES[p.cls],mine=R.units.filter(u=>u.team===team&&!u.dead&&!isWorker(u)),theirs=R.units.filter(u=>u.team===e&&!u.dead&&!isWorker(u));
   const near=theirs.filter(u=>Math.abs(u.x-R.bases[team].x)<450).length,want={easy:3,normal:5,hard:6}[M.diff]||5;
   // the order: hold until the army is worth clearly more than theirs (or overtime), and always hold when they are at the door
-  const hand=p.hand||[],play=i=>{const ln=botLane(team);return playCard(team,i,true,botX(team,hand[i],ln),ln);},can=i=>p.food>=playCost(team,i)&&(SP[hand[i]]?!capFull(team,hand[i],mergeN(hand,i)):disReady(team,hand[i]));
+  const hand=p.hand||[],play=i=>{const ln=0;return playCard(team,i,true,botX(team,hand[i],ln),ln);},can=i=>p.food>=playCost(team,i)&&(SP[hand[i]]?!capFull(team,hand[i],mergeN(hand,i)):disReady(team,hand[i]));
   if(theirs.length>=5||near>=3){const d=hand.findIndex((c,i)=>c.startsWith("dis:")&&can(i));if(d>=0){play(d);return;}} // a disaster on a real force
   const fc=[0,0,0];for(const u of theirs)fc["wfr".indexOf(roleOf(u.sp))]++;const dom=fc.some(Boolean)?"wfr"[fc.indexOf(Math.max(...fc))]:null;
   const flyers=theirs.filter(isAir).length,aa=mine.filter(u=>reachOf(u)>=90).length;
@@ -1548,8 +1544,8 @@ function endRound(w){
 // pose 0 = moving, 1 = wind-up, 2 = strike: every attack is drawn with the body part that delivers it (see WEAPON).
 const KRES=4,INKC="#17110e",EMBER="#cf3d26",BONE="#f6eed3",PAPER="#ebe2c0",TEAMC=["#2f78d6",EMBER]; // team colours: blue is always you, red always them
 const isTroop=sp=>!sp.bug&&sp.id!=="maggot"&&!sp.forage; // a played knight: not a free wave insect, a maggot or a forager
-const LANES=3,LANE_DY=[-110,-40,30]; // set per arena at the round's start (an arena may list its own lanes) // far, middle, near: three lanes at three depths of the floor
-const laneY=u=>u.ly??LANE_DY[u.lane??2],depthK=u=>.85+(laneY(u)-LANE_DY[0])/(LANE_DY[2]-LANE_DY[0])*.2; // far lane drawn at 85%, near at 105%
+const LANES=1,LANE_DY=[-40,-40,-40]; // one path down the middle of the floor; set per arena at the round's start (an arena may list its own)
+const laneY=u=>u.ly??LANE_DY[u.lane??2],depthK=u=>1;
 const fallen=u=>{const l=ANIM_PNG[u.sp.id]?90:50;return{x:u.x,y:posY(u),sx:u.x,sy:posY(u)+dep(u)-laneY(u),gy:groundY(u.x)+dep(u),px:3.5*depthK(u)*(u.vet?VET.scale:1)*(u.star>1?1+.15*(u.star-1):1),st:u.stA||0,ph:u.stride||0, // where, how big and in what stance it fell
   team:u.team,vx:(Math.random()-.5)*2,vy:-3,rot:0,life:l,l0:l,sp:u.sp,dir:u.dir,vet:u.vet,air:altOf(u)>12};};
 const dep=u=>laneY(u)+(u.sp.fly?0:((u.id*7)%5-2)*1.5); // a little depth per walker, so a crowd stands in ranks instead of one blob
@@ -2716,7 +2712,7 @@ function drawOver(){ // drawn after the bug sprites, so impacts and the countdow
     ctx.beginPath();ctx.moveTo(x,g+4);ctx.lineTo(x,g-90);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=INK;ctx.font="700 13px 'Barlow Condensed',sans-serif";ctx.textAlign="center";ctx.fillText("hold line",x,g-96);ctx.restore();}
   if(state==="play"&&place&&!R.over){const h=dropEdge(0);ctx.save();ctx.globalAlpha=.22;ctx.fillStyle=INK;ctx.fillRect(h,0,WW-h,WH); // the far side, where you can't drop
     ctx.globalAlpha=.85;ctx.setLineDash([8,6]);ctx.strokeStyle=BONE;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(h,0);ctx.lineTo(h,WH);ctx.stroke();ctx.setLineDash([]);
-    for(let l=0;l<LANES;l++){const hot=l===place.lane&&place.x!=null;ctx.globalAlpha=hot?.7:.34;ctx.fillStyle=hot?"#ffd257":BONE;ctx.beginPath();const x0=R.bases[0].x+40;for(let xx=x0;xx<=h;xx+=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]-15);for(let xx=h;xx>=x0;xx-=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]+15);ctx.closePath();ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();} // the three lanes you can drop into
+    for(let l=0;l<LANES;l++){const hot=l===place.lane&&place.x!=null;ctx.globalAlpha=hot?.7:.34;ctx.fillStyle=hot?"#ffd257":BONE;ctx.beginPath();const x0=R.bases[0].x+40;for(let xx=x0;xx<=h;xx+=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]-15);for(let xx=h;xx>=x0;xx-=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]+15);ctx.closePath();ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();} // where you can drop a knight
     if(place.x!=null){const x=deployX(0,place.x),g=groundY(x)+LANE_DY[place.lane??2];ctx.globalAlpha=.9;ctx.globalAlpha=.9;ctx.fillStyle="#ffd257";ctx.beginPath();ctx.ellipse(x,g,30,9,0,0,7);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.stroke();
       {const sp=SP[M.pl[0].hand[place.i]],im=sp&&(animSprite(sp,0,0)||bugSprite(sp,1));if(im){const h=im.height/(im.k||1)*3.5,w=im.width/(im.k||1)*3.5;ctx.globalAlpha=.72;ctx.drawImage(im,x-w/2,g-h+4,w,h);ctx.globalAlpha=.9;}} // the knight itself, where it will land
       ctx.beginPath();ctx.moveTo(x,g);ctx.lineTo(x,g-80);ctx.stroke();}ctx.restore();}
@@ -2847,7 +2843,7 @@ function coach(){
   const s=coach.step,next=n=>{coach.step=n;coach.t=R.t;};
   if(s===0&&place)next(1);else if(s===1&&!place)next(R.made[0]>0?2:0);else if(s===0&&R.made[0]>0)next(2);else if(s===2&&R.t-coach.t>7)next(3);else if(s===3&&R.t-coach.t>7)next(4);
   else if(s===4&&(R.t-coach.t>9&&p.hand.some((c,i)=>mergeN(p.hand,i)>1)||R.t-coach.t>30)){next(9);coach.done=1;try{localStorage.setItem("anthold-met","1");}catch(e){}}
-  const t=[R.count>0?"Get ready…":"Tap a knight card","Now tap a lane to drop your knight","Knights fight in their own lane. Guard all three!",`Drag the field to look around`,p.hand.some((c,i)=>mergeN(p.hand,i)>1)?"Two of the same knight? Merge them into one stronger knight":"Break the enemy nest before the clock runs out"][coach.step]||"";
+  const t=[R.count>0?"Get ready…":"Tap a knight card","Now tap your side of the field to drop your knight","Knights march and fight whoever they meet",`Drag the field to look around`,p.hand.some((c,i)=>mergeN(p.hand,i)>1)?"Two of the same knight? Merge them into one stronger knight":"Break the enemy nest before the clock runs out"][coach.step]||"";
   if(el.textContent!==t)el.textContent=t;if(el.hidden===!!t)el.hidden=!t;}
 coach.step=9;coach.done=(()=>{try{return!!localStorage.getItem("anthold-met");}catch(e){return false;}})();
 // class cards show the knight from each class sheet (knights/final), cropped to the knight half
@@ -3519,7 +3515,7 @@ function world(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left-ox
 function armCard(i,merge){const p=M.pl[0],c=p.hand&&p.hand[i];if(!c||state!=="play")return;
   if(!SP[c]){playCard(0,i,merge);return;} // a disaster hits the whole field: no spot to pick
   if(place&&place.i===i&&place.merge===merge){playCard(0,i,merge);return;} // tapped twice: send it from the nest
-  place={i,merge,x:null};if(!armCard.told&&coach.step>=9){armCard.told=1;toast("Tap a lane on your side of the field to drop it there. Tap the card again to send it from the nest.");}renderHand();}
+  place={i,merge,x:null};if(!armCard.told&&coach.step>=9){armCard.told=1;toast("Tap your side of the field to drop it there. Tap the card again to send it from the nest.");}renderHand();}
 const laneAt=(x,y)=>{let b=2,bd=1e9;for(let l=0;l<LANES;l++){const d=Math.abs(y-(groundY(x)+LANE_DY[1]+(l-1)*Math.max(40,(LANE_DY[2]-LANE_DY[0])/2)));if(d<bd){bd=d;b=l;}}return b;}; // the lane nearest the pointer
 const overField=e=>document.elementFromPoint(e.clientX,e.clientY)===cv; // the bare field, not the dock or a bar over it
 addEventListener("pointermove",e=>{
@@ -3704,12 +3700,12 @@ function netLost(){
 $("netHost").onclick=()=>netOpen("h");$("netJoin").onclick=()=>netOpen("g",$("netCode").value);$("netCancel").onclick=()=>netLeave();
 $("netCode").addEventListener("keydown",e=>{if(e.key==="Enter")netOpen("g",e.target.value);});
 
-const DPR=()=>Math.min(2,devicePixelRatio||1),VIEW={w:1340,h:350,bottom:630,air:1},CAM={zoom:1.3,x:WW/2,hold:0}; // world x 30..1370 across the screen; at least y 340..630 tall (a whole nest, and ground under the feet); y 630 sits on the dock
+const DPR=()=>Math.min(2,devicePixelRatio||1),VIEW={w:1340,h:350,bottom:630,air:1},CAM={zoom:1,x:WW/2,hold:0}; // world x 30..1370 across the screen; at least y 340..630 tall (a whole nest, and ground under the feet); y 630 sits on the dock
 function resize(){
   const cw=Math.round(cv.clientWidth*DPR()),ch=Math.round(cv.clientHeight*DPR());if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;} // setting the size wipes the picture, so only when it changed
   const on=!$("hud").hidden,top=on?$("top").getBoundingClientRect().bottom+6:0,bot=on?cv.clientHeight-$("dock").getBoundingClientRect().top:0,_=on&&$("hud").style.setProperty("--dockH",bot+"px"),room=Math.max(140,cv.clientHeight-top-bot);
-  const tall=cv.clientHeight>cv.clientWidth*1.1; // a phone held upright: a close view of about a third of the field that follows the fight
-  scale=tall?Math.min(cv.clientWidth/450,room/460):Math.min(cv.clientWidth/VIEW.w*CAM.zoom,room/VIEW.h);VIEW.top=top;VIEW.mid=top+room/2;VIEW.air=Math.min(1,Math.max(.45,(room/scale-250)/300)); // a short screen flies its flyers lower, so they stay in the picture
+  const tall=cv.clientHeight>cv.clientWidth*1.1; // a phone held upright: knights as big as with it turned sideways, the camera follows the fight
+  scale=tall?Math.min(cv.clientHeight/VIEW.w,room/300):Math.min(cv.clientWidth/VIEW.w*CAM.zoom,room/VIEW.h);VIEW.top=top;VIEW.mid=top+room/2;VIEW.air=Math.min(1,Math.max(.45,(room/scale-250)/300)); // a short screen flies its flyers lower, so they stay in the picture
   ox=cv.clientWidth/2-CAM.x*scale;oy=top+room-(tall?Math.min(760,VIEW.bottom+(room/scale-460)*.4):VIEW.bottom)*scale; // fill the width; a short screen loses sky, never the lane
 }
 // ======================= sound: everything synthesized, nothing loaded
