@@ -3,7 +3,7 @@
 const fs=require("fs"),vm=require("vm");
 const src=fs.readFileSync(process.env.SIMFILE||__dirname+"/versus.html","utf8").split("<script>")[1].split("</script>")[0].replace("resize();menu();frame();","");
 const el=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>"":k==="getContext"?()=>el:k==="clientWidth"||k==="clientHeight"?800:k==="offsetHeight"?60:el,set:()=>true,apply:()=>el});
-Object.assign(globalThis,{document:{getElementById:()=>el,createElement:()=>el},addEventListener(){},requestAnimationFrame(){},setTimeout(){},clearTimeout(){},
+Object.assign(globalThis,{document:{getElementById:()=>el,createElement:()=>el,addEventListener(){}},addEventListener(){},requestAnimationFrame(){},setTimeout(){},clearTimeout(){},
   localStorage:{getItem:()=>null,setItem(){}},devicePixelRatio:1,matchMedia:()=>({matches:false}),performance:{now:()=>0}});
 vm.runInThisContext(src);
 const r=vm.runInThisContext(`(()=>{const per=${+(process.argv[2]||1)},cls=Object.keys(CLASSES);let rounds=0,behind=0,back=0,lens=[];
