@@ -11,7 +11,7 @@ tail = '\n<script>if("serviceWorker"in navigator)navigator.serviceWorker.registe
 (app / "index.html").write_text(head + src + tail, encoding="utf-8")
 (app / "manifest.webmanifest").write_text(json.dumps({
     "name": "ANTHOLD Versus", "short_name": "Anthold", "start_url": "./", "scope": "./",
-    "display": "fullscreen", "orientation": "landscape",
+    "display": "fullscreen", "orientation": "any",
     "background_color": "#ebe2c0", "theme_color": "#ebe2c0",
     "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
               {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}, indent=1))
