@@ -47,7 +47,8 @@ def one(k):
         b = parts[n if n < 4 else n - 3 if n < 7 else 4][1]; rect.append([*pos[n], im.width, im.height, round(b[0] + (dx - 72) * R, 2), round(b[1] - 650 * z, 2)])
     c = w.c; cx = sum(c["hips"]) / 2
     d = dict(r=rect, th=[P(w.th[0]), P(w.th[1])], kn=P(w.knee), an=P(w.ank), l1=N(w.l1), l2=N(w.l2), k=round(float(w.k1), 3), hip=[X(v) for v in c["hips"]], hy=Y(c["hipy"]), st=N(w.stride), li=N(w.lift), ah=N(w.ah), tip=c.get("tip", 0),
-        arm=[*P(g["at"]), *(round(np.radians(g[v]), 3) for v in ("back", "fwd", "end")), g["stretch"], round(float(np.arctan2(yy[q] - g["at"][1], xx[q] - g["at"][0])), 3), N(np.hypot(xx[q] - g["at"][0], yy[q] - g["at"][1])), ["swing", "thrust", "shoot"].index(g["kind"])])
+        arm=[*P(g["at"]), *(round(np.radians(g[v]), 3) for v in ("back", "fwd", "end")), g["stretch"], round(float(np.arctan2(yy[q] - g["at"][1], xx[q] - g["at"][0])), 3), N(np.hypot(xx[q] - g["at"][0], yy[q] - g["at"][1])), ["swing", "thrust", "shoot"].index(g["kind"])],
+        fr=N(np.percentile(np.where(bod[..., 3] > 90)[1], 96) - sum(c["hips"]) / 2))
     d["u"] = "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
     step = w.stride / .6 * s * 3.5 * KC / (2.4 * h); return k, d, round(step, 1), dx, s, h, len(buf.getvalue())
 if __name__ == "__main__":
