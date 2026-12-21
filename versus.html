@@ -831,7 +831,7 @@ function cardInfo(cls,c){
   const sp=SP[c],m=M&&M.pl&&M.pl[0]&&M.pl[0].cls===cls?mods(M.pl[0]):{hp:1,dmg:1},role={w:"walker",f:"flyer",r:"ranged"}[roleOf(sp)];
   return{name:sp.name,img:icon(sp),pix:1,tag:ROLE_GLYPH[roleOf(sp)]+(sp.n>1?" ×"+sp.n:"")+(sp.fly?" flies":"")+(sp.range>40?" ranged":""),
     stats:`♥ ${Math.round(sp.hp*m.hp)} · ⚔ ${Math.round(sp.dmg*m.dmg)}${sp.n>1?" · squad of "+sp.n:""} · ${role}`,desc:sp.desc,title:sp.desc,hp:Math.round(sp.hp*m.hp),dmg:Math.round(sp.dmg*m.dmg),
-    role:`${ROLE_GLYPH[roleOf(sp)]} ${role[0].toUpperCase()+role.slice(1)}${sp.n>1?" · squad of "+sp.n:""}`, // the trading card: role, then six numbers including how it reaches flyers
+    role:`${ROLE_GLYPH[roleOf(sp)]} ${role[0].toUpperCase()+role.slice(1)}${sp.n>1?" ×"+sp.n:""}`, // the trading card: role, then six numbers including how it reaches flyers
     chips:`<i title="Health"><span>♥</span>${Math.round(sp.hp*m.hp)}</i><i title="Damage per hit"><span>⚔</span>${Math.round(sp.dmg*m.dmg)}</i><i title="Reach"><span>◎</span>${sp.range}</i><i title="Attacks per second"><span>⏱</span>${(sp.rate||1).toFixed(1)}/s</i><i title="Move speed"><span>»</span>${sp.speed>=1.4?"fast":sp.speed>=.85?"steady":sp.speed>0?"slow":"still"}</i><i title="Against flyers: ${reachText(sp)}"><span>▲</span>${airShort(sp)}</i>`};}
 const disChips=d=>{const g=(re,ic,t,f)=>{const m=re.exec(d);return m?`<i title="${t}"><span>${ic}</span>${f(m[1])}</i>`:"";}; // a disaster's numbers, read from its description
   return g(/(\d+) damage/,"⚔","Damage",v=>v)+g(/for (\d+) s/,"⏱","Lasts",v=>v+" s")+g(/Nest: (\d+)%/,"⌂","Damage to the nest",v=>v+"%")+`<i title="It warns for 1 second before it strikes"><span>⚠</span>1 s</i>`;};
@@ -1117,12 +1117,13 @@ function auraBuffs(){ // chirp, dazzle, pollinate and swarm, recomputed every fr
 }
 
 const laneOk=(u,e)=>isAir(u)||isAir(e)||u.lane==null||e.lane==null||Math.abs(u.lane-e.lane)<=(u.sp.range>40?1:0);
+const BODY=34; // half a knight's drawn width: foes meet weapon to weapon instead of melting into one blob
 function pickTarget(u){ // nearest enemy in reach, roughly ahead; walls block walkers; the nest last
   const reach=u.sp.range+(u.sp.size||1)*20,nb=R.bases[1-u.team],atNest=Math.abs(nb.x-u.x)<NEST.r+reach;let best=null,bd=1e9;
   for(const e of R.units){
     if(e.team===u.team||!canHit(u,e)||atNest&&e.worker||!laneOk(u,e))continue; // at the nest, the nest comes before its workers
     const dx=(e.x-u.x)*u.dir;if(dx<-12)continue;
-    const d=Math.abs(e.x-u.x);if(d<=reach+(e.sp.size||1)*6&&d<bd){bd=d;best=e;}
+    const d=Math.abs(e.x-u.x);if(d<=Math.max(reach+(e.sp.size||1)*6,(isAir(u)||isAir(e)?0:BODY*((u.sp.size||1)+(e.sp.size||1))))&&d<bd){bd=d;best=e;}
   }
   if(!best&&!isAir(u))for(const w of R.walls){if(w.team===u.team||w.hp<=0||w.lane!=null&&w.lane!==u.lane)continue;const dx=(w.x-u.x)*u.dir;if(dx>-10&&dx<reach+18&&dx<bd){bd=dx;best=w;}}
   if(!best){const b=R.bases[1-u.team];if(Math.abs(b.x-u.x)<NEST.r+reach+(u.id*13)%40)best=b;}
@@ -1545,10 +1546,10 @@ function endRound(w){
 const KRES=4,INKC="#17110e",EMBER="#cf3d26",BONE="#f6eed3",PAPER="#ebe2c0",TEAMC=["#2f78d6",EMBER]; // team colours: blue is always you, red always them
 const isTroop=sp=>!sp.bug&&sp.id!=="maggot"&&!sp.forage; // a played knight: not a free wave insect, a maggot or a forager
 const LANES=1,LANE_DY=[-40,-40,-40]; // one path down the middle of the floor; set per arena at the round's start (an arena may list its own)
-const laneY=u=>u.ly??LANE_DY[u.lane??2],depthK=u=>1;
+const laneY=u=>u.ly??LANE_DY[u.lane??2]+(u.sp&&!u.sp.fly&&!u.isWall?((u.id*7)%5-2)*5:0),depthK=u=>1; // one path, but each walker a step nearer or farther: a crowd reads as ranks
 const fallen=u=>{const l=ANIM_PNG[u.sp.id]?90:50;return{x:u.x,y:posY(u),sx:u.x,sy:posY(u)+dep(u)-laneY(u),gy:groundY(u.x)+dep(u),px:3.5*depthK(u)*(u.vet?VET.scale:1)*(u.star>1?1+.15*(u.star-1):1),st:u.stA||0,ph:u.stride||0, // where, how big and in what stance it fell
   team:u.team,vx:(Math.random()-.5)*2,vy:-3,rot:0,life:l,l0:l,sp:u.sp,dir:u.dir,vet:u.vet,air:altOf(u)>12};};
-const dep=u=>laneY(u)+(u.sp.fly?0:((u.id*7)%5-2)*1.5); // a little depth per walker, so a crowd stands in ranks instead of one blob
+const dep=u=>laneY(u); // a little depth per walker, so a crowd stands in ranks instead of one blob
 function shade(hex,amt){const n=parseInt(hex.slice(1),16),f=v=>Math.round(amt>0?v+(255-v)*amt:v*(1+amt));return"rgb("+f(n>>16&255)+","+f(n>>8&255)+","+f(n&255)+")";}
 function seeded(n){let s=Math.abs(n|0)%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647;}
 const hashStr=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return h;};
