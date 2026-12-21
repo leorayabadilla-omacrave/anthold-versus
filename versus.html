@@ -483,17 +483,15 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #coach{position:absolute;left:50%;bottom:calc(var(--dockH,120px) + 14px);transform:translateX(-50%);z-index:3;padding:10px 18px;font:700 19px/1.2 var(--body);color:var(--ink);background:#ffd257;border:2px solid var(--ink);border-radius:8px;box-shadow:3px 3px 0 var(--ink);pointer-events:none;text-align:center;width:max-content;max-width:min(86%,420px);box-sizing:border-box;animation:coachIn .25s cubic-bezier(.2,.8,.2,1)}
 #coach[hidden]{display:none}@keyframes coachIn{from{opacity:0;transform:translate(-50%,8px)}}
 @media (prefers-reduced-motion:reduce){#coach{animation:none}}
-#dock #units .hc .cchips{display:flex!important;gap:10px;grid-area:chips}#dock #units .hc:not(.merge) .crole{grid-area:role!important}#dock #units .hc.merge .cchips{display:none!important}
-#dock #units .hc .cchips i{font:700 15px/1 var(--body)!important}#dock #units .hc:not(.dis) .cchips i:nth-child(n+3){display:none}#dock #units .hc.dis .cchips i:nth-child(n+3){display:none}
 @media (max-height:520px),(max-width:700px){
  #toast{font:700 15px/1.2 var(--body);padding:6px 14px;box-shadow:2px 2px 0 var(--ember);top:calc(82px + env(safe-area-inset-top,0px));width:max-content;max-width:84%;box-sizing:border-box}
  #coach{font-size:16px;padding:7px 14px;bottom:calc(var(--dockH,120px) + 40px)}}
 @media (max-height:520px){
- #dock #units .hc{padding-bottom:4px;gap:2px 7px}#dock #units .hc.merge{grid-template-areas:"name name" "art merge"!important;grid-template-rows:auto 1fr!important}
- #dock #units .hc.merge .csend{position:absolute;left:4px;bottom:4px;width:60px;box-sizing:border-box;padding:3px 0;font-size:9px;margin:0}
- #dock #units .hc:not(.merge){grid-template-areas:"name name" "art chips" "art role"!important;grid-template-rows:auto 1fr 1fr!important}#dock #units .hc .cchips{grid-area:chips!important}#dock #units .hc .cchips{align-self:end!important}#dock #units .hc .crole{grid-area:role!important;align-self:start!important;font:700 10px/1 var(--body)!important}#dock #units .hc .crole,#dock #units .hc .crole *{font-size:10px!important}
  #toast{top:calc(48px + env(safe-area-inset-top,0px))}#menu .foot{flex-wrap:nowrap;gap:8px}#menu .foot button{white-space:nowrap;padding:9px 12px}#menu .foot button.go{font-size:22px}.rules .keys{display:none}
- #dock #units .hc .cmerge{min-height:44px!important}#dock #units .hc.merge .cart{min-height:44px}#dock #units .hc .cbonus{display:none!important}}
+}
+#rotate{display:none}
+@media (orientation:portrait) and (pointer:coarse){#hud:not([hidden])~#rotate{display:grid;position:absolute;inset:0;z-index:9;place-items:center;background:var(--paper);text-align:center;padding:24px}
+  #rotate b{display:block;font:400 34px/1.05 var(--display);text-shadow:-2px 2px 0 var(--ember);margin-bottom:8px}#rotate span{font-size:19px}}
 /* a phone held upright: a food bar across the dock, three tall cards, next and refresh stacked beside them */
 @media (max-width:700px) and (min-height:521px),(max-width:900px) and (orientation:portrait) and (min-height:521px){
  #top{padding:6px 10px;gap:4px 8px;left:8px;right:8px;top:calc(6px + env(safe-area-inset-top,0px))}.who{font-size:0!important;flex:none}.who .sig img{width:24px;height:auto}.side{gap:6px}.side b{font-size:15px}.bar{flex:1 1 auto;width:auto!important;min-width:0}#rnd{font-size:19px}
@@ -571,12 +569,13 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
   <div class="row"><button class="go" id="rAgain">Rematch</button><button id="rGo">Next round</button></div>
 </div></div>
 
+<div id="rotate" aria-live="polite"><div><b>Turn your phone sideways</b><span>The meadow is wide. Play in landscape.</span></div></div>
 <div id="pause" class="overlay" hidden><div class="page narrow">
   <h1>Paused</h1>
   <div class="row"><button class="go" id="resume">Resume</button><button id="sndPause" aria-pressed="true">Sound on</button><button id="pQuit">Quit match</button></div>
   <div class="rules"><h2>How to play</h2>
   <p><b>Goal.</b> Break their nest before they break yours. Food doubles in the last minute; when the clock runs out both nests crumble.</p>
-  <p><b>The field.</b> Knights march down one path and fight whoever they meet. Drag the field to look around.</p>
+  <p><b>The field.</b> Knights march down one path and fight whoever they meet.</p>
   <p><b>Playing a knight.</b> Drag a card onto your side of the field, or tap the card and then the field. Tap a card twice to send it from your nest.</p>
   <p><b>Merging.</b> Two or three of the same knight can merge into one stronger one: +60% health and damage for each extra copy, at half price.</p>
   <p><b>Roles.</b> ■ Walkers beat ● ranged, ● ranged beat ▲ flyers, ▲ flyers beat ■ walkers.</p>
@@ -2856,7 +2855,7 @@ function coach(){
   const s=coach.step,next=n=>{coach.step=n;coach.t=R.t;};
   if(s===0&&place)next(1);else if(s===1&&!place)next(R.made[0]>0?2:0);else if(s===0&&R.made[0]>0)next(2);else if(s===2&&R.t-coach.t>7)next(3);else if(s===3&&R.t-coach.t>7)next(4);
   else if(s===4&&(R.t-coach.t>9&&p.hand.some((c,i)=>mergeN(p.hand,i)>1)||R.t-coach.t>30)){next(9);coach.done=1;try{localStorage.setItem("anthold-met","1");}catch(e){}}
-  const t=[R.count>0?"Get ready…":"Tap a knight card","Now tap your side of the field to drop your knight","Knights march and fight whoever they meet",`Drag the field to look around`,p.hand.some((c,i)=>mergeN(p.hand,i)>1)?"Two of the same knight? Merge them into one stronger knight":"Break the enemy nest before the clock runs out"][coach.step]||"";
+  const t=[R.count>0?"Get ready…":"Tap a knight card","Now tap your side of the field to drop your knight","Knights march and fight whoever they meet",`Break their nest before they break yours`,p.hand.some((c,i)=>mergeN(p.hand,i)>1)?"Two of the same knight? Merge them into one stronger knight":"Break the enemy nest before the clock runs out"][coach.step]||"";
   if(el.textContent!==t)el.textContent=t;if(el.hidden===!!t)el.hidden=!t;}
 coach.step=9;coach.done=(()=>{try{return!!localStorage.getItem("anthold-met");}catch(e){return false;}})();
 // class cards show the knight from each class sheet (knights/final), cropped to the knight half
@@ -3717,7 +3716,7 @@ const DPR=()=>Math.min(2,devicePixelRatio||1),VIEW={w:1340,h:350,bottom:630,air:
 function resize(){
   const cw=Math.round(cv.clientWidth*DPR()),ch=Math.round(cv.clientHeight*DPR());if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;} // setting the size wipes the picture, so only when it changed
   const on=!$("hud").hidden,top=on?$("top").getBoundingClientRect().bottom+6:0,bot=on?cv.clientHeight-$("dock").getBoundingClientRect().top:0,_=on&&$("hud").style.setProperty("--dockH",bot+"px"),room=Math.max(140,cv.clientHeight-top-bot);
-  const tall=cv.clientHeight>cv.clientWidth*1.1; // a phone held upright: knights as big as with it turned sideways, the camera follows the fight
+  const tall=false; // the whole field, always (held upright, the phone asks to be turned sideways)
   scale=tall?Math.min(cv.clientHeight/VIEW.w,room/300):Math.min(cv.clientWidth/VIEW.w*CAM.zoom,room/VIEW.h);VIEW.top=top;VIEW.mid=top+room/2;VIEW.air=Math.min(1,Math.max(.45,(room/scale-250)/300)); // a short screen flies its flyers lower, so they stay in the picture
   ox=cv.clientWidth/2-CAM.x*scale;oy=top+room-(tall?Math.min(760,VIEW.bottom+(room/scale-460)*.4):VIEW.bottom)*scale; // fill the width; a short screen loses sky, never the lane
 }
@@ -3844,13 +3843,9 @@ function spread(){ // drawing only: knights bunched on one spot step back into a
   // ponytail: shots and hits still aim at the real spot, so one can land a body or two ahead of a knight at the back of a file
   for(const t of[0,1])for(const air of[false,true])for(const ln of air?[-1]:[0,1,2]){const d=t?-1:1,f=R.units.filter(u=>u.team===t&&!u.dead&&isTroop(u.sp)&&!!u.sp.fly===air&&(air||u.lane===ln)).sort((p,q)=>(q.x-p.x)*d);let lim=null;const back=R.bases[t].x+d*110; // never filed back into their own nest
     for(const u of f){const gap=66*Math.pow(u.sp.size||1,.6);let tx=lim==null?u.x:d>0?Math.min(u.x,lim-gap):Math.max(u.x,lim+gap);if((tx-back)*d<0)tx=d>0?Math.max(tx,Math.min(u.x,back)):Math.min(tx,Math.max(u.x,back));lim=tx;u.sx=(u.sx||0)+Math.max(-1.1,Math.min(1.1,(tx-u.x-(u.sx||0))*.15));u.x+=u.sx;}}}
-function camStep(){ // the camera drifts toward the fighting; while you place a card it swings home so your whole drop zone shows
-  const half=cv.clientWidth/2/scale,fit=x=>half>=WW/2?WW/2:Math.max(half,Math.min(WW-half,x));let tx=WW/2;
-  if(state==="play"&&R){let me=-1,foe=-1;for(const u of R.units)if(!u.dead&&isTroop(u.sp)){if(u.team)foe=foe<0?u.x:Math.min(foe,u.x);else me=Math.max(me,u.x);}
-    tx=place||R.count>0||me<0&&foe<0?0:me<0?foe-120:foe<0?me+60:foe<430?300:(me+foe)/2;} // the gap between the two front lines; an enemy at your door comes first
-  if(!place&&(pan||performance.now()<CAM.hold))CAM.x=fit(CAM.x);else CAM.x=fit(CAM.x+(fit(tx)-CAM.x)*(place?.15:.03));ox=cv.clientWidth/2-CAM.x*scale;}
+function camStep(){CAM.x=WW/2;ox=cv.clientWidth/2-CAM.x*scale;} // the whole field stays in view, like the original
 let pan=null; // dragging the bare field looks around; the camera picks the fight up again 3 seconds later
-cv.addEventListener("pointerdown",e=>{if(state==="play"&&!place&&!aim&&!drag)pan={id:e.pointerId,x:e.clientX,c:CAM.x};});
+
 addEventListener("pointermove",e=>{if(pan&&e.pointerId===pan.id)CAM.x=pan.c-(e.clientX-pan.x)/scale;});
 for(const k of["pointerup","pointercancel"])addEventListener(k,e=>{if(pan&&e.pointerId===pan.id){pan=null;CAM.hold=performance.now()+3000;}});
 function miniMap(){ // when the screen shows only part of the field: a strip under the score with both nests, every knight and the part on screen
