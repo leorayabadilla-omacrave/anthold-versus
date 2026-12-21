@@ -30,13 +30,14 @@ def paper(f, mirror, keep):  # a species picture on plain paper: clear outside t
     o = np.dstack([np.where(al > .02, a - (1 - al) * B, 0).clip(0, 255), al * 255]).astype(np.float32); s = (al[..., 0] > .43).astype(np.uint8)
     m = (cv2.morphologyEx(np.pad(s, 12), cv2.MORPH_CLOSE, el(9))[12:-12, 12:-12] > 0) & (al[..., 0] < .9) & (wide < 5); return np.where(m[..., None], np.dstack([a, np.full((h, w), 255, np.float32)]), o)
 SH = {}
-def lift(a, gain):  # the coloured armour a step brighter than on paper (ink and cream untouched), so knights read apart at battle size
-    c = a[..., :3]; mx = c.max(2, keepdims=True); sat = (mx - c.min(2, keepdims=True)) / np.maximum(mx, 1); w = np.clip((sat - .3) / .25, 0, 1) * np.clip((mx - 28) / 30, 0, 1)
+def lift(a, gain, lo=.3, span=.25):  # the coloured armour a step brighter than on paper (ink and cream untouched), so knights read apart at battle size
+    c = a[..., :3]; mx = c.max(2, keepdims=True); sat = (mx - c.min(2, keepdims=True)) / np.maximum(mx, 1); w = np.clip((sat - lo) / span, 0, 1) * np.clip((mx - 28) / 30, 0, 1)
     k = 1 + w * (np.minimum(gain, 225 / np.maximum(mx, 1)).clip(1) - 1); m = mx * k; o = a.copy(); o[..., :3] = (m - (m - c * k) * (1 + .12 * w)).clip(0, 255); return o
 GAIN = {"beetles": 1.75, "butterflies": 1.35, "bees": 1.12, "crickets": 1.2, "termites": 1.3, "flies": 1.45}
 def src(sheet):  # sets the picture size that poly() draws at
-    global S; c = J.get(sheet, {}); S = (1024, 1024) if "art" in c else (800, 688)
-    if sheet not in SH: SH[sheet] = lift(paper(c["art"], c["mirror"], sum(poly([p])[..., 0] for p in c["head"] + c.get("keep", []))), c.get("gain", 1.3)) if "art" in c else lift(load(sheet), GAIN.get(sheet, 1.35))
+    global S; fly = (.04, .05) if sheet in ("flies", "fruitfly", "horsefly", "botfly", "robberfly") else (); c = J.get(sheet, {});  # the flies' violet is so grey that it needs a lower gate
+    S = (1024, 1024) if "art" in c else (800, 688)
+    if sheet not in SH: SH[sheet] = lift(paper(c["art"], c["mirror"], sum(poly([p])[..., 0] for p in c["head"] + c.get("keep", []))), c.get("gain", 1.3), *fly) if "art" in c else lift(load(sheet), GAIN.get(sheet, 1.35), *fly)
     return SH[sheet]
 def solid(p, small=140):  # the piece itself, without crumbs left beside a cut
     n, lab, st, _ = cv2.connectedComponentsWithStats((p[..., 3] > 80).astype(np.uint8))
@@ -58,6 +59,7 @@ def one(k):
     # upper body
     body = im.copy(); front = [P("fore"), P("wpn"), P("arm"), P("off"), P("tail"), P("cape"), P("legs")] + [poly(w["cut"]) * (1 - P("hold")) for w in c.get("wings", []) if "from" not in w and "sheet" not in w]
     if "heal" in c: body = over(body, flat(P("heal") * np.maximum(np.maximum(P("fore"), P("arm")), P("off")), INK))
+    for p, col in c.get("over", []): body = over(body, flat(poly(p), col))
     for m in front[:6] * ("heal" not in c) + front[6:] + [P("bx")]: body = body * (1 - m)
     if "heal" in c:
         for m in front[:6]: body = body * (1 - m * (1 - P("heal")))
@@ -83,7 +85,9 @@ def one(k):
         if "fillc" in q: g = over(flat(filled(g), q["fillc"]), g)
         if "fill" in q:  # the arm was drawn over this wing: paint the wing on underneath it
             m = (cv2.dilate(((sum(P(n) for n in (["fore", "arm"] if "sheet" in c else ["fore", "arm", "off", "wpn"])) if "over" not in q else poly(q["over"]))[..., 0] > 0).astype(np.uint8), np.ones((7, 7))) & (poly(q["cut"])[..., 0] > .5)).astype(np.uint8); b = np.broadcast_to(np.float32(q["fill"]), (*m.shape, 3))
-            g = np.where(m[..., None] > 0, np.dstack([b, np.full(m.shape, 255, np.float32)]), g)
+            g = np.where(m[..., None] > 0, np.dstack([b, np.full(m.shape, 255, np.float32)]), g); a0 = np.float64(q["at"]); v = np.mean(np.argwhere(m > 0)[:, ::-1], 0) - a0; ve = np.zeros_like(m)
+            for t in (-.35, 0, .35): e = a0 + 3 * (np.float64([[math.cos(t), -math.sin(t)], [math.sin(t), math.cos(t)]]) @ v); cv2.line(ve, tuple(map(int, a0)), tuple(map(int, e)), 255, 3, cv2.LINE_AA)
+            g = over(g, flat(ve[..., None] / 255. * m[..., None], INK))  # veins run on over the patch
         fl = "from" in w or w.get("flip", False); src(me); add(f"wing{i}", solid(g, 60), q.get("pa", q["at"]), til, w.get("k", 1), fl); v = (up(w["at"]) - H) * z; wings.append([*v.round(2).tolist(), *w["beat"], round(math.atan2(*reversed((up(np.mean(np.array(q["cut"]), 0)) - up(q.get("pa", q["at"]))) * ([-1, 1] if fl else [1, 1]))), 2)])
     # one leg, used for both: each piece is turned to hang straight down from its joint
     lg = c["leg"]; lk = c.get("legk", 1); L = []
@@ -96,6 +100,7 @@ def one(k):
         piece = solid(piece); k1 = g.get("k", 1); L.append(math.hypot(*d) * z * lk * k1)
         for dk in (False, True): add(n + ("2" if dk else ""), piece, a, math.pi / 2 - math.atan2(d[1], d[0]), lk, g.get("flip", False), dk)
     b = lg["boot"]; bi = src(b.get("sheet", me)); bi = bi * poly(b["cut"])
+    if b.get("sheet") == "ants" and me != "ants": red = (bi[..., 0] > 60) & (bi[..., 0] > 1.8 * bi[..., 1]) & (bi[..., 0] > 1.8 * bi[..., 2]); bi[red, :3] = INK * bi[red, 3:] / 255  # no ant red on other colonies
     for dk in (False, True): add("boot2" if dk else "boot", solid(bi), b["a"], 0, lk * b.get("k", 1), b.get("flip", False), dk)
     src(me); ah = (b["sole"] - b["a"][1]) * z * lk * b.get("k", 1)
     ORDER = ["body", "head", "arm", "fore", "wpn", "off", "tail", "cape", "wing0", "wing1", "thigh", "shin", "boot", "thigh2", "shin2", "boot2"]

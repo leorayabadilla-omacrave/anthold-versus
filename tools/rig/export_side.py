@@ -18,6 +18,8 @@ def load(k):
     for s in ("near", "far"): L[s] = {j: np.float32(v) / 2 for j, v in LM[k][s].items()}
     if LM[k]["facing"] == "left":
         a = a[:, ::-1].copy(); m = lambda p: np.float32([255 - p[0], p[1]]); L = {j: m(v) if j in ("neck", "pelvis") else {i: m(p) for i, p in v.items()} for j, v in L.items()}
+    if k == "pseudo":  # both claws have holes in the paint
+        for x0, x1, y0, y1 in ((33, 57, 133, 157), (208, 231, 144, 159)): q = a[y0:y1, x0:x1]; q[q[..., 3] < 200] = [*np.median(q[q[..., 3] > 200][:, :3], 0), 255]
     al = (a[..., 3] > 60).astype(np.uint8); n, l, st, _ = cv2.connectedComponentsWithStats(al, connectivity=8)
     for i in range(1, n):
         if st[i, 4] < 60 or min(st[i, 2], st[i, 3]) < 5: a[l == i] = 0
@@ -28,17 +30,22 @@ def load(k):
     sc = lambda v: v * U if not isinstance(v, dict) else {j: p * U for j, p in v.items()}
     return np.dstack([(b[..., :3] / np.maximum(b[..., 3:], 30) * 255).clip(0, 255) * na, na * 255]), {j: sc(v) for j, v in L.items()}
 def hsv(p): return cv2.cvtColor((p[..., :3] / np.maximum(p[..., 3:], 1)).clip(0, 1).astype(np.float32), cv2.COLOR_RGB2HSV)
-def recolor(b, ra):  # paint of the same family moves to the hue and brightness of the knight's present armour; cream, ink and other colours stay
-    h, g = hsv(ra), hsv(b); m = (ra[..., 3] > 200) & (h[..., 1] > .38) & (h[..., 2] > .16); n = (b[..., 3] > 200) & (g[..., 1] > .38) & (g[..., 2] > .16)
+def recolor(b, ra, k):  # paint of the same family moves to the hue and brightness of the knight's present armour; cream, ink and other colours stay
+    lo, a0, r0 = (.06, .03, .05) if k in ("bark", "pseudo") else (.16, .08, .1)  # those two are painted very dark
+    h, g = hsv(ra), hsv(b); m = (ra[..., 3] > 200) & (h[..., 1] > .38) & (h[..., 2] > .16); n = (b[..., 3] > 200) & (g[..., 1] > .38) & (g[..., 2] > lo)
     pink = (g[..., 0] > 285) & (g[..., 0] < 345) & (g[..., 2] > .62) & (g[..., 1] < .5); lilac = n.sum() < 500 or m.sum() < 500
     g[..., 1] = np.where(pink, g[..., 1] * np.where(g[..., 2] > .86, .15, .7), g[..., 1]); g[..., 0] = np.where(pink & lilac, 265, g[..., 0])
     if lilac: g[..., 1] *= .5
     if not lilac:
         def med(x, y): a = np.deg2rad(x[y]); return math.degrees(math.atan2(np.median(np.sin(a)), np.median(np.cos(a))))
-        s, t = med(g[..., 0], n), med(h[..., 0], m); dh = (np.where(pink, s, g[..., 0]) - s + 180) % 360 - 180; w = np.clip((g[..., 1] - .22) / .2, 0, 1) * np.clip((g[..., 2] - .08) / .1, 0, 1) * (np.abs(dh) < 80)
+        s, t = med(g[..., 0], n), med(h[..., 0], m); dh = (np.where(pink, s, g[..., 0]) - s + 180) % 360 - 180; w = np.clip((g[..., 1] - .22) / .2, 0, 1) * np.clip((g[..., 2] - a0) / r0, 0, 1) * (np.abs(dh) < 80)
         q = [15, 50, 85]; p = lambda x, y: np.percentile(x[y], q); vs, vt, ss, st = p(g[..., 2], n), p(h[..., 2], m), p(g[..., 1], n), p(h[..., 1], m); up = np.arange(3) * 1e-3
         v = np.interp(g[..., 2], [0, *(vs + up), 1.01], [0, *np.maximum(vt, vs * .72), 1]); u = np.interp(g[..., 1], [0, *(np.minimum(ss, .99) + up), 1.01], [0, *st, 1]); w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), .8)
-        g = np.dstack([np.where((w > .02) | pink, t + .35 * dh, g[..., 0]) % 360, g[..., 1] * (1 - w) + u * w, g[..., 2] * (1 - w) + v * w]).astype(np.float32)
+        g = np.dstack([np.where((w > .02) | pink, t + .35 * (np.clip(dh, -30, 30) if k == "pseudo" else dh), g[..., 0]) % 360, g[..., 1] * (1 - w) + u * w, g[..., 2] * (1 - w) + v * w]).astype(np.float32)
+    H, V = g[..., 0], g[..., 2]; q = g[..., 1]  # stray purples of the old paint
+    if k in ("stag", "dung", "rhino", "bombardier"): q[(H > 260) | (H < 20)] *= .1
+    if k in ("camel", "field", "katydid", "weta", "mole"): q[(H > 260) & (H < 340) & (V < .5)] = 0
+    if k == "nasute": x = (q < .38) & (V > .3) & (V < .86); H[x] = 34; q[x] = .45
     return np.dstack([cv2.cvtColor(g.astype(np.float32), cv2.COLOR_HSV2RGB) * b[..., 3:], b[..., 3]])
 def area(sh, ps):
     m = np.zeros(sh, np.uint8)
@@ -62,7 +69,14 @@ def one(a):
         m = np.zeros(sh, np.uint8); cv2.line(m, (x0 * U, y0 * U), (x1 * U, y1 * U), 255, w * U, cv2.LINE_AA); m = m[..., None] / 255. * (body[..., 3:] < 128); body = body * (1 - m) + np.dstack([INK[None, None] * m, 255 * m])
     n, l, st, _ = cv2.connectedComponentsWithStats((body[..., 3] > 90).astype(np.uint8)); big = st[1:, 4].max(); body = body * cv2.dilate(np.isin(l, [i for i in range(1, n) if st[i, 4] > big * .03]).astype(np.uint8), np.ones((3, 3)))[..., None]
     at = np.asarray(Image.open(io.BytesIO(base64.b64decode(rig["u"].split(",")[1]))).convert("RGBA")).astype(np.float32).copy(); at[..., :3] *= at[..., 3:] / 255
-    body = recolor(body.astype(np.float32), at); hip = (legs[0]["hip"] + legs[1]["hip"]) / 2; hip[1] -= 1 * U
+    
+    if k == "leafcutter":  # its shield is half the size it fights with
+        c0 = np.float32([183, 155]) * U; lf = body * cv2.GaussianBlur(area(sh, [[[183, 82], [199, 108], [201, 140], [190, 168], [180, 168], [168, 140], [168, 108]]]).astype(np.float32), (0, 0), 1)[..., None]
+        lf = cv2.warpAffine(lf, np.float64([[1.5, 0, -.5 * c0[0]], [0, 1.5, -.5 * c0[1]]]), sh[::-1], flags=cv2.INTER_CUBIC).clip(0, 255); body = lf + body * (1 - lf[..., 3:] / 255)
+    body = recolor(body.astype(np.float32), at, k); br = body[..., :3].max(2, keepdims=True)
+    cp = cv2.dilate((~area(sh, g("cape"))).astype(np.uint8), el(2 * U + 1)) == 0
+    body[..., :3] = np.where(cp[..., None], np.float32([188, 34, 22]) * np.minimum(1, .72 + .28 * br / 110) * body[..., 3:] / 255, body[..., :3])
+    dk = area(sh, g("dark")) & (body[..., 1] > 1.1 * body[..., 0]) & (body[..., 1] > 1.3 * body[..., 2]); body[dk, :3] *= .2; hip = (legs[0]["hip"] + legs[1]["hip"]) / 2; hip[1] -= 1 * U
     r = rig["r"]["head"]; z = C["z"].get(k, 1) * .5 * (math.hypot(*rig["nk"]) * Q / np.hypot(*(lm["neck"] - lm["pelvis"])) + (rig["l1"] + rig["l2"]) * Q / max(np.hypot(*(s["knee"] - s["hip"])) + np.hypot(*(s["ankle"] - s["knee"])) for s in legs))
     o = cv2.warpAffine(cv2.GaussianBlur(body, (0, 0), .3 / z) if z < .8 else body, np.float64([[z, 0, 400 - z * hip[0]], [0, z, 500 - z * hip[1]]]), (800, 800), flags=cv2.INTER_LINEAR).clip(0, 255)
     ys, xs = np.where(o[..., 3] > 8); x0, y0, x1, y1 = xs.min() - 1, ys.min() - 1, xs.max() + 2, ys.max() + 2; o = o[y0:y1, x0:x1]; al = o[..., 3:]

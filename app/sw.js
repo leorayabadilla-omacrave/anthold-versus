@@ -1,4 +1,4 @@
-const C="anthold-c39cebcb8d";
+const C="anthold-61547bc09a";
 self.oninstall=e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["index.html","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png"].map(u=>new Request(u,{cache:"no-cache"})))));};
 self.onactivate=e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("anthold-")&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 self.onfetch=e=>{if(e.request.method!=="GET")return;
