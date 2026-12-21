@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#ebe2c0">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <style>
 /* ink & ember: a printed field guide. Paper, flat ink, one red, hard offset shadows like a misregistered print */
 :root{--paper:#ebe2c0;--paper2:#f2eacd;--bone:#f6eed3;--ink:#17110e;--ember:#cf3d26;--ember-d:#8f2617;--muted:#6b5b45;--blush:#f4dccd;
@@ -120,7 +120,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #toast{position:absolute;left:50%;top:calc(86px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:9px 18px;font:400 24px/1.1 var(--display);color:var(--bone);
   background:var(--ink);border-radius:3px;box-shadow:4px 4px 0 var(--ember);pointer-events:none;max-width:80%;text-align:center}
 /* pages */
-.overlay{position:absolute;inset:0;background:rgba(235,226,192,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;overflow:auto}
+.overlay{position:absolute;inset:0;background:rgba(235,226,192,.55);backdrop-filter:blur(2px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
 .page{position:relative;max-width:880px;width:100%;box-sizing:border-box;display:grid;gap:12px;padding:28px 30px 30px;background:var(--bone);border:2px solid var(--ink);border-radius:4px;box-shadow:8px 8px 0 var(--ink)}
 .page::before{content:"";position:absolute;right:24px;top:24px;border-left:15px solid transparent;border-right:15px solid transparent;border-top:22px solid var(--ember)}
 .page.narrow{max-width:600px}
@@ -156,7 +156,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
   .card{min-width:0;min-height:44px;padding:4px 8px 6px;gap:0 6px;flex:none}.card img{width:34px;height:24px}.card b{font-size:13px;white-space:nowrap}.card span{font-size:12px;white-space:nowrap}
   .food{padding:4px 8px;flex:none}.food b{font-size:20px}.food small{font-size:12px}.acts{gap:5px;flex:none}.acts button{padding:8px 9px;font-size:12px;min-height:40px}
   #toast{top:calc(44px + env(safe-area-inset-top,0px));font-size:18px}
-  .overlay{padding:8px}.page{padding:16px 18px 18px;gap:8px}.page h1{font-size:clamp(28px,5vw,40px)}.page h2{font-size:20px}
+  .overlay{padding:8px max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}.page{padding:16px 18px 18px;gap:8px}.page h1{font-size:clamp(28px,5vw,40px)}.page h2{font-size:20px}
   #draft .page{max-height:calc(100vh - 16px);padding:10px 14px;gap:8px}
   /* phone dock: hatch cards shrink to icon + cost, disasters to a short label; sound and quit live on the pause screen */
   .card kbd{display:none}
@@ -284,7 +284,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #units .hc.poor .ccost em{background:var(--ink)}
 #units .hc .cfill{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,1)*100%);background:var(--ember);opacity:.85}
 #units .hc:not(.poor) .cfill{opacity:0}
-#units .hc:disabled{opacity:1;cursor:not-allowed}#units .hc.poor img{filter:saturate(.55)}
+#units .hc[aria-disabled=true]{opacity:1;cursor:not-allowed}#units .hc.poor img{filter:saturate(.55)}
 #units .hc.busy::after{content:attr(data-busy);position:absolute;right:8px;bottom:6px;font:700 10px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--ember-d)}
 #units .hc.full::after{content:none;position:absolute;right:8px;bottom:6px;font:700 10px var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--ember-d)}
 #units .hc.merge{border-color:#b07d0a;box-shadow:0 0 0 2px #e2b33c,3px 3px 0 var(--ink)}
@@ -315,7 +315,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #units .card.reroll{position:relative;display:grid;place-items:center;align-content:center;gap:2px;min-width:0;width:54px;padding:4px;overflow:hidden}
 #units .card.reroll b{font:700 24px/1 var(--body)}#units .card.reroll small{display:block;font:700 10px var(--body);color:var(--muted)}
 #units .card.reroll .cfill{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,1)*100%);background:var(--ember)}#units .card.reroll:not(.poor) .cfill{opacity:0}
-#units .card.reroll:disabled{opacity:.6}
+#units .card.reroll[aria-disabled=true]{opacity:.6}
 #units .hc{touch-action:none}.overlay{z-index:50}#disBanner{top:9%!important}#disBanner>div{padding:3px 0 6px!important;box-shadow:0 4px 0 var(--ember),0 -4px 0 var(--ember)!important}#disBanner.foe>div{box-shadow:0 4px 0 var(--ink),0 -4px 0 var(--ink)!important}#disBanner span{font-size:11px!important}#disBanner b{font-size:clamp(26px,4.6vw,52px)!important}.rstats{border-collapse:collapse;font:600 15px/1.3 var(--body);margin:4px 0 6px}.rstats th{text-align:left;font-weight:600;color:var(--muted);padding:3px 18px 3px 0}.rstats td{text-align:right;font-weight:700;padding:3px 0 3px 18px;font-variant-numeric:tabular-nums}.rstats thead td{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.rstats tr+tr th,.rstats tr+tr td{border-top:1px solid rgba(23,17,14,.15)}#dock #units .hc .cchips,#dock #units .hc .cdesc{display:none!important}#dock #units .hc:not(.merge) .crole{grid-row:2/4;align-self:center;font-size:15px!important}#dock #units .card.next img{width:40px!important;height:40px!important;object-fit:contain;transform:none!important;position:static!important}.deckpg .cx-head{flex-wrap:wrap}.deckpg #dkDeck{flex-wrap:wrap}.deckpg #dkDeck .slot{width:56px;height:68px}.deckpg .tc-art{overflow:hidden}.deckpg .tc-art img.art{width:100%!important;height:100%!important;border:0;border-radius:50%;object-fit:cover}#units .hc.armed{outline:3px solid var(--ember);outline-offset:2px;transform:translateY(-6px)}
 
 #dock .card.hire{position:relative;display:grid;align-content:center;justify-items:start;gap:2px;min-width:0;padding:4px 10px;overflow:hidden}
@@ -407,7 +407,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #dock .food b::after{content:"/10";font:700 11px var(--body);color:var(--muted);margin-left:1px}
 #dock #units .hc .ccost em{box-shadow:0 0 0 2px var(--bone),0 0 0 3.5px var(--ink)}
 #dock #units .hc{transition:transform .12s ease-out,box-shadow .12s ease-out}
-@media (hover:hover){#dock #units .hc:not(:disabled):hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2px var(--bone),inset 0 0 0 3px rgba(23,17,14,.25),3px 5px 0 var(--ink)}}
+@media (hover:hover){#dock #units .hc:not([aria-disabled=true]):hover{transform:translateY(-3px);box-shadow:inset 0 0 0 2px var(--bone),inset 0 0 0 3px rgba(23,17,14,.25),3px 5px 0 var(--ink)}}
 @media (prefers-reduced-motion:reduce){#dock #units .hc{transition:none}#dock #units .hc:hover{transform:none}}
 /* food panel fills from the bottom like a meter; lighter control buttons; unaffordable cards step back */
 @media (min-width:701px) and (min-height:521px){#dock .food{background:linear-gradient(to top,rgba(207,61,38,.2) var(--food,0%),transparent var(--food,0%)) var(--bone);transition:background .15s linear}#dock .food .ebar{display:none}}
@@ -439,7 +439,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #dock #units .card.reroll.poor .cfill{display:none}
 @media (hover:hover) and (min-height:521px){#dock #units .hc b kbd{display:inline-block;float:right;margin:0 0 0 6px;padding:0 4px;font:700 10px/15px var(--body);background:transparent;color:var(--bone);border:1px solid rgba(246,238,211,.5);border-radius:3px;width:auto}
  #dock #units .hc.busy b kbd{display:none}}
-#dock #units .hc:not(:disabled):active{transform:translateY(1px);box-shadow:inset 0 0 0 2px var(--bone),inset 0 0 0 3px rgba(23,17,14,.25),1px 1px 0 var(--ink)}
+#dock #units .hc:not([aria-disabled=true]):active{transform:translateY(1px);box-shadow:inset 0 0 0 2px var(--bone),inset 0 0 0 3px rgba(23,17,14,.25),1px 1px 0 var(--ink)}
 /* unaffordable cards count down under the cost gem; the food number in the clean body face */
 #dock #units .hc .ccost::after{content:attr(data-w);position:absolute;top:24px;left:50%;transform:translateX(-50%);font:700 9px/1 var(--body);color:var(--ember-d);background:var(--bone);padding:1px 3px;border-radius:2px;white-space:nowrap}
 #dock #units .hc .ccost[data-w=""]::after{display:none}
@@ -485,13 +485,13 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 @media (prefers-reduced-motion:reduce){#coach{animation:none}}
 @media (max-height:520px),(max-width:700px){
  #toast{font:700 15px/1.2 var(--body);padding:6px 14px;box-shadow:2px 2px 0 var(--ember);top:calc(82px + env(safe-area-inset-top,0px));width:max-content;max-width:84%;box-sizing:border-box}
- #coach{font-size:16px;padding:7px 14px;bottom:calc(var(--dockH,120px) + 40px)}}
+ #coach{font-size:15px;padding:5px 12px;bottom:calc(var(--dockH,120px) + 6px)}}
 @media (max-height:520px){
  #toast{top:calc(48px + env(safe-area-inset-top,0px))}#menu .foot{flex-wrap:nowrap;gap:8px}#menu .foot button{white-space:nowrap;padding:9px 12px}#menu .foot button.go{font-size:22px}.rules .keys{display:none}
 }
 #rotate{display:none}
 @media (orientation:portrait) and (pointer:coarse){#hud:not([hidden])~#rotate{display:grid;position:absolute;inset:0;z-index:9;place-items:center;background:var(--paper);text-align:center;padding:24px}
-  #rotate b{display:block;font:400 34px/1.05 var(--display);text-shadow:-2px 2px 0 var(--ember);margin-bottom:8px}#rotate span{font-size:19px}}
+  #rotate b{display:block;font:400 34px/1.05 var(--display);text-shadow:-2px 2px 0 var(--ember);margin-bottom:8px}#rotate span{font-size:19px}#rotate p{margin:10px 0 16px;font-size:16px}#rotate .row{justify-content:center}#rotate button{min-height:48px}}
 /* a phone held upright: a food bar across the dock, three tall cards, next and refresh stacked beside them */
 @media (max-width:700px) and (min-height:521px),(max-width:900px) and (orientation:portrait) and (min-height:521px){
  #top{padding:6px 10px;gap:4px 8px;left:8px;right:8px;top:calc(6px + env(safe-area-inset-top,0px))}.who{font-size:0!important;flex:none}.who .sig img{width:24px;height:auto}.side{gap:6px}.side b{font-size:15px}.bar{flex:1 1 auto;width:auto!important;min-width:0}#rnd{font-size:19px}
@@ -507,7 +507,6 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
  #dock #units .card.next,#dock #units .card.reroll{grid-column:4;width:52px;min-height:0;box-sizing:border-box;padding:3px}#dock #units .hc{box-sizing:border-box;width:100%!important}
  #menu .page{grid-template-columns:minmax(0,1fr);padding:18px 16px}#menu .mh .tag{font-size:11px;letter-spacing:.1em;line-height:1.3}#menu .foot button.go{width:100%}
  #menu .foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;bottom:-16px;background:var(--bone);padding:10px 0 12px;z-index:3}#menu .foot>.tag,#menu .foot .sp1{display:none}#menu .foot #diffs{grid-column:1/4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#menu .foot #diffs button,#menu .foot>button{min-height:44px;padding:9px 6px}#menu .foot #sndMenu{grid-column:1}#menu .foot #deckBtn{grid-column:2/4}#menu .foot #startMatch{grid-column:1/4;min-height:54px}
- #menu .page:has(#clsInfo:not([hidden])) .foot,#menu .page:has(#clsInfo:not([hidden])) #clsSum{display:none!important}
  #menu #clsInfo:not([hidden]){display:block!important;height:calc(100dvh - 150px)!important;max-height:none!important;box-sizing:border-box;overflow-x:hidden!important;overflow-y:auto!important;padding:10px!important}
  #clsInfo .nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;position:sticky;top:-10px;background:var(--bone);padding:6px 0;z-index:2}#clsInfo .nav .tag,#clsInfo .nav .sp1{display:none}#clsInfo .nav button{min-height:42px;padding:6px 4px;font-size:13px}
  #clsInfo .dz,#clsInfo .dl,#clsInfo .dr,#clsInfo .roster{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}#clsInfo .dr>.row{position:sticky;bottom:-10px;background:var(--bone);padding:8px 0;z-index:2}#clsInfo .roster>*{margin-bottom:8px}
@@ -519,6 +518,69 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
  #draft .cf{display:grid!important;grid-template-columns:auto auto 1fr;gap:8px;position:sticky;bottom:0;margin:0 -12px;padding:10px 12px 14px;background:var(--bone);border-top:2px solid var(--ink)}#draft .cf .sp1{display:none}#draft .cf button{min-height:46px;margin:0;padding:8px 10px;font-size:14px}#draft .cf button.go{font-size:20px}}
 @media (max-width:700px) and (min-height:521px) and (max-height:700px){#menu .foot #diffs button,#menu .foot>button{min-height:38px}#menu .foot #startMatch{min-height:46px;font-size:22px}#menu .foot{gap:6px;padding:8px 0}#menu .mh .tag{display:none}}
 .rules p{margin:0 0 8px;font:500 14px/1.4 var(--body)}.rules b{font-weight:700}
+/* ---- one touch, one answer: pressed, picked (Merge or Send 1), refused ---- */
+.chook{display:none}#dock #units .hc .mt{font-style:normal}
+#toast{z-index:60}#toast.urgent{background:var(--ember);box-shadow:4px 4px 0 var(--ink)}
+html{overscroll-behavior:none}body{touch-action:pan-x pan-y}#hud,#hud *{touch-action:none}input{-webkit-user-select:text;user-select:text}
+#boot{grid-column:1/-1;min-height:127px;margin:0;display:grid;place-items:center;font:600 18px var(--body)}#menu:has(#boot) :is(.foot,.net){visibility:hidden}
+#dock #units .hc.down{transform:translateY(3px) scale(.97);filter:brightness(.92);transition-duration:0s}
+#dock #units .card.reroll:not([aria-disabled=true]):active{transform:translateY(2px);box-shadow:none;background:var(--blush)}
+#dock #units .hc.merge.am .cmerge,#dock #units .hc.merge.as .csend{outline:3px solid var(--ember)}
+#dock #units .hc.merge.am .csend,#dock #units .hc.merge.as .cmerge{opacity:.45}
+#dock #units .hc:is(.poor,.busy) .cart{opacity:.45}#dock #units .hc.busy .ccost em{background:var(--ink)}
+#dock #units .hc.armed:is(.poor,.busy){outline:3px dashed var(--muted)}
+#dock .food.nudge{animation:nudge .25s;border-color:var(--ember)}@keyframes nudge{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+#dock #units .hc .cmerge.poor{background:#e9d49a;opacity:1;color:#4a3f36;box-shadow:none}
+@media (min-height:521px) and (pointer:fine){#dock #units .hc .cmerge{min-height:32px;font-size:14px;padding:4px 12px}#dock #units .hc .cmerge small{font-size:12px}#dock #units .hc .cbonus{display:inline!important;margin-left:8px}}
+/* the result card, pause page and dossier */
+#rend .row{justify-content:flex-end}#rend .row button,#pause .row button{min-height:44px}#rend .page::before{display:none}#rSig{position:absolute;right:20px;top:16px}
+#rend[data-res=win] .page{border-top:8px solid #2f78d6}#rend[data-res=win] h1{text-shadow:-3px 3px 0 #2f78d6}#rend[data-res=lose] .page{background:#e4d9b8}
+#pQuit{margin-left:auto}
+#menu .page:has(#clsInfo:not([hidden])) .foot,#menu .page:has(#clsInfo:not([hidden])) #clsSum{display:none!important}#menu #clsInfo{max-height:68vh}
+.deckpg .cf{display:flex;align-items:center;gap:10px}.deckpg .cf .sp1{flex:1}.deckpg .cf button{min-height:44px}
+/* phones held sideways: every hand card is one height, pair or not, so the field never jumps */
+@media (max-height:520px){
+ #dock{grid-template-columns:72px minmax(0,1fr) 78px;padding-bottom:max(5px,calc(env(safe-area-inset-bottom,0px) - 8px))}
+ #dock .acts{grid-template-columns:1fr}#dock .acts button,#dock #autoBtn{font-size:11px}#dock #autoBtn::before{display:none}
+ #dock .food small,#dock #units .card.next small,#dock #units .card.reroll small{font-size:10px;letter-spacing:0;white-space:nowrap}
+ #dock #units .card.next{box-sizing:border-box;width:46px;padding:3px}#dock #units .card.next img{max-width:100%}
+ #dock #units .hc{height:86px;min-height:0;box-sizing:border-box;grid-template-areas:"name name" "art role" "art hook";grid-template-rows:auto 1fr 1fr;gap:1px 6px;padding:0 6px 5px}
+ #dock #units .hc b{margin-bottom:2px}#dock #units .hc .cart{min-height:0;height:100%;box-sizing:border-box}
+ #dock #units .hc:not(.merge) .crole{grid-row:auto;align-self:end;font-size:12px!important;letter-spacing:0;white-space:nowrap}
+ #dock #units .hc:not(.merge) .chook{display:block;grid-area:hook;align-self:start;font:700 12px/1.05 var(--body);color:var(--ink);white-space:normal}
+ #dock #units .hc.merge{grid-template-areas:"name name" "art merge";grid-template-rows:auto minmax(0,1fr)}
+ #dock #units .hc.merge .csend{grid-area:art;align-self:end;z-index:1;margin:0;padding:3px 0}
+ #dock #units .hc.merge .cart{min-height:0;height:100%}
+ #dock #units .hc .cmerge{min-height:0;height:100%;box-sizing:border-box;padding:0 4px}
+ #dock #units .hc.busy b{padding-right:8px}#dock #units .hc.busy:not(.merge) .chook{visibility:hidden}
+ #dock #units .hc.busy:not(.merge)::after{content:attr(data-busy);top:auto;right:auto;left:56px;bottom:12px;font-size:12px;letter-spacing:0;color:var(--ember-d)}#dock #units .hc.busy.merge::after{content:none}
+ #menu .foot button,#menu .sum button,#clsInfo .nav button{min-height:44px}#menu .sum{min-height:44px}
+ #menu #diffs{flex-wrap:nowrap;gap:6px}#menu .foot button.go{font-size:19px;padding:9px 14px}
+ #pause .page{max-width:820px}#pause .rules{columns:2;column-gap:22px}#pause .row{position:sticky;top:-8px;background:var(--bone);z-index:2}}
+@media (max-height:520px) and (max-width:760px){
+ #dock #units .hc.merge{grid-template-columns:32px minmax(0,1fr);grid-template-areas:"name name" "send merge";gap:3px 5px}
+ #dock #units .hc.merge .cart{display:none}
+ #dock #units .hc.merge .csend{grid-area:send;align-self:stretch;display:grid!important;place-items:center;line-height:1.15;white-space:normal}
+ #dock #units .hc .cmerge em{font-size:13px;letter-spacing:0}#dock #units .hc .cbonus{display:none!important}
+ #dock #units .hc:not(.merge){grid-template-columns:36px minmax(0,1fr)}#dock #units .hc:not(.merge) .cart{width:36px}#dock #units .hc:not(.merge) :is(.crole,.chook){font-size:11px!important}
+ #dock #units .hc.busy:not(.merge)::after{left:46px}}
+@media (max-height:520px) and (orientation:landscape){
+ /* the dossier fills the screen: the art on the left, all its knights on the right */
+ #menu #clsInfo:not([hidden]){position:fixed;inset:6px max(6px,env(safe-area-inset-right,0px)) 6px max(6px,env(safe-area-inset-left,0px));max-height:none;overflow:hidden;z-index:5}
+ #clsInfo .dz{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}#clsInfo .roster{max-height:none;overflow:auto}#clsInfo .art.kn.big{height:96px;margin-top:23px}#clsInfo h1{font-size:24px}#clsInfo .nav .tag{display:none}#clsInfo .nav button{font-size:13px;padding:6px 10px;white-space:nowrap}
+ /* the deck stays on the left, the cards scroll on the right */
+ #draft .page.deckpg{height:calc(100dvh - 16px);max-height:none;overflow:hidden;grid-template-columns:270px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:6px 14px;padding:8px 14px 0}
+ .deckpg .cx-head{grid-column:1;grid-row:1/3;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:6px}
+ .deckpg .cx-title .sig,.deckpg .cx-title .tag{display:none}.deckpg .cx-load{display:block}
+ .deckpg #dkDeck,.deckpg #dkSlots{display:grid;gap:5px;margin-top:4px}.deckpg #dkDeck{grid-template-columns:repeat(4,1fr)}.deckpg #dkSlots{grid-template-columns:repeat(6,1fr)}
+ .deckpg #dkDeck .slot,.deckpg #dkSlots .slot{width:auto;min-width:0;height:48px}
+ .deckpg .cx-tabs{grid-column:2;grid-row:1}.deckpg .cx-tabs button{min-height:36px}
+ .deckpg .cx-grid{grid-column:2;grid-row:2;overflow-y:auto;align-content:start;grid-auto-rows:max-content;padding:4px 4px 8px}
+ .deckpg .cf{grid-column:1/3;position:static;margin:0 -14px;padding:5px 14px}.tc-art img.pix{width:100%!important;height:100%!important}}
+@media (max-height:350px) and (orientation:landscape){.deckpg #dkDeck .slot,.deckpg #dkSlots .slot{height:44px}}
+@media (prefers-reduced-motion:reduce){#dock .food.nudge{animation:none}}
+@media (max-height:520px) and (max-width:760px){#menu .page{box-sizing:border-box;width:100%;padding-left:12px;padding-right:12px}#menu .foot{gap:6px}#menu .foot button{font-size:13px;padding:6px 9px}#menu .foot button.go{font-size:16px;padding:8px 11px}#menu .grid h2,#menu .grid h3,#menu .grid b{font-size:12px}}
+@media (min-height:521px){#dock #units .hc:not(.merge) .chook{display:block;font:700 14px/1.1 var(--body);color:var(--ink)}#dock #units .hc:not(.merge) .crole{grid-row:auto;align-self:end}#dock #units .hc.busy:not(.merge) .chook{visibility:hidden}}
 </style>
 
 <div id="hud" hidden>
@@ -538,13 +600,13 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
   </div>
   <div id="fzEdge" aria-hidden="true"></div>
   <div id="tugWrap" aria-label="The front line: 7 marks between the nests"><span class="nest">you</span><div id="tug"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div><span class="nest foe">them</span><b id="tugT"></b></div>
-  <div id="toast" hidden></div><div id="coach" hidden aria-live="polite"></div>
+  <div id="coach" hidden aria-live="polite"></div>
   <div id="disBanner" hidden aria-live="polite"><div><span></span><b></b></div></div>
 </div>
 
 <div id="menu" class="overlay"><div class="page">
   <header class="mh"><h1>ANTHOLD Versus</h1><span class="tag">Pick a colony · command your knights · break their nest</span></header>
-  <div class="clsWrap"><div class="grid" id="classes"></div><div id="clsInfo" hidden></div></div>
+  <div class="clsWrap"><div class="grid" id="classes"><p id="boot" role="status">Loading the knights…</p></div><div id="clsInfo" hidden></div></div>
   <div class="sum" id="clsSum"></div>
   <div class="row foot"><span class="tag">Bot</span><span id="diffs" class="row"></span><button id="sndMenu" aria-pressed="true">Sound on</button><span class="sp1"></span><button id="deckBtn" disabled>My deck</button><button class="go" id="startMatch" disabled>Start the match</button></div>
   <div class="row net"><span class="tag">Play a friend online:</span><button id="netHost">Host a game</button><input id="netCode" maxlength="4" placeholder="CODE" aria-label="Room code" autocomplete="off" spellcheck="false"><button id="netJoin">Join</button><button id="netCancel" hidden>Cancel</button><span id="netMsg" role="status" aria-live="polite"></span></div>
@@ -562,17 +624,18 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 </div></div>
 
 <div id="rend" class="overlay" hidden><div class="page narrow">
-  <span class="tag" id="rTag"></span>
+  <span id="rSig"></span><span class="tag" id="rTag"></span>
   <h1 id="rTitle"></h1>
   <p id="rText"></p>
   <table class="rstats" id="rStats"></table>
-  <div class="row"><button class="go" id="rAgain">Rematch</button><button id="rGo">Next round</button></div>
+  <div class="row"><button id="rUp" hidden></button><button class="go" id="rAgain">Rematch</button><button id="rGo">Next round</button></div>
 </div></div>
 
-<div id="rotate" aria-live="polite"><div><b>Turn your phone sideways</b><span>The meadow is wide. Play in landscape.</span></div></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="rotate" aria-live="polite"><div><b>Turn your screen sideways</b><span>Your battle waits for you.</span><p>Screen not turning? Switch off rotation lock.</p><div class="row"><button class="go" id="rotGo">Turn it for me</button><button id="rotQuit">Quit match</button></div></div></div>
 <div id="pause" class="overlay" hidden><div class="page narrow">
   <h1>Paused</h1>
-  <div class="row"><button class="go" id="resume">Resume</button><button id="sndPause" aria-pressed="true">Sound on</button><button id="pQuit">Quit match</button></div>
+  <div class="row"><button class="go" id="resume">Resume</button><button id="sndPause" aria-pressed="true">Sound on</button><button id="vibBtn" aria-pressed="true" hidden>Vibration on</button><button id="pQuit">Quit match</button></div>
   <div class="rules"><h2>How to play</h2>
   <p><b>Goal.</b> Break their nest before they break yours. Food doubles in the last minute; when the clock runs out both nests crumble.</p>
   <p><b>The field.</b> Knights march down one path and fight whoever they meet.</p>
@@ -581,7 +644,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
   <p><b>Roles.</b> ■ Walkers beat ● ranged, ● ranged beat ▲ flyers, ▲ flyers beat ■ walkers.</p>
   <p><b>Disasters.</b> They warn for a second, then strike the enemy's side or army.</p>
   <p><b>Refresh.</b> ↻ deals three new cards for 1 food. You can field 12 knights; small insects join for free every 20 seconds.</p>
-  <p class="keys"><b>Keys.</b> 1 to 3 pick a card · Shift + number merges · R refresh · A auto · P pause · M sound.</p>
+  <p class="keys"><b>Keys.</b> 1 to 3 pick a card · Shift + number merges · R refresh · A auto · P pause or resume · M sound.</p>
   </div>
 </div></div>
 
@@ -825,10 +888,20 @@ const dropEdge=team=>R.bases[team].x+(team?-1:1)*Math.abs(WW/2-R.bases[team].x)*
 const deployX=(team,x)=>{if(x==null||!isFinite(x))return undefined;const dir=team?-1:1,lo=R.bases[team].x+dir*40,hi=dropEdge(team);
   return dir>0?Math.max(lo,Math.min(hi,x)):Math.min(lo,Math.max(hi,x));};
 const elixRate=i=>KC.elix.base*(R.ot?2:1)*(M.pl[i].m?M.pl[i].m.food*M.pl[i].m.inc/6:1); // m.inc is 6 with no perks // a flat food rate (no workers); overtime doubles it
+const HOOK={worker:"Three per card",fire:"Burns 4 s",leafcutter:"Blocks 3 shots",army:"Grows per kill",wingedant:"Hits flyers",bullet:"Stuns 1.5 s",
+ ladybug:"Heals itself",bombardier:"Hits a group",stag:"Cuts big knights",rhino:"Charge ×3",dung:"Nest ×2.5",
+ monarch:"Poisons biters",swallowtail:"First hit ×2.5",morpho:"Slows attacks",hawkmoth:"Wind-proof",atlas:"Returns once",
+ fruitfly:"Swarm of four",housefly:"Fast pair",horsefly:"×2 on big ones",botfly:"Hatches maggots",robberfly:"Hunts flyers",
+ camel:"Dodges 1 in 3",field:"Speeds up allies",katydid:"Leaps the front",mole:"Digs, nest ×2.5",weta:"Kicks them back",
+ pseudo:"Reaches low flyers",bark:"Slows, poisons",vinegaroon:"Eats armor",deathstalker:"Deadly venom",emperor:"Pins its prey",
+ honeybee:"Pierces armor",killer:"Pierces armor",carpenter:"Nest ×2.2",bumble:"Heals allies",
+ alate:"Cheap flyer",tworker:"Builds walls",nasute:"Roots target",kamikaze:"Bursts on death",major:"Heavy armor",
+ "dis:hail":"Hits their half","dis:rain":"Slows walkers","dis:gale":"Blows them back","dis:boulder":"45 to walkers",
+ "dis:quake":"Stuns walkers 2 s","dis:sun":"Burns a path","dis:tornado":"Drags and stuns","dis:fire":"Burns walkers"}; // the one thing to know about each card
 function cardInfo(cls,c){
-  if(c.startsWith("dis:")){const k=c.slice(4);return{name:DIS[k].name,img:DIS_ART[k],pix:0,tag:"disaster",stats:"Disaster · hits the whole field",role:"Disaster",chips:disChips(DIS[k].desc),desc:DIS[k].desc.replace(/\s*1 s warning first\.?/,""),title:DIS[k].desc};}
+  if(c.startsWith("dis:")){const k=c.slice(4);return{name:DIS[k].name,img:DIS_ART[k],pix:0,tag:"disaster",stats:HOOK[c],hook:HOOK[c],role:"Disaster",chips:disChips(DIS[k].desc),desc:DIS[k].desc.replace(/\s*1 s warning first\.?/,""),title:DIS[k].desc};}
   const sp=SP[c],m=M&&M.pl&&M.pl[0]&&M.pl[0].cls===cls?mods(M.pl[0]):{hp:1,dmg:1},role={w:"walker",f:"flyer",r:"ranged"}[roleOf(sp)];
-  return{name:sp.name,img:icon(sp),pix:1,tag:ROLE_GLYPH[roleOf(sp)]+(sp.n>1?" ×"+sp.n:"")+(sp.fly?" flies":"")+(sp.range>40?" ranged":""),
+  return{name:sp.name,img:icon(sp),pix:1,hook:HOOK[c]||"",tag:ROLE_GLYPH[roleOf(sp)]+(sp.n>1?" ×"+sp.n:"")+(sp.fly?" flies":"")+(sp.range>40?" ranged":""),
     stats:`♥ ${Math.round(sp.hp*m.hp)} · ⚔ ${Math.round(sp.dmg*m.dmg)}${sp.n>1?" · squad of "+sp.n:""} · ${role}`,desc:sp.desc,title:sp.desc,hp:Math.round(sp.hp*m.hp),dmg:Math.round(sp.dmg*m.dmg),
     role:`${ROLE_GLYPH[roleOf(sp)]} ${role[0].toUpperCase()+role.slice(1)}${sp.n>1?" ×"+sp.n:""}`, // the trading card: role, then six numbers including how it reaches flyers
     chips:`<i title="Health"><span>♥</span>${Math.round(sp.hp*m.hp)}</i><i title="Damage per hit"><span>⚔</span>${Math.round(sp.dmg*m.dmg)}</i><i title="Reach"><span>◎</span>${sp.range}</i><i title="Attacks per second"><span>⏱</span>${(sp.rate||1).toFixed(1)}/s</i><i title="Move speed"><span>»</span>${sp.speed>=1.4?"fast":sp.speed>=.85?"steady":sp.speed>0?"slow":"still"}</i><i title="Against flyers: ${reachText(sp)}"><span>▲</span>${airShort(sp)}</i>`};}
@@ -836,14 +909,15 @@ const disChips=d=>{const g=(re,ic,t,f)=>{const m=re.exec(d);return m?`<i title="
   return g(/(\d+) damage/,"⚔","Damage",v=>v)+g(/for (\d+) s/,"⏱","Lasts",v=>v+" s")+g(/Nest: (\d+)%/,"⌂","Damage to the nest",v=>v+"%")+`<i title="It warns for 1 second before it strikes"><span>⚠</span>1 s</i>`;};
 const airShort=sp=>sp.air||sp.fly?"yes":sp.cls==="ants"?"ladder":sp.cls==="crickets"?"pounce":(sp.reach||0)>=40?"low":sp.cls==="termites"?"wall":"no"; // short anti-air word for the card; the tooltip has the full sentence
 function playCard(team,i,merge=true,x,lane){ // play the i-th card at spot x (none: from the nest); with merge, matching knights play as one (the bot always merges, you choose); every card used goes to the back of the deck
-  const p=M.pl[team],c=p.hand&&p.hand[i];if(!c||!R||R.over||R.count>0)return false;
+  const p=M.pl[team],c=p.hand&&p.hand[i],you=team===0&&!p.auto&&!p.bot;if(!c||!R||R.over)return false;
+  if(R.count>0){if(you&&NET.role!=="g"&&R.t===0){R.first=[i,merge,x,lane];place=null;renderHand();toast("Ready! Goes in on Fight");}else if(you)toast("Wait for Fight!");return false;} // ordered during the opening count: it goes in on Fight
   if(NET.role==="g"){if(team!==0||p.lockT&&R.t<p.lockT[i])return false;p.lockT=p.lockT||[0,0,0];p.lockT[i]=R.t+.25;place=null;netOrder(["p",i,merge?1:0,x==null?-1:Math.round(mx(x)),lane??-1]);renderHand();return true;} // online guest: the host plays it from its copy of this hand
   if(p.lockT&&R.t<p.lockT[i])return false;const say=team===0&&!p.auto?toast:()=>{};
-  const cost=playCost(team,i,merge),n=merge?mergeN(p.hand,i):1;if(p.food<cost){say(`Not enough food: ${cost} needed`);return false;}
-  if(c.startsWith("dis:")){const k=c.slice(4);p.dis[k]=1;R.disCd[team][k]=0;if(!cast(team,k))return false;}
+  const cost=playCost(team,i,merge),n=merge?mergeN(p.hand,i):1;if(p.food<cost){if(you){toast(blockWhy(i,merge));foodNudge();}return false;}
+  if(c.startsWith("dis:")){const k=c.slice(4);p.dis[k]=1;R.disCd[team][k]=0;if(!cast(team,k)){say("Two disasters are already waiting");return false;}}
   else{if(capFull(team,c,n)){say("Your army is full: wait for a knight to fall");return false;}if(x!=null){const dx=deployX(team,x);for(let k=0;k<12;k++)R.puffs.push({x:dx+(Math.random()-.5)*36,y:groundY(dx)+LANE_DY[lane??2]-2,vx:(Math.random()-.5)*2.6,vy:-Math.random()*1.4,life:30});R.shakeT=Math.max(R.shakeT||0,4);}
     for(const u of spawn(team,c,deployX(team,x),lane)){u.star=n;if(n>1){u.maxHp*=1+KC.merge*(n-1);u.hp=u.maxHp;}}if(n>1&&team===0)toast(`${SP[c].name} ×${n}: merged into one stronger knight`);}
-  p.food-=cost;{const dealt=[i,...p.hand.map((h,j)=>j!==i&&h===c?j:-1).filter(j=>j>=0)].slice(0,n);dealHand(p,dealt);p.lockT=p.lockT||[0,0,0];for(const j of dealt)p.lockT[j]=R.t+.25;}sfx("hatch",{x:deployX(team,x)??R.bases[team].x,team});
+  p.food-=cost;if(you)buzz(n>1?[15,40,25]:15);{const dealt=[i,...p.hand.map((h,j)=>j!==i&&h===c?j:-1).filter(j=>j>=0)].slice(0,n);dealHand(p,dealt);p.lockT=p.lockT||[0,0,0];for(const j of dealt)p.lockT[j]=R.t+.25;}sfx("hatch",{x:deployX(team,x)??R.bases[team].x,team});
   if(team===0){place=null;renderHand();}return true;}
 
 // ======================= boost cards: the collection =======================
@@ -910,9 +984,10 @@ function groundY(x,p=R.ground){
 const BASE_X=[130,1270];
 
 function startRound(preview){
+  if(!preview){goLandscape();mark();}drag=null;
   const map0=MAPS[M.arena||0],map=NET.role==="g"?{...map0,terrain:map0.terrain.map(([x,y])=>[mx(x),y]).reverse()}:map0; // the guest plays from the left too, so its field is the host's, mirrored
   R={map,ground:smooth(map.terrain.map(([x,y])=>[x,y+KC.laneDepth]),3), // the measured line is the floor's back rim; walk a little way into the floor so feet and nests sit on it
-    t:0,units:[],shots:[],effects:[],walls:[],fx:[],puffs:[],nid:0,over:false,shakeT:0,made:[0,0],
+    t:0,units:[],shots:[],effects:[],walls:[],fx:[],puffs:[],nid:0,over:false,shakeT:0,made:[0,0],best:[null,null],first:null,
      bases:M.pl.map((p,i)=>({x:BASE_X[i],hp:KC.nest,max:KC.nest,gcd:1,flash:0})),
      disCd:[{},{}],botT:0,callT:[15,15],winner:-1,count:3,fightT:0,hits:[],rally:[0,0],waves:[],stand:[0,0],frenzy:[0,0],wv:[],front:WW/2,mark:0,pops:[],stop:0,tac:["charge","charge"],clashT:1e9,clashN:0,clash:null,order:["advance","advance"],waveT:KC.wave.first};
   LANE_DY.fill((map.lanes||[0,-40])[1]); // the creek walks its bridge
@@ -923,7 +998,7 @@ function startRound(preview){
   R.bases.forEach((b,i)=>{b.max=b.hp=KC.nest*mods(M.pl[i]).nest;});
   for(const p of M.pl)p.workers=0;
   CAM.x=WW;CAM.hold=0;pan=null;baked=null;show(null);renderDock();state="play";paused=false;aim=null;
-  if(!preview){toast(`${map.name}: break their nest!`);coach.step=NET.role||coach.done?9:0;}
+  if(!preview){coach.step=NET.role||coach.done?9:0;coach.mg=0;coach.mt=0;if(coach.step>=9)toast(`${map.name}: break their nest!`);}
 }
 
 // ======================= waves and roles =======================
@@ -1073,7 +1148,7 @@ function hurt(t,amt,src,kind){ // kind: "hit" (armor applies), "dot", "dis" (dis
 }
 function hurtBase(team,amt,kind){
   const b=R.bases[team];let a=amt;if(kind==="dis")a*=mods(M.pl[team]).hardy;
-  b.hp-=a;b.flash=8;sfx("nest",{x:b.x});
+  if(kind!=="ot")b.taken=(b.taken||0)+Math.min(a,b.hp);b.hp-=a;b.flash=8;sfx("nest",{x:b.x});
   if(kind!=="ot")for(const th of[.65,.3])if(!b["ls"+th]&&b.hp<=b.max*th){b["ls"+th]=1;R.stand[team]=1;} // (Last Stand is switched off, so no prompt) a charge at 65% and at 30% nest health, once each, so a regrowing nest can't farm it
   if(b.hp<=0&&!R.over){b.hp=0;endRound(1-team);}
 }
@@ -1094,7 +1169,7 @@ function die(u,killer){sfx("die",u);
   if(u.wave!=null&&R.wv[u.wave])R.wv[u.wave].lost++;
   if(killer&&killer.wave!=null&&killer.team!==u.team&&R.wv[killer.wave]){const w=R.wv[killer.wave],k=roleOf(killer.sp)+roleOf(u.sp);w.kills++;w.mu[k]=(w.mu[k]||0)+1;}
   
-  if(killer&&killer.sp&&!killer.dead){killer.kills++;if(killer.kills>=(killer.sp.cls==="ants"||killer.sp.cls==="bees"?VET.fewKills:VET.kills)&&!killer.vet)promote(killer);if(killer.sp.cls==="flies"&&has(killer.team,"pit")&&!(u.st.infest>0))spawn(killer.team,"maggot",u.x);}
+  if(killer&&killer.sp&&!killer.dead){killer.kills++;if(isTroop(killer.sp)&&killer.kills>(R.best[killer.team]?.n||0))R.best[killer.team]={id:killer.sp.id,n:killer.kills};if(killer.kills>=(killer.sp.cls==="ants"||killer.sp.cls==="bees"?VET.fewKills:VET.kills)&&!killer.vet)promote(killer);if(killer.sp.cls==="flies"&&has(killer.team,"pit")&&!(u.st.infest>0))spawn(killer.team,"maggot",u.x);}
   if(has(1-u.team,"carrion"))M.pl[1-u.team].food+=1;
   if(u.st.infest>0)spawn(u.st.infestTeam,"maggot",u.x); // a botfly egg hatches
   if(u.sp.boom){ // the kamikaze termite bursts
@@ -1417,7 +1492,7 @@ function disEngine(){
     air:isAir,roof,high,water,shadow:u=>roof(u)||slope(u),resistance:t=>mods(M.pl[t]).hardy,clamp:x=>Math.max(20,Math.min(WW-20,x)),
     damage:(u,n)=>hurt(u,n,null,"dis"),damageBase:(t,n)=>hurtBase(t,n/mods(M.pl[t]).hardy,"dis"),
     land:u=>{u.alt=0;u.restT=Math.max(u.restT||0,.1);u.st.stun=Math.max(u.st.stun||0,.2);},
-    event:(kind,e)=>{if(kind==="warning"){sfx("count");toast(`${e.c===0?"Your":"Their"} ${DIS[e.type].name} strikes in 1 second!`);}
+    event:(kind,e)=>{if(kind==="warning"){sfx("count");toast(`${e.c===0?"Your":"Their"} ${DIS[e.type].name} strikes in 1 second!`,true);}
       if(kind==="impact"){disIntro(e);sfx("dis",{type:e.type});if(e.type==="quake")R.shakeT=36;}}});}
 const disReady=(team,c)=>!c.startsWith("dis:")||!R||disEngine().canCast(team,c.slice(4));
 function cast(team,type){ // a disaster card: queue it (warning first); false when two are already waiting
@@ -1501,7 +1576,7 @@ function cosmetics(){ // tumbling bodies, dust, shockwaves and impact marks: run
   for(const w of R.waves)w.t+=DT*1.4;R.waves=R.waves.filter(w=>w.t<1);for(const k of R.hits)if(k.life===14)sfx("hit",k);for(const k of R.hits)k.life--;R.hits=R.hits.filter(k=>k.life>0);
 }
 function update(){
-  if(R.count>0){const c0=Math.ceil(R.count);if(R.count===3)sfx("count");if((R.count-=DT)<=0){R.fightT=.8;sfx("go");}else if(Math.ceil(R.count)<c0)sfx("count");return;} // three, two, one: nothing moves until the round begins
+  if(R.count>0){const c0=Math.ceil(R.count);if(R.count===3)sfx("count");if((R.count-=DT)<=0){R.fightT=.8;sfx("go");if(R.t===0){R.shakeT=12;if(!calm)R.bases.forEach((b,i)=>R.waves.push({x:b.x,team:i,t:0}));}if(R.first){const f=R.first;R.first=null;playCard(0,...f);}}else if(Math.ceil(R.count)<c0)sfx("count");return;} // three, two, one: nothing moves until the round begins
   if(R.fightT>0)R.fightT-=DT;
   R.t+=DT;for(const p of M.pl)p.m=mods(p);
   {const v=[armyValue(0),armyValue(1)];for(let i=0;i<2;i++)R.rally[i]=Math.min(0,0*Math.max(0,v[1-i]-v[i])/Math.max(80,v[1-i]));} // the side that is behind earns faster
@@ -1523,21 +1598,31 @@ function update(){
   if(R.t>KC.round){if(!R.fin){R.fin=1;say(-1,"The nests are crumbling!");}const k=8+(R.t-KC.round)*.4,h=R.bases.map(b=>b.hp-k*DT);if(h[0]<=0&&h[1]<=0){R.bases.forEach(b=>b.hp=0);endRound(h[0]===h[1]?-1:h[0]>h[1]?0:1);}else for(let i=0;i<2;i++)hurtBase(i,k*DT,"ot");} // last resort: both nests crumble faster and faster
   if(R.t>360&&!R.over){const a=R.bases[0].hp/R.bases[0].max,b=R.bases[1].hp/R.bases[1].max;endRound(a===b?-1:a>b?0:1);}
 }
+function endStep(){ // after the last blow: dust settles, swings finish, winners cheer and losers walk home (drawing only)
+  cosmetics();if(R.shakeT>0)R.shakeT--;for(const b of R.bases)if(b.flash>0)b.flash--;for(const p of R.pops)p.t-=DT; // R.t stands still here, so the numbers are aged by hand
+  for(const u of R.units){if(u.flash>0)u.flash--;if(u.hop>0)u.hop--;if(u.toss>0)u.toss--;if(u.kbv)u.kbv*=.78;
+    if(u.atk){u.atk.p+=DT/u.atk.dur;if(u.atk.p>=KC.impact)u.atk.hit=true;if(u.atk.p>=1)u.atk=null;continue;}
+    if(R.winner<0||calm||u.sp.fly||u.under||u.pupa>0||u.cocoon>0)continue;
+    if(u.team===R.winner){if(!u.hop&&Math.random()<.04){u.hop=20;u.hopH=16;}}
+    else{u.st={};u.dir=u.team?1:-1;u.x=Math.max(20,Math.min(WW-20,u.x+u.dir*1.6));}}
+}
 function endRound(w){
-  if(R.over)return;R.over=true;R.winner=w;sfx(w===0?"win":"lose");if(w>=0)M.score[w]++;M.lastWinner=w;
-  state="rend";
-  const done=true,pn=CLASSES[M.pl[0].cls].name,en=CLASSES[M.pl[1].cls].name;
-  $("rTag").textContent=`${Math.floor(R.t/60)}:${String(Math.floor(R.t%60)).padStart(2,"0")} of battle`;
-  $("rTitle").textContent=w<0?"A draw":done?(w===0?"Your colony wins the war!":"Your colony has fallen"):(w===0?"Round won!":"Round lost");
-  $("rText").textContent=w<0?"Both nests fell in the same moment.":done?(w===0?`You broke the ${en}' nest.`:`The ${en} broke your nest.`)
-    :"";
-  {const alive=t=>R.units.filter(u=>u.team===t&&!u.dead&&isTroop(u.sp)).length,dmg=t=>Math.round(R.bases[1-t].max-Math.max(0,R.bases[1-t].hp)),
+  if(R.over)return;R.over=true;R.winner=w;if(w>=0)sfx(w===0?"win":"lose");if(w>=0)M.score[w]++;M.lastWinner=w;
+  state="rend";R.shots=[];R.effects=[];if(R.dis)R.dis.active=null;
+  R.bases.forEach((b,i)=>{if(b.hp>0)return;R.shakeT=24;const g=groundY(b.x);for(let k=0;k<3;k++)R.waves.push({x:b.x,team:1-i,t:k*.14});sfx("rally",{x:b.x}); // the nest comes down in its own dust
+    for(let k=0;k<24;k++)R.puffs.push({x:b.x+(Math.random()-.5)*150,y:g-Math.random()*150,vx:(Math.random()-.5)*2.4,vy:-Math.random()*1.2,life:40+Math.random()*20});});
+  const me=R,done=true,pn=CLASSES[M.pl[0].cls].name,en=CLASSES[M.pl[1].cls].name;
+  $("rTag").textContent=`${Math.floor(R.t/60)}:${String(Math.floor(R.t%60)).padStart(2,"0")} of battle${M.online?"":` · ${BOT_LEVELS[M.diff].name} bot`}`;$("rend").dataset.res=w<0?"draw":w===0?"win":"lose";$("rSig").innerHTML=w<0?"":sigilSVG(M.pl[w].cls,56);
+  $("rTitle").textContent=w<0?"A draw":w===0?"Victory!":"Defeat";
+  $("rText").textContent=w<0?"Both nests fell in the same moment.":R.fin?`Time ran out. ${w===0?"Their":"Your"} nest crumbled first.`:w===0?`You broke the ${en}' nest.`:`The ${en} broke your nest.`;
+  {const alive=t=>R.units.filter(u=>u.team===t&&!u.dead&&isTroop(u.sp)).length,dmg=t=>Math.round(R.bases[1-t].taken||0),best=t=>R.best[t]?`${SP[R.best[t].id].name}, ${R.best[t].n} felled`:"-",
     row=(k,a,b)=>`<tr><th>${k}</th><td>${a}</td><td>${b}</td></tr>`;
-   $("rStats").innerHTML=`<thead><tr><th></th><td>You</td><td>${en}</td></tr></thead>`+row("Knights hatched",R.made[0],R.made[1])+row("Knights lost",R.made[0]-alive(0),R.made[1]-alive(1))+row("Nest damage dealt",dmg(0),dmg(1));}
+   $("rStats").innerHTML=`<thead><tr><th></th><td>You</td><td>${en}</td></tr></thead>`+row("Knights sent",R.made[0],R.made[1])+row("Knights lost",R.made[0]-alive(0),R.made[1]-alive(1))+row("Nest damage dealt",dmg(0),dmg(1))+row("Best knight",best(0),best(1));}
   $("rGo").textContent=done?"Menu":"Next round";$("rGo").className=M.online?"go":"";
   $("rGo").onclick=done?menu:()=>{M.round++;draftScreen();};
   $("rAgain").hidden=!!M.online;$("rAgain").onclick=()=>{const a=M.pl[0],b=M.pl[1].cls,d=M.diff;newMatch(a.cls,d);M.pl[1]=mkPlayer(b,1);M.pl[0].boosts=a.boosts;M.pl[0].deck=a.deck;startRound();};
-  setTimeout(()=>{if(state==="rend")show("rend");},1200);
+  {const up=w===0&&!M.online&&{easy:"normal",normal:"hard"}[M.diff],b=$("rUp");b.hidden=!up;if(up){b.textContent="Try "+BOT_LEVELS[up].name;b.onclick=()=>{M.diff=pickDiff=up;pref("diff",up);$("rAgain").onclick();};}}
+  setTimeout(()=>{if(state!=="rend"||R!==me)return;show("rend");$("rend").inert=true;setTimeout(()=>{$("rend").inert=false;$("rAgain").focus();},600);},1800); // locked for a moment: a thumb still playing cards must not start a new match
 }
 
 // ======================= ink-and-ember bugs: flat brush silhouettes, bone ring eyes, folk markings, printed a hair off-register =======================
@@ -2404,7 +2489,7 @@ function bake(){ // ponytail: bakes the whole 1400-wide field per layer (a few c
       else{c.fillStyle=A.bot;c.fillRect(0,A.dy+A.h-2,1400,vy1-A.dy-A.h+12);} // below the art: solid ground in the art's own colour, no stretched streaks
       c.drawImage(im,0,A.dy,1400,A.h);c.restore();}};
     const[back,b]=mk();lay(b,I.b,true);const[ground,x]=mk();lay(x,I.f,false);
-  const nestSpr=M.pl.map(p=>nestReady(p.cls)),nests=M.pl.map((p,i)=>{const[c,n]=mk();n.setTransform(x.getTransform());drawNest(n,p.cls,BASE_X[i],groundY(BASE_X[i],g),i,R0);return fuzz(c,"fuzzL");}); // each nest on its own layer, so a hit can shake it
+  const nestSpr=M.pl.map(p=>nestReady(p.cls)),nests=M.pl.map((p,i)=>{if(nestSpr[i])return null;const[c,n]=mk();n.setTransform(x.getTransform());drawNest(n,p.cls,BASE_X[i],groundY(BASE_X[i],g),i,R0);return fuzz(c,"fuzzL");}); // each nest on its own layer, so a hit can shake it
   x.font="26px 'Rubik Dirt', Impact, sans-serif";x.lineWidth=5;x.strokeStyle=PAPER;x.fillStyle=INK;x.textAlign="center";
   for(const[i,t]of[[0,"your nest"],[1,"enemy nest"]]){const tx=BASE_X[i],ty=groundY(BASE_X[i],g)+NEST.sink+40;x.strokeText(t,tx,ty);x.fillText(t,tx,ty);}x.textAlign="start";
     const front=document.createElement("canvas");front.width=W0;front.height=H;const f=front.getContext("2d"),gr=f.createRadialGradient(W0/2,H*.45,Math.min(W0,H)*.45,W0/2,H/2,Math.max(W0,H)*.75);gr.addColorStop(0,"rgba(70,45,15,0)");gr.addColorStop(1,"rgba(70,45,15,.22)");f.fillStyle=gr;f.fillRect(0,0,W0,H);
@@ -2476,7 +2561,7 @@ function bake(){ // ponytail: bakes the whole 1400-wide field per layer (a few c
   for(let px=-40;px<1440;px+=2.5+R0()*3){const py=groundY(px,g)+2; // a dense grass edge, blade by blade, with moss
     realBlade(x,px,py,8+R0()*22,(R0()-.5)*12,2.4+R0()*1.6,pick(GREENS),R0()<.15);
     if(R0()<.05){x.fillStyle="rgba(120,140,70,.8)";for(let k=0;k<6;k++){x.beginPath();x.arc(px+(R0()-.5)*10,py-R0()*4,1.5+R0()*1.5,0,7);x.fill();}}}
-  const nestSpr=M.pl.map(p=>nestReady(p.cls)),nests=M.pl.map((p,i)=>{const[c,n]=mk();n.setTransform(x.getTransform());drawNest(n,p.cls,BASE_X[i],groundY(BASE_X[i],g),i,R0);return fuzz(c,"fuzzL");}); // each nest on its own layer, so a hit can shake it
+  const nestSpr=M.pl.map(p=>nestReady(p.cls)),nests=M.pl.map((p,i)=>{if(nestSpr[i])return null;const[c,n]=mk();n.setTransform(x.getTransform());drawNest(n,p.cls,BASE_X[i],groundY(BASE_X[i],g),i,R0);return fuzz(c,"fuzzL");}); // each nest on its own layer, so a hit can shake it
   x.font="26px 'Rubik Dirt', Impact, sans-serif";x.lineWidth=5;x.strokeStyle=PAPER;x.fillStyle=INK;x.textAlign="center";
   for(const[i,t]of[[0,"your nest"],[1,"enemy nest"]]){const tx=BASE_X[i],ty=groundY(BASE_X[i],g)+NEST.sink+40;x.strokeText(t,tx,ty);x.fillText(t,tx,ty);}x.textAlign="start";
   // front: out-of-focus grass in the corners (depth of field) and a warm vignette
@@ -2495,7 +2580,7 @@ function draw(){
   const sx=sh?(Math.random()-.5)*10*scale:0,sy=sh?(Math.random()-.5)*6*scale:0;shake=[sx/scale,sy/scale];
   const cx=ox-baked.bx;ctx.drawImage(baked.back,cx,0);ctx.drawImage(baked.ground,cx+sx,sy);
   const nj=R.bases.map(b=>b.flash>0&&!calm?[(Math.random()-.5)*7*b.flash/8,(Math.random()-.5)*3*b.flash/8]:[0,0]); // a hit nest shudders, settling as the flash fades
-  baked.nests.forEach((c,i)=>ctx.drawImage(c,cx+sx+nj[i][0]*scale,sy+nj[i][1]*scale));
+  baked.nests.forEach((c,i)=>c&&ctx.drawImage(c,cx+sx+nj[i][0]*scale,sy+nj[i][1]*scale));
   ctx.setTransform(scale,0,0,scale,ox+sx,oy+sy);
   R.bases.forEach((b,i)=>{if(!baked.nestSpr||!baked.nestSpr[i])return; // the pixel nest: intact, then damaged below 70%, critical below 30%, rubble at zero
     const r=b.hp/b.max,st=r<=0?3:r<.3?2:r<.7?1:0,c=nestFrame(M.pl[i].cls,st),k=NEST.k,w=256*k,h=249*k;
@@ -2579,12 +2664,14 @@ function drawDisasters(clock){
   const eff=R.effects;R.effects=eff.filter(e=>!["hail","rain","gale"].includes(e.type));try{drawDisasters0(clock);}finally{R.effects=eff;}
   const e=R.dis&&R.dis.active;if(!e)return;
   ANTHOLDWeather.draw(ctx,e,{width:WW,height:WH,ground:groundY,palette:{ink:INK,cloud:"#343846",ice:BONE,rain:"#9fc0cf",water:"#7aa6b8",leaf:"#7f9150",dust:"#a7834d"},reducedMotion:matchMedia("(prefers-reduced-motion: reduce)").matches});
-  if(e.phase!=="warning")return;
-  const wide=["hail","fire","rain","gale","quake"].includes(e.type),lo=wide?(e.c===0?WW/2:0):e.x-45,w=wide?WW/2:90;
+  if(e.phase==="warning")drawStrike(e.type,e.c,clock);
+}
+function drawStrike(type,c,clock){ // the floor a disaster will hit: hail falls on their half, the rest reach every enemy on the path
+  const half=type==="hail",lo=half&&c===0?WW/2:0,w=half?WW/2:WW;
   ctx.save();
   const y0=LANE_DY[0]-18,y1=LANE_DY[2]+18;ctx.globalAlpha=calm?.2:.14+.12*Math.sin(clock*14);ctx.fillStyle=EMBER;ctx.beginPath();ctx.moveTo(lo,groundY(lo)+y0);for(let x=lo;x<=lo+w;x+=20)ctx.lineTo(x,groundY(x)+y0);for(let x=lo+w;x>=lo;x-=20)ctx.lineTo(x,groundY(x)+y1);ctx.fill();ctx.restore();} // the floor it will strike pulses red
 function drawDisasters0(clock){
-  const V=R.vfx||(R.vfx=[]),Dc=R.decals||(R.decals=[]),live=state==="play"&&!R.over,c=ctx,act=t=>R.effects.find(e=>e.type===t),
+  const V=R.vfx||(R.vfx=[]),Dc=R.decals||(R.decals=[]),live=state==="play"&&!R.over||state==="rend",c=ctx,act=t=>R.effects.find(e=>e.type===t),
     fade=e=>Math.max(0,Math.min(1,e.t/.45,(e.dur-e.t)/.6)),add=p=>{if(V.length<700)V.push(p);},rnd=Math.random;
   // lasting marks: scorch along the sunbeam's path, ruts behind the boulder, the quake's rift
   for(const d of Dc){if(live)d.life--;const a=Math.min(1,d.life/150),g=groundY(d.x??0);
@@ -2722,18 +2809,23 @@ function drawOver(){ // drawn after the bug sprites, so impacts and the countdow
   for(const u of R.units)if(R.t-(u.born??-9)<1&&!u.under&&!u.sp.fly){const k=1-(R.t-u.born)/1;ctx.globalAlpha=k*.8;ctx.strokeStyle=BONE;ctx.lineWidth=2;ctx.beginPath();ctx.arc(u.x,posY(u)-12,16,0,7);ctx.stroke();ctx.globalAlpha=1;} // hatch shield
   if(state==="play"&&R.order&&R.order[0]==="hold"){const x=holdX(0),g=groundY(x),on=R.order[0]==="hold";ctx.save();ctx.globalAlpha=on?.75:.3;ctx.setLineDash([6,6]);ctx.strokeStyle=INK;ctx.lineWidth=2; // your hold line
     ctx.beginPath();ctx.moveTo(x,g+4);ctx.lineTo(x,g-90);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=INK;ctx.font="700 13px 'Barlow Condensed',sans-serif";ctx.textAlign="center";ctx.fillText("hold line",x,g-96);ctx.restore();}
-  if(state==="play"&&place&&!R.over){const h=dropEdge(0);ctx.save();ctx.globalAlpha=.22;ctx.fillStyle=INK;ctx.fillRect(h,0,WW-h,WH); // the far side, where you can't drop
+  if(state==="play"&&place&&!R.over&&!SP[M.pl[0].hand[place.i]]){const c=M.pl[0].hand[place.i],t="Tap again or tap the field to cast";drawStrike((c||"").slice(4),0,clock); // a disaster in hand: who it will hit
+    ctx.save();ctx.textAlign="center";ctx.font="700 26px 'Barlow Condensed',sans-serif";ctx.lineJoin="round";ctx.lineWidth=6;ctx.strokeStyle=INK;const y=groundY(CAM.x)-150;ctx.strokeText(t,CAM.x,y);ctx.fillStyle=BONE;ctx.fillText(t,CAM.x,y);ctx.restore();}
+  else if(state==="play"&&place&&!R.over){const h=dropEdge(0),mn=place.merge?mergeN(M.pl[0].hand,place.i):1,bad=R.count<=0&&blockWhy(place.i,place.merge);ctx.save();ctx.globalAlpha=.22;ctx.fillStyle=INK;ctx.fillRect(h,0,WW-h,WH); // the far side, where you can't drop
     ctx.globalAlpha=.85;ctx.setLineDash([8,6]);ctx.strokeStyle=BONE;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(h,0);ctx.lineTo(h,WH);ctx.stroke();ctx.setLineDash([]);
-    for(let l=0;l<LANES;l++){const hot=l===place.lane&&place.x!=null;ctx.globalAlpha=hot?.7:.34;ctx.fillStyle=hot?"#ffd257":BONE;ctx.beginPath();const x0=R.bases[0].x+40;for(let xx=x0;xx<=h;xx+=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]-15);for(let xx=h;xx>=x0;xx-=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]+15);ctx.closePath();ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();} // where you can drop a knight
-    if(place.x!=null){const x=deployX(0,place.x),g=groundY(x)+LANE_DY[place.lane??2];ctx.globalAlpha=.9;ctx.globalAlpha=.9;ctx.fillStyle="#ffd257";ctx.beginPath();ctx.ellipse(x,g,30,9,0,0,7);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.stroke();
-      {const sp=SP[M.pl[0].hand[place.i]],im=sp&&(animSprite(sp,0,0)||bugSprite(sp,1));if(im){const h=im.height/(im.k||1)*3.5,w=im.width/(im.k||1)*3.5;ctx.globalAlpha=.72;ctx.drawImage(im,x-w/2,g-h+4,w,h);ctx.globalAlpha=.9;}} // the knight itself, where it will land
-      ctx.beginPath();ctx.moveTo(x,g);ctx.lineTo(x,g-80);ctx.stroke();}ctx.restore();}
+    for(let l=0;l<LANES;l++){const hot=l===place.lane&&place.x!=null;ctx.globalAlpha=hot?.7:.5;ctx.fillStyle=bad?EMBER:"#ffd257";ctx.beginPath();const x0=R.bases[0].x+40;for(let xx=x0;xx<=h;xx+=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]-15);for(let xx=h;xx>=x0;xx-=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]+15);ctx.closePath();ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();} // where you can drop a knight
+    {const free=place.x==null,x=free?(R.bases[0].x+40+h)/2:deployX(0,place.x),g=groundY(x)+LANE_DY[place.lane??2];ctx.globalAlpha=free?.5:.9;ctx.fillStyle=bad?EMBER:"#ffd257";ctx.beginPath();ctx.ellipse(x,g,30,9,0,0,7);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.stroke();
+      {const sp=SP[M.pl[0].hand[place.i]],im=sp&&(animSprite(sp,0,0)||bugSprite(sp,1));if(im){const z=3.5*(1+.15*(mn-1)),h=im.height/(im.k||1)*z,w=im.width/(im.k||1)*z;ctx.globalAlpha=free||bad?.4:.72;ctx.drawImage(im,x-w/2,g-h+4,w,h);
+        const n=mn>1?"★".repeat(mn):sp.n>1?"×"+sp.n:"";if(n){ctx.globalAlpha=.95;ctx.font="700 18px 'Barlow Condensed',sans-serif";ctx.textAlign="center";ctx.lineWidth=4;ctx.strokeText(n,x+34,g-60);ctx.fillStyle="#ffd257";ctx.fillText(n,x+34,g-60);ctx.lineWidth=2;}ctx.globalAlpha=.9;}} // the knight itself, where it will land
+      if(!free){ctx.beginPath();ctx.moveTo(x,g);ctx.lineTo(x,g-80);ctx.stroke();}}ctx.restore();}
   drawTunnels(clock);drawDisasters(clock);
+  if(state==="rend"&&$("rend").hidden){ctx.save();ctx.translate(CAM.x,(VIEW.mid*DPR()-oy)/scale-30);ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="120px 'Rubik Dirt', Impact, sans-serif"; // the word before the result card
+    const n=R.winner===0?"Victory!":R.winner===1?"Defeat":"Draw";ctx.lineJoin="round";ctx.lineWidth=10;ctx.strokeStyle=BONE;ctx.strokeText(n,0,0);ctx.fillStyle=R.winner===0?TEAMC[0]:EMBER;ctx.fillText(n,-6,5);ctx.fillStyle=INK;ctx.fillText(n,0,0);ctx.restore();}
   if(state==="play"&&(R.count>0||R.fightT>0)){ // three, two, one, fight
     const n=R.count>0?String(Math.ceil(R.count)):"Fight!",fr=R.count>0?R.count%1:R.fightT/.8,s=1+Math.max(0,fr-.7)*1.6;
     ctx.save();ctx.translate(CAM.x,(VIEW.mid*DPR()-oy)/scale-30);ctx.scale(s,s);ctx.textAlign="center";ctx.textBaseline="middle";ctx.font=(R.count>0?160:120)+"px 'Rubik Dirt', Impact, sans-serif";
-    ctx.globalAlpha=R.count>0?1:Math.min(1,R.fightT*3);ctx.fillStyle=EMBER;ctx.fillText(n,-7,6);ctx.fillStyle=INK;ctx.fillText(n,0,0);
-    if(R.count>0){ctx.font="700 30px 'Barlow Condensed', sans-serif";ctx.fillText("GET READY",0,100);}ctx.restore();}
+    ctx.globalAlpha=R.count>0?1:Math.min(1,R.fightT*3);ctx.lineJoin="round";ctx.strokeStyle=BONE;ctx.lineWidth=10;ctx.strokeText(n,0,0);ctx.fillStyle=EMBER;ctx.fillText(n,-7,6);ctx.fillStyle=INK;ctx.fillText(n,0,0);
+    if(R.count>0){ctx.font="700 30px 'Barlow Condensed', sans-serif";ctx.lineWidth=6;ctx.strokeText("GET READY",0,100);ctx.fillText("GET READY",0,100);}ctx.restore();}
 }
 
 // ======================= class sigils =======================
@@ -2759,9 +2851,11 @@ function sigilImg(k){ // the same crest as an image for the battlefield canvas, 
   const im=new Image();im.src=CREST[k];return SIG_IMG[k]=im;
 }
 // ======================= HUD and screens =======================
-function show(id){for(const o of["menu","draft","rend","pause"])$(o).hidden=o!==id;$("hud").hidden=!R||id==="menu";resize();}
-function toast(t){const el=$("toast");el.textContent=t;el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,2600);}
-const icon=sp=>{const s=bugSprite(sp,1);if(!hasAnim(sp)||!WALK_RIG[sp.id])return s.toDataURL();const c=document.createElement("canvas");const Q=WALK_RIG[sp.id].big||1;c.width=144*WALK_R*Q;c.height=112*WALK_R*Q;c.getContext("2d").drawImage(s,(c.width-s.width)/2,c.height-s.height);return c.toDataURL();}; // the walk canvas without its spare margins, so the knight fills its card
+function show(id){for(const o of["menu","draft","rend","pause"])$(o).hidden=o!==id;$("hud").hidden=!R||id==="menu";if(id)$(id).scrollTop=0;resize();}
+function toast(t,urgent){t=String(t);const now=performance.now(),el=$("toast");if(!urgent&&now<(toast.until||0))return;toast.until=urgent?now+1000:0; // a warning can't be wiped by a chatty line
+  el.textContent=t;el.classList.toggle("urgent",!!urgent);el.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>el.hidden=true,Math.max(2600,t.length*60));}
+const ICON=new WeakMap(),icon=sp=>{const s=bugSprite(sp,1);let u=ICON.get(s);if(!u)ICON.set(s,u=iconUrl(sp,s));return u;}; // encoding a picture is slow: once per sprite
+const iconUrl=(sp,s)=>{if(!hasAnim(sp)||!WALK_RIG[sp.id])return s.toDataURL();const c=document.createElement("canvas");const Q=WALK_RIG[sp.id].big||1;c.width=144*WALK_R*Q;c.height=112*WALK_R*Q;c.getContext("2d").drawImage(s,(c.width-s.width)/2,c.height-s.height);return c.toDataURL();}; // the walk canvas without its spare margins, so the knight fills its card
 function renderDock(){
   for(const id of["standBtn","tugWrap","fzEdge","dis"])if($(id))$(id).style.display="none"; // the old clash-era controls
   $("clashBox").innerHTML=`<b id="ordT">Army</b><span id="ordF"></span>`;renderHand();
@@ -2772,15 +2866,18 @@ function renderHand(){ // your 3 cards: cost, art, stats and what it does; match
   if(place&&prev[place.i]!==p.hand[place.i])place=null; // the picked card left the hand
   p.hand.forEach((c,i)=>{const f=cardInfo(p.cls,c),n=mergeN(p.hand,i),b=document.createElement("button");b.className="card hc"+(n>1?" merge":"")+(c.startsWith("dis:")?" dis":"");b.id="h_"+i;
     b.title=f.title+(n>1?` You hold ${n}: press Merge (or Shift+${i+1}) to play them as one knight with +${Math.round(KC.merge*(n-1)*100)}% health and damage.`:"");
-    b.innerHTML=`<span class="ccost"><em class="ec"></em></span><span class="cart"><img class="${f.pix?"pix":"art"}" src="${f.img}" alt=""></span><span class="cbody"><b><kbd>${i+1}</kbd>${f.name}</b><span class="crole">${f.role}</span>${f.chips?`<span class="cchips">${f.chips}</span>`:""}<span class="cdesc">${f.desc}</span></span>`+
-      (n>1?`<span class="cmerge" title="Play all ${n} as one knight: +${Math.round(KC.merge*(n-1)*100)}% health and damage"><em>Merge ×${n}</em> <small>${playCost(0,i,true)} food <s>${playCost(0,i,false)*n}</s></small><span class="cbonus">♥ ${Math.round(f.hp*(1+KC.merge*(n-1)))} · ⚔ ${Math.round(f.dmg*(1+KC.merge*(n-1)))} · +${Math.round(KC.merge*(n-1)*100)}%</span></span><span class="csend">Send 1 · ${playCost(0,i,false)}</span>`:"")+`<i class="cfill"></i>`;
-    b.style.setProperty("--cc",SIGIL[p.cls].col);if(prev[i]!==c)b.classList.add("deal");if(place&&place.i===i)b.classList.add("armed");
-    b.onpointerdown=e=>{if(e.button>0)return;drag={i,merge:!!e.target.closest(".cmerge"),sx:e.clientX,sy:e.clientY,moved:false};};
+    b.innerHTML=`<span class="ccost"><em class="ec"></em></span><span class="cart"><img class="${f.pix?"pix":"art"}" src="${f.img}" alt=""></span><span class="cbody"><b><kbd>${i+1}</kbd>${f.name}</b><span class="crole">${f.role}</span>${f.chips?`<span class="cchips">${f.chips}</span>`:""}<span class="cdesc">${f.desc}</span><span class="chook">${f.hook}</span></span>`+
+      (n>1?`<span class="cmerge" title="Play all ${n} as one knight: +${Math.round(KC.merge*(n-1)*100)}% health and damage"><em>Merge ×${n}</em> <small><i class="mt">${playCost(0,i,true)} food</i> <s>${playCost(0,i,false)*n}</s></small><span class="cbonus">♥ ${Math.round(f.hp*(1+KC.merge*(n-1)))} · ⚔ ${Math.round(f.dmg*(1+KC.merge*(n-1)))} · +${Math.round(KC.merge*(n-1)*100)}%</span></span><span class="csend">Send 1</span>`:"")+`<i class="cfill"></i>`;
+    b.style.setProperty("--cc",SIGIL[p.cls].col);if(prev[i]!==c)b.classList.add("deal");if(place&&place.i===i)b.classList.add("armed",place.merge?"am":"as");
+    b.onpointerdown=e=>{if(e.button>0||drag&&!e.isPrimary)return; // one finger owns the card; a lone new finger replaces a stale drag, so cards never lock up
+      const mg=b.querySelector(".cmerge"),mr=!!mg&&(e.pointerType==="mouse"?mg.contains(e.target):e.clientX>=mg.getBoundingClientRect().left-4); // touch: the whole right part of the card merges
+      drag={id:e.pointerId,i,merge:mr,sx:e.clientX,sy:e.clientY,t:performance.now(),was:place&&place.i===i?place:null,moved:false,out:false};
+      audioInit();sfx("pick");buzz(8);b.classList.add("down");};
     b.onclick=e=>{if(e.detail===0)armCard(i,!!e.target.closest(".cmerge"));}; // keyboard activation; taps and drags go through pointer events
     box.appendChild(b);});
-  if(p.next){const f=cardInfo(p.cls,p.next),nx=document.createElement("div");nx.className="card next";nx.title="Next card: "+f.name;nx.innerHTML=`<small>Next</small><img class="${f.pix?"pix":"art"}" src="${f.img}" alt="${f.name}">`;box.appendChild(nx);}
+  if(p.next){const f=cardInfo(p.cls,p.next),nx=document.createElement("div");nx.className="card next";nx.title="Next card: "+f.name;nx.innerHTML=`<small>Next ${cardCost(0,p.next)}</small><img class="${f.pix?"pix":"art"}" src="${f.img}" alt="${f.name}">`;box.appendChild(nx);}
   const rb=document.createElement("button");rb.className="card reroll";rb.id="hRe";rb.title=`Refresh: deal 3 new choices (${KC.reroll} food, then ${KC.rerollCd} s to recharge). Key R`;
-  rb.innerHTML=`<b>↻</b><small>${KC.reroll} food</small><i class="cfill"></i>`;rb.onclick=()=>refreshHand(0);box.appendChild(rb);}
+  rb.innerHTML=`<b>↻</b><small>${KC.reroll} food</small><i class="cfill"></i>`;rb.onclick=()=>{if(drag||refreshHand(0)||NET.role==="g")return;const w=(p.rerollT||0)-R.t;toast(R.count>0?"Wait for Fight!":w>0?`Refresh is ready in ${Math.ceil(w)} s`:`Refresh costs ${KC.reroll} food`);};box.appendChild(rb);}
 function deckScreen(){ // the collection: your boost cards as trading cards; pick up to 6 for this class's loadout
   const cls=pickCls;if(!cls)return;let load=loadLoadout(cls),tab="all";const col=collection(),ORDER=["legend","ultra","rare","common"];
   const art=b=>b.cls?sigilSVG(b.cls,44):`<span class="gl">${STAT[Object.keys(b.fx)[0]][0]}</span>`;
@@ -2797,14 +2894,14 @@ function deckScreen(){ // the collection: your boost cards as trading cards; pic
     if(dis&&cnt(c))return toast("One copy of each disaster");if(dis&&deck.filter(x=>x.startsWith("dis:")).length>=KC.deckDis)return toast(`Up to ${KC.deckDis} disasters`);
     if(!dis&&cnt(c)>=KC.deckCopies)return toast(`Up to ${KC.deckCopies} copies of a knight`);deck=[...deck,c];draw();};
   const drawDeck=()=>{const box=$("dkDeck");box.innerHTML="";for(let k=0;k<KC.deck;k++){const c=deck[k],e=document.createElement("button");e.className="slot"+(c?" on":"");
-      if(c){const f=cardInfo(cls,c);e.style.setProperty("--rc",c.startsWith("dis:")?EMBER:SIGIL[cls].col);e.title=`${f.name} (${cardCost(0,c)} food). Tap to take it out.`;e.innerHTML=`<i><img class="${f.pix?"pix":"art"}" src="${f.img}" alt="" style="width:34px;height:34px;object-fit:contain"></i><b>${f.name}</b>`;e.onclick=()=>{deck=deck.filter((x,j)=>j!==k);draw();};}
+      if(c){const f=cardInfo(cls,c);e.style.setProperty("--rc",c.startsWith("dis:")?EMBER:SIGIL[cls].col);e.title=`${f.name} (${cardCost(0,c)} food). Tap to take it out.`;e.innerHTML=`<i><img class="${f.pix?"pix":"art"}" src="${f.img}" alt="" style="width:34px;height:34px;object-fit:contain"></i><b>${cardCost(0,c)} food</b>`;e.setAttribute("aria-label",e.title);e.onclick=()=>{deck=deck.filter((x,j)=>j!==k);draw();};}
       else{e.disabled=true;e.innerHTML=`<i>+</i>`;e.title="Empty slot: tap a card below";}box.appendChild(e);}
-    $("dkDN").textContent=`${deck.length} of ${KC.deck}`;};
-  const draw=()=>{
+    $("dkDN").textContent=`${deck.length} of ${KC.deck}${deck.length?` · avg ${(deck.reduce((n,c)=>n+cardCost(0,c),0)/deck.length).toFixed(1)} food`:""}`;};
+  const draw=()=>{const top=$("dkPool").scrollTop;
     drawDeck();$("dkClr").textContent=tab==="deck"?"Default deck":"Clear";
     const tabs=[["deck","Cards"],["all","All relics"],["uni","Universal"],["cls",CLASSES[cls].name]];
     $("dkTabs").innerHTML=tabs.map(([k,n])=>`<button data-k="${k}" aria-pressed="${tab===k}">${n}</button>`).join("");
-    for(const b of $("dkTabs").children)b.onclick=()=>{tab=b.dataset.k;draw();};
+    for(const b of $("dkTabs").children)b.onclick=()=>{tab=b.dataset.k;draw();$("dkPool").scrollTop=0;};
     $("dkSlots").innerHTML="";for(let k=0;k<KC.loadout;k++){const id=load[k],b=id&&BOOST[id],e=document.createElement("button");e.className="slot"+(b?" on":"");
       if(b){e.style.setProperty("--rc",RARITY[b.rar].col);e.title=`${b.name}: ${boostText(b)}. Tap to take it out.`;e.innerHTML=`<i>${art(b)}</i><b>${b.name}</b>`;e.onclick=()=>toggle(id);}
       else{e.disabled=true;e.innerHTML=`<i>+</i>`;e.title="Empty slot: tap a relic below";}$("dkSlots").appendChild(e);}
@@ -2812,7 +2909,7 @@ function deckScreen(){ // the collection: your boost cards as trading cards; pic
       for(const c of deckPool(cls)){const f=cardInfo(cls,c),n=cnt(c),dis=c.startsWith("dis:"),e=document.createElement("button");e.className="tc";e.style.setProperty("--rc",dis?EMBER:SIGIL[cls].col);e.setAttribute("aria-pressed",n>0);
         e.title=`${f.name}: ${f.desc} Tap to add a copy.`;e.innerHTML=`<span class="tc-rar">${cardCost(0,c)} food · ${dis?"disaster":f.role.replace(/<[^>]*>/g,"")}</span><span class="tc-art"><img class="${f.pix?"pix":"art"}" src="${f.img}" alt="" style="width:62px;height:62px;object-fit:contain"></span><b class="tc-name">${f.name}</b><span class="tc-kind">${f.stats}</span>${n?`<span class="tc-chk" aria-hidden="true">×${n}</span>`:""}`;
         e.onclick=()=>add(c);box.appendChild(e);}
-      $("dkN").textContent=`${load.length} of ${KC.loadout}`;return;}
+      $("dkN").textContent=`${load.length} of ${KC.loadout}`;$("dkPool").scrollTop=top;return;}
     const list=boostsFor(cls).filter(b=>tab==="all"||(tab==="uni"?!b.cls:!!b.cls)).sort((a,b)=>ORDER.indexOf(a.rar)-ORDER.indexOf(b.rar)||!!b.cls-!!a.cls);
     const box=$("dkPool");box.innerHTML="";
     for(const b of list){const r=RARITY[b.rar],c=col[b.id],on=load.includes(b.id),need=c.lv*2,e=document.createElement("button");
@@ -2822,40 +2919,45 @@ function deckScreen(){ // the collection: your boost cards as trading cards; pic
         <span class="tc-kind">${b.cls?CLASSES[b.cls].name+" only":"Any class"}</span>
         <span class="tc-foot"><em>Lv ${c.lv}</em><i class="bar"><i style="width:${Math.min(100,c.copies/need*100)}%"></i></i><small>${c.copies}/${need}</small></span>${on?`<span class="tc-chk" aria-hidden="true">✓</span>`:""}`;
       e.onclick=()=>toggle(b.id);box.appendChild(e);}
-    $("dkN").textContent=`${load.length} of ${KC.loadout}`;};
-  draw();$("dkBack").onclick=()=>menu();$("dkClr").onclick=()=>{if(tab==="deck")deck=defaultDeck(cls);else load=[];draw();};
-  $("dkGo").onclick=()=>{if(!deckOk(cls,deck)){tab="deck";draw();toast(`Your deck needs ${KC.deck} cards`);return;}saveDeck(cls,deck);saveLoadout(cls,load);newMatch(cls,pickDiff);M.pl[0].boosts=[...load];M.pl[0].deck=[...deck];startRound();};
+    $("dkN").textContent=`${load.length} of ${KC.loadout}`;$("dkPool").scrollTop=top;};
+  draw();$("dkBack").onclick=()=>{if(deckOk(cls,deck))saveDeck(cls,deck);else toast(`Deck not saved: it needs ${KC.deck} cards. Your last full deck is kept`);saveLoadout(cls,load);menu();};$("dkClr").onclick=twice(()=>{if(tab==="deck")deck=defaultDeck(cls);else load=[];draw();});
+  $("dkGo").onclick=()=>{if(!deckOk(cls,deck)){tab="deck";draw();toast(`Your deck needs ${KC.deck} cards`);return;}saveDeck(cls,deck);saveLoadout(cls,load);newMatch(cls,pickDiff);M.pl[0].boosts=[...load];M.pl[0].deck=[...deck];if(!coach.done)M.arena=0;startRound();firstHand();};
   show("draft");}
 function renderOrder(){const a=R&&R.order[0]==="advance";for(const[id,on]of[["ordAdv",a],["ordHold",!a]]){const el=$(id);if(el){el.setAttribute("aria-pressed",on);el.classList.toggle("on",on);}}}
 // HUD writes only touch the page when a value changes, so an idle frame costs no style recalculation
 const setT=(e,v)=>{v=String(v);if(e.textContent!==v)e.textContent=v;},setS=(e,k,v)=>{v=String(v);if(e.style.getPropertyValue(k)!==v)e.style.setProperty(k,v);},setD=(e,v)=>{if(e.dataset.w!==v)e.dataset.w=v;};
+const setA=(e,v)=>{v=String(v);if(e.getAttribute("aria-disabled")!==v)e.setAttribute("aria-disabled",v);}; // blocked cards still take a tap, so they can say why
 function hud(){
   coach();
-  if(!R||state!=="play"&&state!=="draft")return; // the score strip stays current behind the council pop-up
+  if(!R||state!=="play"&&state!=="draft"&&state!=="rend")return; // the score strip stays current behind the council pop-up
   const p=M.pl[0],m=mods(p);
   if(hud.cls!==p.cls+M.pl[1].cls){hud.cls=p.cls+M.pl[1].cls;$("pName").innerHTML=`<span class="sig">${sigilSVG(p.cls,22)}</span>${CLASSES[p.cls].name}`;$("eName").innerHTML=`${CLASSES[M.pl[1].cls].name}<span class="sig">${sigilSVG(M.pl[1].cls,22)}</span>`;}
   setS($("pHp"),"width",R.bases[0].hp/R.bases[0].max*100+"%");setS($("eHp"),"width",R.bases[1].hp/R.bases[1].max*100+"%");
   setT($("pHpN"),Math.max(0,Math.ceil(R.bases[0].hp)));setT($("eHpN"),Math.max(0,Math.ceil(R.bases[1].hp)));
   {const left=Math.max(0,KC.round-R.t);setT($("rnd"),R.t>KC.round?"The nests are crumbling":`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,"0")}${R.ot?" · overtime":""}`);{const pp=$("pips");if(pp.firstChild)pp.innerHTML="";}}
   setT($("food"),Math.floor(p.food));setT($("inc"),`+${elixRate(0).toFixed(1)}/s`);setS($("eBar"),"width",p.food/KC.elix.max*100+"%");setS($("dock"),"--food",(p.food/KC.elix.max*100).toFixed(1)+"%");document.querySelector("#dock .food").classList.toggle("max",p.food>=KC.elix.max-.01); // the food panel fills like a meter
-  {const n=Math.ceil(armyLoad(0)-.01),box=$("clashBox");box.classList.toggle("near",n>=KC.cap-2); // only shown near the cap
-   setT($("ordT"),n>=KC.cap?"Army full":"Army almost full");setT($("ordF"),`${n} of ${KC.cap} slots`);}
-  {const rb=$("hRe");if(rb){const left=Math.max(0,(p.rerollT||0)-R.t);rb.disabled=left>0||p.food<KC.reroll;setS(rb,"--p",(1-left/KC.rerollCd).toFixed(3));rb.classList.toggle("poor",left>0);}}
-  if(p.hand)p.hand.forEach((c,i)=>{const el=$("h_"+i);if(!el)return;const cost=playCost(0,i,false),full=!!SP[c]&&capFull(0,c,1),busy=!disReady(0,c);{const mb=el.querySelector(".cmerge");if(mb)mb.classList.toggle("poor",p.food<playCost(0,i,true)||capFull(0,c,mergeN(p.hand,i)));}el.disabled=p.food<cost||full||busy;el.classList.toggle("busy",busy);if(busy){const why=R.count>0?"Get ready":disEngine().queue.length>=2?"Queue full":"Recharging";if(el.dataset.busy!==why)el.dataset.busy=why;}
-    setT(el.querySelector(".ec"),cost);setD(el.querySelector(".ccost"),p.food<cost?Math.ceil((cost-p.food)/elixRate(0))+"s":""); /* how long until you can afford it */setS(el,"--p",Math.min(1,p.food/cost).toFixed(3));el.classList.toggle("poor",p.food<cost);el.classList.toggle("full",full);});
+  {const n=Math.ceil(armyLoad(0)-.01),box=$("clashBox");const no=n>=KC.cap||!!p.hand&&p.hand.some(c=>SP[c]&&capFull(0,c,1));box.classList.toggle("near",no||n>=KC.cap-2); // only shown near the cap
+   setT($("ordT"),no?"Army full":"Army almost full");setT($("ordF"),`${n} of ${KC.cap} slots`);}
+  {const rb=$("hRe");if(rb){const left=Math.max(0,(p.rerollT||0)-R.t);setA(rb,left>0||p.food<KC.reroll);setS(rb,"--p",(1-left/KC.rerollCd).toFixed(3));rb.classList.toggle("poor",left>0);}}
+  if(p.hand)p.hand.forEach((c,i)=>{const el=$("h_"+i);if(!el)return;const cost=playCost(0,i,false),full=!!SP[c]&&capFull(0,c,1),busy=!disReady(0,c);{const mb=el.querySelector(".cmerge");if(mb){const mc=playCost(0,i,true);mb.classList.toggle("poor",p.food<mc||capFull(0,c,mergeN(p.hand,i)));setT(mb.querySelector(".mt"),`${mc} food${p.food<mc?` · ${Math.ceil((mc-p.food)/elixRate(0))}s`:""}`);}}setA(el,p.food<cost||full||busy);el.classList.toggle("busy",busy||full);if(busy||full){const why=full?"No room":R.count>0?"Get ready":disEngine().queue.length>=2?"Wait":"Recharging";if(el.dataset.busy!==why)el.dataset.busy=why;}
+    setT(el.querySelector(".ec"),cost);setD(el.querySelector(".ccost"),p.food<cost?Math.ceil((cost-p.food)/elixRate(0))+"s":""); /* how long until you can afford it */setS(el,"--p",Math.min(1,p.food/cost).toFixed(3));if(!calm&&el.classList.contains("poor")&&p.food>=cost&&!full&&!busy)el.querySelector(".ccost").animate([{transform:"scale(1)"},{transform:"scale(1.35)"},{transform:"scale(1)"}],{duration:220,easing:"ease-out"});el.classList.toggle("poor",p.food<cost);el.classList.toggle("full",full);});
   for(const k in p.dis){const el=$("d_"+k);if(!el)continue;const c=Math.max(0,R.disCd[0][k]||0),n=p.dis[k],rg=regenOf(p,k),left=disLeft(0,k);el.disabled=left<1;el.className="card dis"+(aim&&aim.type===k?" on":"");
     setT(el.querySelector("em"),left>0?(n>1?left+"× ready":"ready"):Math.ceil(c-(n-1)*rg)+"s");setS(el.querySelector(".cd"),"width",c>0?((c-1e-6)%rg/rg*100)+"%":"0");}
 }
 const reachText=sp=>sp.air||sp.fly?"Hits flyers.":sp.cls==="ants"?"Climbs into ant ladders to reach flyers.":sp.cls==="crickets"?"Pounces at flyers overhead.":(sp.reach||0)>=60?"Reaches low flyers.":(sp.reach||0)>=40?"Reaches very low flyers.":sp.cls==="termites"?"Reaches flyers from atop a mound wall, or when they land.":"Reaches flyers only when they dive or land.";
 let pickCls=null,pickDiff=(()=>{try{const d=localStorage.getItem("anthold-diff");if(BOT_LEVELS[d])return d;}catch(e){}return"easy";})(); // a new player meets the easy bot first
-function quickStart(){if(!pickCls)return;newMatch(pickCls,pickDiff);if(!coach.done)M.arena=0;startRound();} // straight into battle with the saved deck and relics
+function quickStart(){if(!pickCls)return;newMatch(pickCls,pickDiff);if(!coach.done)M.arena=0;startRound();firstHand();}
+function firstHand(){if(coach.done)return;const p=M.pl[0],i=p.hand.findIndex(c=>!SP[c]),j=p.q.findIndex(c=>SP[c]);if(i>=0&&j>=0){[p.hand[i],p.q[j]]=[p.q[j],p.hand[i]];p.next=p.q[0];renderHand();}} // a new player starts with three knights, no disaster
+ // straight into battle with the saved deck and relics
 // the first match teaches by doing: one line at a time, each gone once you have done it
 function coach(){
   const el=$("coach"),p=M&&M.pl[0];if(!el)return;if(state!=="play"||coach.step>=9||!R||p.auto){if(!el.hidden)el.hidden=true;return;}
-  const s=coach.step,next=n=>{coach.step=n;coach.t=R.t;};
-  if(s===0&&place)next(1);else if(s===1&&!place)next(R.made[0]>0?2:0);else if(s===0&&R.made[0]>0)next(2);else if(s===2&&R.t-coach.t>7)next(3);else if(s===3&&R.t-coach.t>7)next(4);
-  else if(s===4&&(R.t-coach.t>9&&p.hand.some((c,i)=>mergeN(p.hand,i)>1)||R.t-coach.t>30)){next(9);coach.done=1;try{localStorage.setItem("anthold-met","1");}catch(e){}}
-  const t=[R.count>0?"Get ready…":"Tap a knight card","Now tap your side of the field to drop your knight","Knights march and fight whoever they meet",`Break their nest before they break yours`,p.hand.some((c,i)=>mergeN(p.hand,i)>1)?"Two of the same knight? Merge them into one stronger knight":"Break the enemy nest before the clock runs out"][coach.step]||"";
+  const s=coach.step,next=n=>{coach.step=n;coach.t=R.t;},pair=p.hand.some((c,i)=>mergeN(p.hand,i)>1);
+  if(s>=2&&!coach.mg&&pair&&!coach.mt)coach.mt=R.t;if(coach.mt&&!coach.mg&&(!pair||R.t-coach.mt>8))coach.mg=1; // the merge line shows while there is a pair to merge
+  if(s===0&&place)next(1);else if(s===1&&!place)next(R.made[0]>0?2:0);else if(s===0&&R.made[0]>0)next(2);else if((s===2||s===3)&&R.t-coach.t>7)next(s+1);
+  else if(s===4&&(coach.mg&&R.t-coach.t>10||R.t-coach.t>120)){next(9);coach.done=1;pref("met","1");toast("Full rules: press Pause");}
+  const t=coach.step<9&&coach.mt&&!coach.mg?"Two alike! Tap the gold MERGE button for one stronger knight":
+    [R.first?"":"Tap a knight card","Now tap your side of the field to drop your knight","Cards cost food. It refills on the left, so keep sending knights","Break their nest before they break yours",R.t-coach.t<10?"■ beats ●, ● beats ▲, ▲ beats ■":""][coach.step]||"";
   if(el.textContent!==t)el.textContent=t;if(el.hidden===!!t)el.hidden=!t;}
 coach.step=9;coach.done=(()=>{try{return!!localStorage.getItem("anthold-met");}catch(e){return false;}})();
 // class cards show the knight from each class sheet (knights/final), cropped to the knight half
@@ -2876,20 +2978,19 @@ function menu(){
   {const c=CLASSES[pickCls],el=$("clsSum");el.innerHTML=c?`<span class="pro">+ ${c.pro}</span><span class="con">− ${c.con}</span><button id="sumDos">Meet the knights →</button>`:`<span class="hint">Tap a colony to pick it.</span>`;if(c)$("sumDos").onclick=()=>dossier(pickCls);}
   $("clsInfo").hidden=true;
   const db=$("diffs");db.innerHTML="";for(const[k,L]of Object.entries(BOT_LEVELS)){const b=document.createElement("button");b.textContent=L.name;b.title=L.inc===1?"The bot gets the same food as you":`The bot gets ${Math.round(Math.abs(L.inc-1)*100)}% ${L.inc>1?"more":"less"} food than you`;b.setAttribute("aria-label",`${L.name}. ${b.title}`);b.className=pickDiff===k?"on":"";b.onclick=()=>{pickDiff=k;try{localStorage.setItem("anthold-diff",k);}catch(e){}menu();};db.appendChild(b);}
-  $("startMatch").disabled=$("deckBtn").disabled=!pickCls;$("startMatch").onclick=quickStart;$("deckBtn").onclick=()=>deckScreen();
+  $("startMatch").disabled=$("deckBtn").disabled=!pickCls;{const b=$("startMatch");b.textContent="Start the match";b.onclick=()=>{b.textContent="Marching…";b.disabled=true;goLandscape();requestAnimationFrame(()=>requestAnimationFrame(quickStart));};}$("deckBtn").onclick=()=>deckScreen();
   show("menu");if(!menuAnim.on){menuAnim.on=1;requestAnimationFrame(menuAnim);}
 }
 const STAT_MAX=(()=>{const v=Object.values(SP);return{hp:Math.max(...v.map(s=>s.hp)),dps:Math.max(...v.map(s=>s.dmg*s.rate)),speed:Math.max(...v.map(s=>s.speed)),range:Math.max(...v.map(s=>s.range))};})();
 function dossier(k){ // the class's full page, laid over the class grid
   const c=CLASSES[k],keys=Object.keys(CLASSES),i=keys.indexOf(k),box=$("clsInfo"),bar=(n,v)=>`<em>${n}</em><i style="--v:${Math.round(Math.min(1,v)*100)}%"></i>`;
-  box.innerHTML=`<div class="nav"><button id="ciBack">← All classes</button><span class="tag">Class ${i+1} of ${keys.length} · field dossier</span><span class="sp1"></span><button id="ciPrev" aria-label="Previous class">‹ ${CLASSES[keys[(i+keys.length-1)%keys.length]].name}</button><button id="ciNext" aria-label="Next class">${CLASSES[keys[(i+1)%keys.length]].name} ›</button></div>
+  box.innerHTML=`<div class="nav"><button id="ciBack">← All</button><span class="tag">Class ${i+1} of ${keys.length} · field dossier</span><span class="sp1"></span><button id="ciPick">${pickCls===k?"Keep":"Choose"} ${c.name}</button><button class="go" id="ciStart">Start battle</button><button id="ciPrev" aria-label="Previous class">‹ ${CLASSES[keys[(i+keys.length-1)%keys.length]].name}</button><button id="ciNext" aria-label="Next class">${CLASSES[keys[(i+1)%keys.length]].name} ›</button></div>
     <div class="dz"><div class="dl"><h1><span class="sig">${sigilSVG(k,34)}</span>${KNIGHT_NAME[k]}</h1>${knightArt(k,1)}
       <p class="pro"><b>Strength</b> · ${c.pro}</p><p class="con"><b>Weakness</b> · ${c.con}</p>
       <p class="perk"><b>Perk</b> · ${c.perk}</p><p class="perk"><b>Deploys</b> · ${DEPLOY[k].how}</p>
       <div class="ups"><em>Relics</em>${BOOSTS.filter(b=>b.cls===k).map(b=>`<span title="${boostText(b)}">${b.name}</span>`).join("")}</div></div>
     <div class="dr"><h2>The roster</h2><div class="roster">${c.species.map(id=>{const s=SP[id];return`<div class="unit"><canvas data-sp="${id}" aria-hidden="true"></canvas><div class="ut"><b>${s.name}</b><span class="meta">${ROLE_GLYPH[roleOf(s)]} ${ROLE_NAME[roleOf(s)]} · ${knightElix(id)} food${s.n>1?" · ×"+s.n:""}</span><span class="desc" title="${s.desc} ${reachText(s)}">${s.desc} ${reachText(s)}</span></div>
-      <div class="stats">${bar("HP",s.hp/STAT_MAX.hp)}${bar("Dmg",s.dmg*s.rate/STAT_MAX.dps)}${bar("Spd",s.speed/STAT_MAX.speed)}${bar("Rch",s.range/STAT_MAX.range)}</div></div>`;}).join("")}</div>
-      <div class="row"><button class="go" id="ciPick">${pickCls===k?"Chosen":"Choose "+c.name}</button><button id="ciStart">Choose and start</button></div></div></div>`;
+      <div class="stats">${bar("HP",s.hp/STAT_MAX.hp)}${bar("Dmg",s.dmg*s.rate/STAT_MAX.dps)}${bar("Spd",s.speed/STAT_MAX.speed)}${bar("Rch",s.range/STAT_MAX.range)}</div></div>`;}).join("")}</div></div></div>`;
   box.hidden=false;box.scrollTop=0;box.parentNode.scrollIntoView({block:"nearest",behavior:"smooth"});
   $("ciBack").onclick=()=>{box.hidden=true;};
   $("ciPrev").onclick=()=>dossier(keys[(i+keys.length-1)%keys.length]);$("ciNext").onclick=()=>dossier(keys[(i+1)%keys.length]);
@@ -3487,12 +3588,13 @@ function menuAnim(now){ // every visible canvas on the menu: species march, flut
   }
   requestAnimationFrame(menuAnim);
 }
-function goLandscape(){if(!matchMedia("(pointer:coarse)").matches||document.fullscreenElement)return;const el=document.documentElement;
-  try{const p=el.requestFullscreen?el.requestFullscreen({navigationUI:"hide"}):null;if(p)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape")).catch(()=>{}).then(resize);}catch(e){}}
+function goLandscape(){if(!matchMedia("(pointer:coarse)").matches)return;const el=document.documentElement,
+  lock=()=>{try{const q=screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape");if(q)q.catch(()=>{});}catch(e){}};
+  if(document.fullscreenElement||matchMedia("(display-mode:fullscreen),(display-mode:standalone)").matches)return lock();
+  try{const q=el.requestFullscreen&&el.requestFullscreen({navigationUI:"hide"});if(q)q.then(lock).catch(()=>{}).then(resize);}catch(e){}} // iPhones have neither: the turn screen stays
 const DRAFT_HTML=$("draft").innerHTML;
 function draftScreen(){
   if(!$("dGo"))$("draft").innerHTML=DRAFT_HTML;
-  if(M.round===1)goLandscape();
   startRound(true);state="draft"; // lay out the coming battlefield behind the council
  const p=M.pl[0],bought=M.online?null:botDraft(M.pl[1]);councilPoints(p);
   let o=councilOffer(p),rerolls=0;const cart={u:new Set(),d:new Set(),t:new Set()};
@@ -3523,24 +3625,45 @@ function draftScreen(){
 
 // ======================= input =======================
 function world(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left-ox)/scale,(e.clientY-r.top-oy)/scale];}
-// place: a picked knight card waiting for a spot {i,merge,x}; drag: a card being dragged from the dock
+// place: a picked card waiting for a spot {i,merge,x}; drag: a card under a finger
+function blockWhy(i,merge){const p=M.pl[0],c=p.hand[i],cost=playCost(0,i,merge); // why a card can't be played right now, in words
+  if(!disReady(0,c))return"Two disasters are already waiting";
+  if(p.food<cost)return`Need ${cost} food: ready in ${Math.ceil((cost-p.food)/elixRate(0))} s`;
+  return SP[c]&&capFull(0,c,merge?mergeN(p.hand,i):1)?"Army full: wait for a knight to fall":"";}
+function foodNudge(){const f=document.querySelector("#dock .food");f.classList.remove("nudge");void f.offsetWidth;f.classList.add("nudge");setTimeout(()=>f.classList.remove("nudge"),400);}
 function armCard(i,merge){const p=M.pl[0],c=p.hand&&p.hand[i];if(!c||state!=="play")return;
-  if(!SP[c]){playCard(0,i,merge);return;} // a disaster hits the whole field: no spot to pick
-  if(place&&place.i===i&&place.merge===merge){playCard(0,i,merge);return;} // tapped twice: send it from the nest
-  place={i,merge,x:null};if(!armCard.told&&coach.step>=9){armCard.told=1;toast("Tap your side of the field to drop it there. Tap the card again to send it from the nest.");}renderHand();}
+  if(place&&place.i===i&&place.merge===merge){playCard(0,i,merge);return;} // tapped twice: send it from the nest (a disaster: cast it)
+  place={i,merge,x:null};const why=R.count>0?"":blockWhy(i,merge);
+  if(why){toast(why);if(why.startsWith("Need"))foodNudge();}
+  else if(SP[c]&&coach.step>=9&&!pref("tip-drop")){pref("tip-drop","1");toast("Tap the field to drop it. Tap the bar below to put it back.");}
+  renderHand();}
+function dropAt(e,i,merge){const[x,y]=world(e);if(!SP[M.pl[0].hand[i]])return playCard(0,i,merge); // a disaster needs no spot
+  if(x>WW/2){toast("Too far: drop on your side");return false;}return playCard(0,i,merge,x,laneAt(x,y));}
 const laneAt=(x,y)=>{let b=2,bd=1e9;for(let l=0;l<LANES;l++){const d=Math.abs(y-(groundY(x)+LANE_DY[1]+(l-1)*Math.max(40,(LANE_DY[2]-LANE_DY[0])/2)));if(d<bd){bd=d;b=l;}}return b;}; // the lane nearest the pointer
 const overField=e=>document.elementFromPoint(e.clientX,e.clientY)===cv; // the bare field, not the dock or a bar over it
-addEventListener("pointermove",e=>{
-  if(drag&&!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>14){drag.moved=true;if(SP[M.pl[0].hand[drag.i]]){place={i:drag.i,merge:drag.merge,x:null};document.querySelectorAll("#units .hc").forEach((b,i)=>b.classList.toggle("armed",i===place.i));}else drag=null;} // only a class changes: rebuilding the cards would delete the one under the finger, and some phones then drop the drag
-  if(place){const w=world(e);place.x=overField(e)?w[0]:null;place.lane=laneAt(w[0],w[1]);}});
-addEventListener("pointerup",e=>{const d=drag;drag=null;if(!d||state!=="play")return;
-  if(!d.moved){armCard(d.i,d.merge);return;}
-  if(place&&overField(e))playCard(0,place.i,place.merge,world(e)[0],laneAt(...world(e)));else{place=null;renderHand();}}); // released over the dock: cancelled
-addEventListener("pointercancel",()=>{if(drag&&drag.moved)place=null;drag=null;if(state==="play"&&M)renderHand();});
+const unpress=()=>document.querySelectorAll("#units .down").forEach(b=>b.classList.remove("down"));
+addEventListener("pointermove",e=>{if(drag&&e.pointerId!==drag.id)return;
+  if(drag&&!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>14){drag.moved=true;unpress();place={i:drag.i,merge:drag.merge,x:null};
+    document.querySelectorAll("#units .hc").forEach((b,i)=>{const on=i===place.i;b.classList.toggle("armed",on);b.classList.toggle("am",on&&place.merge);b.classList.toggle("as",on&&!place.merge);});} // only a class changes: rebuilding the cards would delete the one under the finger, and some phones then drop the drag
+  if(drag&&drag.moved&&overField(e))drag.out=true;
+  if(place){const w=world(e);place.x=overField(e)&&w[0]<=WW/2?w[0]:null;place.lane=laneAt(w[0],w[1]);}});
+addEventListener("pointerup",e=>{const d=drag;if(!d||e.pointerId!==d.id)return;drag=null;unpress();if(state!=="play")return;
+  if(!d.out&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<40){ // a rolling tap is still a tap
+    if(d.moved)place=d.was;else if(e.pointerType==="touch"&&performance.now()-d.t>500){const b=$("h_"+d.i);if(b)toast(b.title);return;} // held: read the card
+    armCard(d.i,d.merge);return;}
+  if(overField(e)){if(dropAt(e,d.i,d.merge))return;if(!d.field&&!R.first)place=null;}else place=null; // let go over the dock: put back. A refused tap stays picked; a refused drag does not
+  renderHand();});
+addEventListener("pointercancel",e=>{if(!drag||e.pointerId!==drag.id)return;if(drag.moved)place=null;drag=null;unpress();if(state==="play"&&M)renderHand();});
+for(const id of["dock","top"])$(id).addEventListener("pointerdown",e=>{if(place&&!drag&&!e.target.closest("button")){place=null;renderHand();}});
 cv.addEventListener("pointermove",e=>{if(aim)aim.x=world(e)[0];});
-cv.addEventListener("pointerdown",e=>{if(state!=="play")return;if(place&&!drag){playCard(0,place.i,place.merge,world(e)[0],laneAt(...world(e)));return;}if(!aim)return;const[x]=world(e);cast(0,aim.type,x);renderDock();});
-cv.addEventListener("contextmenu",e=>{e.preventDefault();aim=null;if(place){place=null;renderHand();}});
+cv.addEventListener("pointerdown",e=>{if(state!=="play"||e.button>0)return;
+  if(drag&&!drag.moved){place={i:drag.i,merge:drag.merge,x:null};drag=null;unpress();} // the other thumb is still on the card
+  if(place&&!drag){const w=world(e);place.x=w[0]<=WW/2?w[0]:null;place.lane=laneAt(...w);drag={id:e.pointerId,i:place.i,merge:place.merge,sx:e.clientX,sy:e.clientY,moved:true,out:true,field:true};return;} // it lands when the finger lifts, so you can aim, or slide to the dock to cancel
+  if(!aim)return;const[x]=world(e);cast(0,aim.type,x);renderDock();});
+addEventListener("contextmenu",e=>{if(e.target.tagName!=="INPUT")e.preventDefault();});addEventListener("dragstart",e=>e.preventDefault());
+cv.addEventListener("contextmenu",e=>{if(drag&&e.pointerType!=="mouse")return;drag=null;aim=null;if(place){place=null;renderHand();}});
 addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(state==="pause"&&/^(p|escape)$/i.test(e.key)){$("resume").click();return;}
   if(state!=="play")return;
   if(e.key==="Escape"){aim=null;if(place){place=null;renderHand();}return;}
   if(e.key==="p"||e.key==="P"){pause();return;}
@@ -3548,13 +3671,20 @@ addEventListener("keydown",e=>{
   if(e.key==="r"||e.key==="R"){refreshHand(0);return;}
   const d=/^Digit(\d)$/.exec(e.code),i=d?+d[1]-1:+e.key-1;if(i>=0&&i<KC.hand){armCard(i,e.shiftKey);return;} // a number picks the card (again: send it from the nest); Shift+number merges
 });
-function pause(){if(state!=="play")return;if(M&&M.online){toast("An online match can't be paused");return;}state="pause";show("pause");}
+const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem("anthold-"+k);localStorage.setItem("anthold-"+k,v);}catch(e){return null;}}; // one remembered setting
+let vibOn=pref("vibrate")!=="off";const buzz=n=>{if(vibOn)try{navigator.vibrate&&navigator.vibrate(n);}catch(e){}};
+const twice=fn=>e=>{const b=e.currentTarget;if(b.dataset.sure){b.textContent=b.dataset.sure;delete b.dataset.sure;fn();return;} // one stray tap never ends a match or wipes a deck
+  b.dataset.sure=b.textContent;b.textContent="Sure?";setTimeout(()=>{if(b.dataset.sure){b.textContent=b.dataset.sure;delete b.dataset.sure;}},2500);};
+const mark=()=>{try{if(!(history.state&&history.state.m))history.pushState({m:1},"");}catch(e){}}; // the phone's back gesture pauses the match instead of leaving it
+addEventListener("popstate",()=>{if(state==="play"||state==="pause"){mark();pause();}});
+function pause(){if(state!=="play")return;if(M&&M.online){toast("An online match can't be paused");return;}state="pause";$("toast").hidden=true;place=null;drag=null;aim=null;show("pause");$("resume").focus();}
 $("sndMenu").onclick=$("sndBtn").onclick=$("sndPause").onclick=()=>setSound(!soundOn);
 addEventListener("keydown",e=>{if((e.key==="m"||e.key==="M")&&!e.repeat&&e.target.tagName!=="INPUT")setSound(!soundOn);});
-addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;audioInit();sfx(b.closest("#draft .opts")?"buy":"ui");},true);
-$("standBtn").onclick=()=>callSwarm(0);for(const k in TACS){const el=$("tac_"+k);if(el&&el.addEventListener)el.onclick=()=>setTac(0,k);}$("autoBtn").onclick=()=>setAuto(!autoOn);paintAuto();
-$("pauseBtn").onclick=pause;$("resume").onclick=()=>{state="play";show(null);};
-$("quitBtn").onclick=$("pQuit").onclick=menu;
+addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button");if(!b)return;audioInit();if(b.closest(".hc")&&e.detail>0)return;sfx(b.closest("#draft .opts")?"buy":"ui");},true);
+$("standBtn").onclick=()=>callSwarm(0);for(const k in TACS){const el=$("tac_"+k);if(el&&el.addEventListener)el.onclick=()=>setTac(0,k);}$("autoBtn").onclick=()=>{setAuto(!autoOn);$("autoBtn").blur();};paintAuto();
+$("pauseBtn").onclick=pause;$("resume").onclick=()=>{goLandscape();state="play";show(null);again();renderHand();};
+$("quitBtn").onclick=twice(menu);$("pQuit").onclick=twice(menu);$("rotQuit").onclick=twice(menu);$("rotGo").onclick=goLandscape;$("rotGo").hidden=!document.documentElement||!document.documentElement.requestFullscreen;
+{const b=$("vibBtn"),paint=()=>{b.textContent="Vibration "+(vibOn?"on":"off");b.setAttribute("aria-pressed",vibOn);};b.hidden=typeof navigator==="undefined"||!navigator.vibrate||!matchMedia("(pointer:coarse)").matches;paint();b.onclick=()=>{vibOn=!vibOn;pref("vibrate",vibOn?"on":"off");paint();buzz(20);};}
 
 // ======================= online 1v1: the host runs the battle; the guest sends orders and watches a mirrored copy, so on both screens you are the left-hand nest in ink
 // everything travels as room presence in a named room ("av-<code>"): latest-wins state, re-sent on reconnect, no topic permissions needed
@@ -3715,7 +3845,7 @@ $("netCode").addEventListener("keydown",e=>{if(e.key==="Enter")netOpen("g",e.tar
 const DPR=()=>Math.min(2,devicePixelRatio||1),VIEW={w:1340,h:350,bottom:630,air:1},CAM={zoom:1,x:WW/2,hold:0}; // world x 30..1370 across the screen; at least y 340..630 tall (a whole nest, and ground under the feet); y 630 sits on the dock
 function resize(){
   const cw=Math.round(cv.clientWidth*DPR()),ch=Math.round(cv.clientHeight*DPR());if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch;} // setting the size wipes the picture, so only when it changed
-  const on=!$("hud").hidden,top=on?$("top").getBoundingClientRect().bottom+6:0,bot=on?cv.clientHeight-$("dock").getBoundingClientRect().top:0,_=on&&$("hud").style.setProperty("--dockH",bot+"px"),room=Math.max(140,cv.clientHeight-top-bot);
+  const on=!$("hud").hidden,top=on?$("top").getBoundingClientRect().bottom+6:0,bot=on?cv.clientHeight-$("dock").getBoundingClientRect().top:0,_=on&&$("hud").style.setProperty("--dockH",bot+"px"),room=Math.max(140,cv.clientHeight-top-bot),ds=on&&getComputedStyle($("dock")),pad=on?Math.max(0,Math.max(parseFloat(ds.paddingLeft)||0,parseFloat(ds.paddingRight)||0)-23):0;VIEW.w=1340*cv.clientWidth/Math.max(1,cv.clientWidth-2*pad); // a camera cut-out never covers a nest
   const tall=false; // the whole field, always (held upright, the phone asks to be turned sideways)
   scale=tall?Math.min(cv.clientHeight/VIEW.w,room/300):Math.min(cv.clientWidth/VIEW.w*CAM.zoom,room/VIEW.h);VIEW.top=top;VIEW.mid=top+room/2;VIEW.air=Math.min(1,Math.max(.45,(room/scale-250)/300)); // a short screen flies its flyers lower, so they stay in the picture
   ox=cv.clientWidth/2-CAM.x*scale;oy=top+room-(tall?Math.min(760,VIEW.bottom+(room/scale-460)*.4):VIEW.bottom)*scale; // fill the width; a short screen loses sky, never the lane
@@ -3784,7 +3914,8 @@ function sfx(name,o={}){
     case"cast":hiss(1.1,{f:180,to:2600,type:"lowpass",q:4,vol:.32});tone(55,1.1,{type:"sawtooth",to:38,vol:.18,cut:400});break;
     case"count":tone(587,.16,{type:"square",vol:.12,cut:2500});break;
     case"go":tone(880,.4,{type:"square",vol:.14,cut:3000});tone(1175,.4,{type:"triangle",vol:.12,at:now+.04});hiss(.25,{f:5000,type:"highpass",vol:.08});break;
-    case"win":[293.7,349.2,440,587.3].forEach((f,i)=>tone(f,.5,{type:"sawtooth",vol:.14,cut:2600,at:now+i*.13}));break;
+    case"pick":tone(620,.05,{type:"triangle",to:820,vol:.12});break;
+    case"win":[293.7,370,440,587.3].forEach((f,i)=>tone(f,.5,{type:"sawtooth",vol:.2,cut:2600,at:now+i*.13}));break;
     case"lose":[440,349.2,293.7,220].forEach((f,i)=>tone(f,.55,{type:"sawtooth",vol:.13,cut:1500,at:now+i*.17}));break;
     case"ui":tone(1250,.04,{type:"square",vol:.05,cut:3000});break;
     case"buy":tone(880,.07,{type:"triangle",vol:.12});tone(1320,.12,{type:"triangle",vol:.1,at:now+.06});break;
@@ -3855,16 +3986,21 @@ function miniMap(){ // when the screen shows only part of the field: a strip und
   R.bases.forEach((b,i)=>{c.fillStyle=TEAMC[i];c.fillRect(X(b.x)-4,y+3,8,h-6);});
   for(const u of R.units)if(!u.dead&&!isWorker(u)){c.fillStyle=u.team?"#ff6a4d":"#6db1ff";c.beginPath();c.arc(X(u.x),y+5+(u.lane??1)*5,isTroop(u.sp)?2.6:1.4,0,7);c.fill();}
   c.restore();}
+// a phone held upright: the battle waits, and coming back (or resuming) gives a short count first
+const upMQ=matchMedia("(orientation:portrait) and (pointer:coarse)"),turned=()=>upMQ.matches&&M&&!M.online,
+  again=()=>{if(state==="play"&&R&&!R.over&&!M.online&&R.count<=0)R.count=1.5;};
+if(upMQ.addEventListener)upMQ.addEventListener("change",()=>{if(!upMQ.matches)again();});
 function frame(now){
   requestAnimationFrame(frame);
   try{
   acc=Math.min(acc+Math.min(.1,((now||0)-(lastT||now||0))/1000),4*DT);lastT=now; // fixed 60 steps a second whatever the screen draws: a slow phone no longer plays in slow motion
-  if(state==="play"){let n=0;while(acc>=DT&&n++<4){for(const u of R.units){u.x0=u.x;u.a0=u.alt;}for(const s of R.shots){s.x0=s.x;s.y0=s.y;}NET.role==="g"?netGuestStep():update();acc-=DT;if(R.over)break;}if(R.over)renderDock();}
+  if(turned())acc=0;else if(state==="play"){let n=0;while(acc>=DT&&n++<4){for(const u of R.units){u.x0=u.x;u.a0=u.alt;}for(const s of R.shots){s.x0=s.x;s.y0=s.y;}NET.role==="g"?netGuestStep():update();acc-=DT;if(R.over)break;}if(R.over)renderDock();}
+  else if(state==="rend"&&R){let n=0;while(acc>=DT&&n++<4){endStep();acc-=DT;}}
   netTick();camStep();
   const d=DPR(),S=scale,O=ox,P=oy;scale*=d;ox*=d;oy*=d;
   const untween=tween(state==="play"&&R&&!R.over?Math.min(1,acc/DT):1);try{
   ctx=main;main.imageSmoothingEnabled=true;draw();
-  main.setTransform(scale,0,0,scale,ox+shake[0]*scale,oy+shake[1]*scale);main.imageSmoothingEnabled=true;main.imageSmoothingQuality="high";flush(main);ctx=main;drawOver();
+  main.setTransform(scale,0,0,scale,ox+shake[0]*scale,oy+shake[1]*scale);main.imageSmoothingEnabled=true;main.imageSmoothingQuality=scale>.9?"low":"high";flush(main);ctx=main;drawOver();
   }finally{untween();}
   if(baked&&R){main.setTransform(1,0,0,1,0,0);main.imageSmoothingEnabled=true;main.drawImage(baked.front,0,0);}
   if(R&&state==="play")miniMap();
@@ -3874,5 +4010,6 @@ function frame(now){
 }
 if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>resize()).observe($("dock")); // the dock changes height with its cards: the field refits
 addEventListener("resize",resize);addEventListener("orientationchange",()=>setTimeout(resize,250));
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",()=>{baked=null;}); // the nest names repaint once the lettering arrives
 setSound(soundOn);resize();menu();frame();
 </script>
