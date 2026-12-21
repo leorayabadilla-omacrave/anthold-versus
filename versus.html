@@ -783,7 +783,7 @@ const BOT_LEVELS={easy:{name:"Easy",inc:.8,think:1.2,cast:6},normal:{name:"Norma
 // one order for the army (Advance / Hold). Every attack plays its full animation and lands on the impact frame;
 // every 4th attack is the species' special. Overtime at 3:00 doubles food; from 4:00 both nests crumble.
 const KC={nest:1900,round:240,ot:180,cap:12,start:150,baseInc:1,workerCost:4,workerMax:6,workerInc:.5,workerCd:2,size:100,hold:.5,gap:14,rank:3,
-  impact:4/8,special:4,specialDmg:1.75,stagger:.15,startWorkers:2,
+  pace:{walk:1.5,swing:1,dmg:1}, /* pace: walk 1.5 gets armies to the fight sooner; faster swings or harder hits (even 1.2) gave butterflies 80%+ wins */impact:4/8,special:4,specialDmg:1.75,stagger:.15,startWorkers:2,
   elix:{max:10,start:6,base:.6},wave:{first:6,every:20,n:3},hand:3,merge:.6,mergeCost:.5,deck:8,deckCopies:3,deckDis:2,dropReach:.6,loadout:6,disLock:15,reroll:1,rerollCd:6}; // deck: 8 cards that cycle in order (up to 3 of a knight, up to 2 disasters); mergeCost: each extra merged copy costs half a card more; dropReach: how far toward midfield you can drop a knight (share of the way) // a 0-10 food bar, free insect waves, 3 dealt choices (matching knights can merge: +60% health and damage per extra copy), up to 6 boost cards
 const isWorker=u=>!!(u.worker||u.sp.forage);
 const workerId=team=>CLASSES[M.pl[team].cls].species[0]; // a class's workers are its starter species, gathering instead of fighting
@@ -1144,7 +1144,7 @@ function strike(u,t){ // one attack from u on target t (a unit, a wall or a nest
   if(u.sp.bigbite&&t.maxHp>=120&&!t.isWall)d*=2;
   if((u.sp.charge||u.sp.crush&&m.flag.recharge)&&(!u.charged||(u.sp.charge||m.flag.recharge)&&u.chargeT<=0)){d*=u.sp.charge?3:1.6;u.charged=true;u.chargeT=m.flag.recharge?8:14;if(t.sp&&!t.isWall&&!isAir(t))t.x+=u.dir*40;}
   if(u.sp.cls==="flies"&&u.sp.fly&&u.sp.range<40){u.dive=0;u.alt=Math.min(u.baseAlt,u.alt+30);} // hit and run
-  if(u.special)d*=KC.specialDmg; // the special: its own animation, a harder blow
+  d*=KC.pace.dmg;if(u.special)d*=KC.specialDmg; // the special: its own animation, a harder blow
   if(u.sp.range>40){sfx("shot",u);R.shots.push({x:u.x+u.dir*8,y:posY(u)-6,t,team:u.team,d,src:u,sp:u.sp,life:90,spc:!!u.special});R.puffs.push({x:u.x+u.dir*12,y:posY(u)-6,vx:u.dir*.8,vy:-.3,life:16,c:u.team});return;}
   land(u,t,d);
 }
@@ -1216,9 +1216,9 @@ function stepUnits(){
     u.onWall=u.sp.cls==="termites"&&R.walls.some(w=>w.team===u.team&&Math.abs(w.x-u.x)<45);
     const t=pickTarget(u);if(t&&t.sp&&u.sp.fly&&t.lane!=null)u.lane=t.lane; // a flyer drifts over to the lane it hunts in
     if(u.atk){ // an attack in progress plays out; the blow lands on the impact frame
-      u.engT=R.t;u.still=true;const a=u.atk;a.p+=DT*(u.rateMul||1)/a.dur;
+      u.engT=R.t;u.still=true;const a=u.atk;a.p+=DT*(u.rateMul||1)*KC.pace.swing/a.dur;
       if(!a.hit&&a.p>=KC.impact){a.hit=true;const tt=t||a.t;if(tt&&!(tt.dead&&tt.sp)&&!(tt.hp<=0&&tt.sp)){u.special=a.sp;strike(u,tt);u.special=false;}}
-      if(a.p>=1){u.atk=null;u.cd=Math.max(.3,1/u.sp.rate-a.dur);}
+      if(a.p>=1){u.atk=null;u.cd=Math.max(.3,1/u.sp.rate-a.dur)/KC.pace.swing;}
       continue;}
     const cath=m.flag.cathedral;
     if(u.sp.build&&!u.built&&t&&t.sp&&R.walls.filter(w=>w.team===u.team&&w.hp>0).length<(cath?4:2)){ // a worker termite raises a mound
@@ -1226,16 +1226,16 @@ function stepUnits(){
     }
     if(t&&u.sp.leap&&u.leapCd<=0&&t.sp&&!isAir(t)&&!t.isWall){u.x+=u.dir*90;u.leapCd=m.flag.springs?4:8;u.hop=20;continue;} // a katydid vaults the front line
     if(t&&t.sp&&u.sp.fly&&u.sp.range<40&&Math.abs(altOf(t)-u.alt)>22&&u.restT<=0){u.diveAlt=altOf(t)+6;u.dive=.5;continue;} // swoop down to the prey first
-    if(t){u.engT=R.t;u.still=true;if((u.cd-=DT*u.rateMul)<=0){u.swings=(u.swings||0)+1;u.atk={p:0,dur:Math.max(.45,Math.min(1.1,1/u.sp.rate)),t,hit:false,sp:u.swings%KC.special===0};}continue;}
+    if(t){u.engT=R.t;u.still=true;if((u.cd-=DT*u.rateMul*KC.pace.swing)<=0){u.swings=(u.swings||0)+1;u.atk={p:0,dur:Math.max(.45,Math.min(1.1,1/u.sp.rate)),t,hit:false,sp:u.swings%KC.special===0};}continue;}
     if(u.restT>0)continue; // landed and resting
     u.cd=Math.max(0,u.cd-DT);
     if(st.root>0)continue;
-    if(u.muster){const fd=u.team?-1:1,tx=musterX(u.team)+fd*((u.id*37)%WAVE.spread-WAVE.spread/2),gap=tx-u.x;if(Math.abs(gap)>2){u.dir=Math.sign(gap);u.x+=Math.sign(gap)*Math.min(u.sp.speed*m.speed*1.4,Math.abs(gap));}else u.dir=fd;if(u.hop>0)u.hop--;continue;} // gathered: walk to the muster point, then face the enemy
+    if(u.muster){const fd=u.team?-1:1,tx=musterX(u.team)+fd*((u.id*37)%WAVE.spread-WAVE.spread/2),gap=tx-u.x;if(Math.abs(gap)>2){u.dir=Math.sign(gap);u.x+=Math.sign(gap)*Math.min(u.sp.speed*m.speed*1.4*KC.pace.walk,Math.abs(gap));}else u.dir=fd;if(u.hop>0)u.hop--;continue;} // gathered: walk to the muster point, then face the enemy
     if(R.order[u.team]==="hold"){const fd=u.team?-1:1,hx=holdX(u.team)-fd*(((u.id*29)%60)+(u.sp.range>40?50:0)),gap=hx-u.x; // hold: stand at the line, ranged knights behind it
       if(gap*fd<=1){if(Math.abs(gap)>3){u.dir=-fd;u.x-=fd*Math.min(u.sp.speed*m.speed,Math.abs(gap));}else{u.dir=fd;u.still=true;}if(u.hop>0)u.hop--;continue;}}
     u.dir=u.team?-1:1; // moving on: face the enemy (a knight that walked back to the hold line still faced home)
     if(Math.abs(R.bases[1-u.team].x-u.x)>220){const fl=!!u.sp.fly;if(R.units.filter(o=>o!==u&&o.still&&o.team===u.team&&!o.dead&&!isWorker(o)&&!!o.sp.fly===fl&&(fl||o.lane===u.lane)&&(o.x-u.x)*u.dir>=0&&(o.x-u.x)*u.dir<KC.gap*(u.sp.size||1)).length>=KC.rank){u.still=true;continue;}} // queue behind a full rank of stopped allies: ranks, not a pile
-    let v=u.sp.speed*m.speed*(st.slow>0?.5:1)*(1+STAND.boost*frK(u.team))*(u.charging?1+WAVE.bonus:1);
+    let v=KC.pace.walk*u.sp.speed*m.speed*(st.slow>0?.5:1)*(1+STAND.boost*frK(u.team))*(u.charging?1+WAVE.bonus:1);
     if(R.dis)v*=R.dis.speed(u);
     u.x+=u.dir*v;
     if(u.hop>0)u.hop--;
