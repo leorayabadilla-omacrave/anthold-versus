@@ -1,4 +1,10 @@
 {
+ "id": "./",
+ "lang": "en",
+ "categories": [
+  "games"
+ ],
+ "description": "Send insect knights down one lane and break the enemy nest.",
  "name": "ANTHOLD Versus",
  "short_name": "Anthold",
  "start_url": "./",
@@ -17,7 +23,13 @@
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
-   "purpose": "any maskable"
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }
