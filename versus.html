@@ -1145,9 +1145,10 @@ function strike(u,t){ // one attack from u on target t (a unit, a wall or a nest
   if((u.sp.charge||u.sp.crush&&m.flag.recharge)&&(!u.charged||(u.sp.charge||m.flag.recharge)&&u.chargeT<=0)){d*=u.sp.charge?3:1.6;u.charged=true;u.chargeT=m.flag.recharge?8:14;if(t.sp&&!t.isWall&&!isAir(t))t.x+=u.dir*40;}
   if(u.sp.cls==="flies"&&u.sp.fly&&u.sp.range<40){u.dive=0;u.alt=Math.min(u.baseAlt,u.alt+30);} // hit and run
   if(u.special)d*=KC.specialDmg; // the special: its own animation, a harder blow
-  if(u.sp.range>40){sfx("shot",u);R.shots.push({x:u.x+u.dir*8,y:posY(u)-6,t,team:u.team,d,src:u,sp:u.sp,life:90});R.puffs.push({x:u.x+u.dir*12,y:posY(u)-6,vx:u.dir*.8,vy:-.3,life:16,c:u.team});return;}
+  if(u.sp.range>40){sfx("shot",u);R.shots.push({x:u.x+u.dir*8,y:posY(u)-6,t,team:u.team,d,src:u,sp:u.sp,life:90,spc:!!u.special});R.puffs.push({x:u.x+u.dir*12,y:posY(u)-6,vx:u.dir*.8,vy:-.3,life:16,c:u.team});return;}
   land(u,t,d);
 }
+const SPWORD={bite:"CHOMP!",pinch:"CRUSH!",sting:"PIERCE!",toss:"LAUNCH!",kick:"SLAM!",shot:"VOLLEY!",spray:"BLAST!",dust:"BLAST!",clap:"BOOM!"}; // the word a special shouts
 function land(u,t,d){ // effects once the blow (or the projectile) arrives
   if(t&&t.sp&&u.lane!=null&&t.lane!=null&&u.lane!==t.lane&&!isAir(u)&&!isAir(t))d*=.7; // a ranged shot into the next lane lands softer
   if(u.x!=null&&Math.abs(u.x-R.bases[u.team].x)<260)d*=1; // home turf: hit harder near your own nest
@@ -1158,11 +1159,11 @@ function land(u,t,d){ // effects once the blow (or the projectile) arrives
   const tm=mods(M.pl[t.team]),stoppable=!(tm.immune&&t.sp.cls==="beetles"),neuro=m.flag.neuro?2:1;
   if(t.dead)return;
   hurt(t,d,u,"hit");
-  if(isTroop(u.sp)&&(u.special||d>=18)){if(R.pops.length<24)R.pops.push({x:t.x+(Math.random()-.5)*14,y:posY(t)-64,n:Math.round(d),t:R.t,team:u.team,big:!!u.special});
-    if(u.special&&R.t-(R.stopT??-9)>.7){R.stopT=R.t;R.shakeT=Math.max(R.shakeT,5);}} // a special lands: its number and a nudge of the camera (never a freeze: it made the whole battle stutter)
+  if(isTroop(u.sp)&&(u.special||d>=18)){if(R.pops.length<24)R.pops.push({x:t.x+(Math.random()-.5)*14,y:posY(t)-64,n:Math.round(d),t:R.t,team:u.team,big:!!u.special});if(u.special&&R.pops.length<24)R.pops.push({x:t.x,y:posY(t)-92,n:SPWORD[u.sp.range>40?"shot":WEAPON(u.sp)]||"SMASH!",t:R.t,team:u.team,big:true,word:true});
+    if(u.special&&R.t-(R.stopT??-9)>.7){R.stopT=R.t;R.shakeT=Math.max(R.shakeT,9);}} // a special lands: its number and a nudge of the camera (never a freeze: it made the whole battle stutter)
   if(t.atk&&!t.atk.hit&&d>t.maxHp*KC.stagger)t.atk=null; // a heavy blow knocks a wind-up out of its hands
   if(u.special&&stoppable)t.st.stun=Math.max(t.st.stun||0,.5);
-  R.hits.push({x:t.x,y:posY(t)-8,team:u.team,life:14,kind:u.sp.range>40?(WEAPON(u.sp)==="spray"||WEAPON(u.sp)==="dust"?WEAPON(u.sp):"shot"):WEAPON(u.sp),dir:u.dir,big:d>=18,ax:u.x+u.dir*14,ay:posY(u)-8});if(WEAPON(u.sp)==="toss"&&!isAir(t))t.toss=16;t.kbv=(t.kbv||0)+u.dir*Math.min(7,2+d*.15); // an impact burst and a shove
+  R.hits.push({x:t.x,y:posY(t)-8,team:u.team,life:14,kind:u.sp.range>40?(WEAPON(u.sp)==="spray"||WEAPON(u.sp)==="dust"?WEAPON(u.sp):"shot"):WEAPON(u.sp),dir:u.dir,big:d>=18||!!u.special,sp:!!u.special,ax:u.x+u.dir*14,ay:posY(u)-8});if(WEAPON(u.sp)==="toss"&&!isAir(t))t.toss=16;t.kbv=(t.kbv||0)+u.dir*Math.min(7,2+d*.15); // an impact burst and a shove
   if(u.sp.burn)t.st.burn=4;
   if(u.sp.stun&&stoppable)t.st.stun=Math.max(t.st.stun||0,1.5);
   if(u.sp.grab&&stoppable)t.st.stun=Math.max(t.st.stun||0,m.flag.crush?1.6:.8);
@@ -1248,7 +1249,7 @@ function stepShots(){
     const t=s.t,tx=t.x,ty=t.sp?posY(t)-6:(t.isWall?groundY(t.x)-18:groundY(t.x)-30);
     const dx=tx-s.x,dy=ty-s.y,d=Math.hypot(dx,dy);
     if(d<8||(t.dead&&t.sp)){if(t.sp&&t.shield>0&&!t.dead){t.shield--;s.done=true;continue;} // a leaf soaks the shot
-      if(!(t.dead&&t.sp))land(s.src,t,s.d);s.done=true;continue;}
+      if(!(t.dead&&t.sp)){const o=s.src.special;s.src.special=s.spc;land(s.src,t,s.d);s.src.special=o;}s.done=true;continue;}
     s.px=s.x;s.py=s.y;s.x+=dx/d*7;s.y+=dy/d*7;if(--s.life<=0)s.done=true;
   }
   R.shots=R.shots.filter(s=>!s.done);
@@ -2100,11 +2101,11 @@ function poolSprite(sp,W,H){const Q=WALK_RIG[sp.id]&&WALK_RIG[sp.id].big||1,key=
   c.fd=true;c.q=Q;c.k=2.4*WALK_R*Q*ANIM_PNG[sp.id].h/(KC.size*Math.pow(sp.size||1,.6));return c;}
 // everything a knight does is this one pose, so one move runs into the next: walking (u.stA 0) to feet set (1), with the blow, the flinch and the breath on top
 function fightSprite(u,clock){const id=u.sp.id,w=WALK_RIG[id],at=u.atk,c=poolSprite(u.sp,250,178);
-  const p=at?at.p:0,k=at&&at.sp?1.35:1,s=ease3(u.stA??1),back0=ease3(p/.34)*(1-ease3((p-.34)/.16)),thr0=ease3((p-.34)/.16)*(1-ease3((p-.62)/.38)),
+  const p=at?at.p:0,k=at&&at.sp?1.55:1,s=ease3(u.stA??1),back0=ease3(p/.34)*(1-ease3((p-.34)/.16)),thr0=ease3((p-.34)/.16)*(1-ease3((p-.62)/.38)),
     hit=at||u.hitT==null?0:Math.sin(Math.PI*Math.min(1,(clock-u.hitT)/.35)),br=Math.sin(clock*4+u.id)*s*(1-thr0);
   const shot=w.kind==="shot",kick=shot&&p>=.5?Math.exp(-(p-.5)*9):0,back=shot?0:back0,thr=shot?-.45*kick:thr0,alt=u.under?0:u.alt||0,air=u.sp.fly&&alt>0?ease3(alt/((u.baseAlt||60)*.7)):0;
     return poseBig(c,id,u.stride||0,{side:1,vw:Math.max(u.vw??0,air),q:u.gq,s:MIXF(s,1,air),lean:.018*br-.24*hit+k*(.22*thr-.17*back)+.3*air,dx:-.12*hit+k*(.26*thr-.14*back),dy:.018*br+k*(.1*thr+.05*back)*(1-air),
-      up:k>1&&!air?.5*Math.sin(Math.PI*Math.max(0,Math.min(1,(p-.16)/.34))):0,p,kk:k,hit,br:clock*2.4+u.id,air,beat:clock*(BEAT[u.sp.cls]||6)+u.id*.37});}
+      up:k>1&&!air?.75*Math.sin(Math.PI*Math.max(0,Math.min(1,(p-.16)/.34))):0,p,kk:k,hit,br:clock*2.4+u.id,air,beat:clock*(BEAT[u.sp.cls]||6)+u.id*.37});}
 // the legs follow the ground a knight really covers on screen, file spacing and lane changes included, and settle instead of snapping when it stops
 function gait(){const n=lastT||0,dt=Math.min(.05,Math.max(0,(n-(gait.t??n))/1000));gait.t=n;if(!dt)return;
   for(const u of R.units){const y=laneY(u),dx=u.gx==null?0:u.x-u.gx,dy=u.gy==null?0:y-u.gy;u.gx=u.x;u.gy=y;const shoved=u.pushT>=R.t-.2,v=shoved||Math.abs(dx)>40?0:dx*u.dir,go=Math.abs(v)+Math.abs(dy)*.7,walking=go/dt>9&&!u.under&&!(u.hop>0)&&!(u.st.stun>0)&&!(u.sp.fly&&u.alt>4);
@@ -2688,6 +2689,12 @@ function drawTunnels(clock){
 }
 function drawOver(){ // drawn after the bug sprites, so impacts and the countdown sit on top
   if(!R)return;const clock=performance.now()/1000;
+  for(const u of R.units){const a=u.atk;if(!a||!a.sp||a.hit||u.dead||!u.sp)continue; // a special charging: a gold glow gathers and sparks spiral in
+    const q=Math.min(1,a.p/KC.impact),z=Math.sqrt(u.sp.size||1),x=u.x,y=posY(u),cy=y-24*z;
+    ctx.globalCompositeOperation="lighter";ctx.globalAlpha=.25+.45*q;softDot(ctx,x,cy,(30+18*q)*z,"255,200,80");ctx.globalCompositeOperation="source-over";
+    ctx.globalAlpha=q;ctx.strokeStyle="#ffd257";ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(x,y,(46-28*q)*z,(11-6*q)*z,0,0,7);ctx.stroke();
+    ctx.fillStyle="#fff3c4";for(let i=0;i<6;i++){const g=i/6*Math.PI*2+clock*4*u.dir,rad=(32*(1-q)+5)*z;ctx.beginPath();ctx.arc(x+Math.cos(g)*rad,cy+Math.sin(g)*rad*.8,2.2,0,7);ctx.fill();}
+    ctx.globalAlpha=1;}
   for(const k of R.hits){ // impacts drawn for the weapon that landed them: bite, pinch, sting, toss, spray, kick, shot
     const t=1-k.life/14,col=k.team?EMBER:INK,alt=k.team?INK:EMBER,pop=t<.3?t/.3:1-(t-.3)/.7*.4,rr=seeded((k.x*31+k.y*7)|0),kind=k.kind;
     const r=(k.big?20:13)*pop*(kind==="sting"||kind==="shot"||kind==="dust"?.7:1);ctx.globalAlpha=Math.min(1,k.life/6);ctx.lineCap="round";
@@ -2700,12 +2707,17 @@ function drawOver(){ // drawn after the bug sprites, so impacts and the countdow
       ctx.strokeStyle=col;ctx.lineWidth=1.6;for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(k.x-k.dir*(26+i*4),k.y-6+i*6);ctx.lineTo(k.x-k.dir*(12+i*2),k.y-6+i*6);ctx.stroke();}}
     ctx.fillStyle=col;ctx.beginPath();for(let i=0;i<16;i++){const a=i/16*Math.PI*2+(rr()-.5)*.3,q=i%2?r*.45:r*(.8+rr()*.5);i?ctx.lineTo(k.x+Math.cos(a)*q,k.y+Math.sin(a)*q):ctx.moveTo(k.x+Math.cos(a)*q,k.y+Math.sin(a)*q);}ctx.closePath();ctx.fill();
     ctx.fillStyle=BONE;ctx.beginPath();ctx.arc(k.x,k.y,r*.32,0,7);ctx.fill();
+    if(k.sp){const g=groundY(k.x),a=1-t; // a special lands: a gold flash, rays and a shockwave along the ground
+      ctx.globalCompositeOperation="lighter";ctx.globalAlpha=a*.8;softDot(ctx,k.x,k.y,48+t*40,"255,205,90");ctx.globalCompositeOperation="source-over";
+      ctx.globalAlpha=a;ctx.strokeStyle="#ffd257";ctx.lineWidth=4;for(let i=0;i<8;i++){const g2=i/8*Math.PI*2+.2,r0=12+t*34,r1=r0+24*(1-t)+8;ctx.beginPath();ctx.moveTo(k.x+Math.cos(g2)*r0,k.y+Math.sin(g2)*r0);ctx.lineTo(k.x+Math.cos(g2)*r1,k.y+Math.sin(g2)*r1);ctx.stroke();}
+      ctx.lineWidth=4*a+1;ctx.strokeStyle=INK;ctx.beginPath();ctx.ellipse(k.x,g,18+t*110,4+t*14,0,0,7);ctx.stroke();ctx.lineWidth=2*a+.5;ctx.strokeStyle="#ffd257";ctx.stroke();
+      ctx.globalAlpha=Math.min(1,k.life/6);}
     if(kind==="bite"){const l=Math.min(1,t*3)*14;ctx.strokeStyle=alt;ctx.lineWidth=2.2;for(let i=-1;i<=1;i+=2){ctx.beginPath();ctx.moveTo(k.x-k.dir*l*.7,k.y-l*.7+i*5);ctx.lineTo(k.x+k.dir*l*.7,k.y+l*.5+i*5);ctx.stroke();}}
     if(kind==="pinch"){const o=(1-Math.min(1,t*3))*12+3;ctx.strokeStyle=alt;ctx.lineWidth=2.6;for(const sg of[-1,1]){ctx.beginPath();ctx.arc(k.x-k.dir*4,k.y+sg*o,11,sg>0?-Math.PI*.85:Math.PI*.15,sg>0?-Math.PI*.15:Math.PI*.85);ctx.stroke();}} // two jaws clamping shut
     if(kind==="shot"||kind==="dust"||kind==="spray"){ctx.strokeStyle=BONE;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(k.x,k.y,r*(1+t),0,7);ctx.stroke();}
     ctx.fillStyle=BONE;for(let i=0;i<5;i++){const a=rr()*Math.PI*2,dd=t*(14+rr()*12);ctx.beginPath();ctx.arc(k.x+Math.cos(a)*dd,k.y+Math.sin(a)*dd+t*t*12,1.6,0,7);ctx.fill();}
     ctx.globalAlpha=1;}
-  R.pops=R.pops.filter(p=>R.t-p.t<.7);ctx.textAlign="center";ctx.lineJoin="round";for(const p of R.pops){const t=(R.t-p.t)/.7,z=(p.big?30:21)*(t<.15?.6+t*3.4:1.1-t*.1);ctx.globalAlpha=Math.min(1,(1-t)*2.5);ctx.font=`800 ${z}px 'Barlow Condensed',sans-serif`;ctx.lineWidth=5;ctx.strokeStyle=INK;ctx.strokeText(p.n,p.x,p.y-t*34);ctx.fillStyle=p.big?"#ffd257":p.team?"#ff8d75":BONE;ctx.fillText(p.n,p.x,p.y-t*34);}ctx.globalAlpha=1;ctx.textAlign="start"; // damage numbers for the blows that matter
+  R.pops=R.pops.filter(p=>R.t-p.t<.7);ctx.textAlign="center";ctx.lineJoin="round";for(const p of R.pops){const t=(R.t-p.t)/.7,z=(p.word?25:p.big?30:21)*(t<.15?.6+t*3.4:1.1-t*.1);ctx.globalAlpha=Math.min(1,(1-t)*2.5);ctx.font=`800 ${z}px 'Barlow Condensed',sans-serif`;ctx.lineWidth=5;ctx.strokeStyle=INK;ctx.strokeText(p.n,p.x,p.y-t*34);ctx.fillStyle=p.word?"#fff3c4":p.big?"#ffd257":p.team?"#ff8d75":BONE;ctx.fillText(p.n,p.x,p.y-t*34);}ctx.globalAlpha=1;ctx.textAlign="start"; // damage numbers for the blows that matter
   for(const w of R.waves){const g=groundY(w.x);ctx.globalAlpha=1-w.t;ctx.strokeStyle=w.team?EMBER:INK;ctx.lineWidth=6*(1-w.t)+1;ctx.beginPath();ctx.ellipse(w.x,g-30,40+w.t*320,20+w.t*120,0,Math.PI,0);ctx.stroke();
     ctx.strokeStyle=BONE;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(w.x,g-30,30+w.t*300,14+w.t*110,0,Math.PI,0);ctx.stroke();ctx.globalAlpha=1;}
   for(const u of R.units)if(R.t-(u.born??-9)<1&&!u.under&&!u.sp.fly){const k=1-(R.t-u.born)/1;ctx.globalAlpha=k*.8;ctx.strokeStyle=BONE;ctx.lineWidth=2;ctx.beginPath();ctx.arc(u.x,posY(u)-12,16,0,7);ctx.stroke();ctx.globalAlpha=1;} // hatch shield
@@ -3623,7 +3635,7 @@ function netSnap(){ // host: the battle in about 3 KB of presence
     if(s.length>=975){us.push(s);s="";if(++n>=3)break;}} // ponytail: at most ~225 bugs travel; past that the rest are left off the guest's screen
   if(s)us.push(s);
   let sh="";for(const t of R.shots.slice(0,90))sh+=enc(t.x+300,2)+enc(t.y+300,2)+enc(t.sp.glue?1:t.sp.shred||t.sp.splash?2:0,1)+enc(((t.px!=null?t.x-t.px:0)+8)*4,1)+enc(((t.py!=null?t.y-t.py:0)+8)*4,1);
-  let hs="";for(const k of R.hits)if(k.life>=10&&hs.length<300)hs+=enc(k.x+300,2)+enc(k.y+300,2)+enc(Math.max(0,HITK.indexOf(k.kind)),1)+enc((k.team?1:0)|(k.big?2:0)|(k.dir<0?4:0)|(k.ax!=null?8:0),1)+enc((k.ax!=null?k.ax-k.x:0)/2+32,1)+enc((k.ay!=null?k.ay-k.y:0)/2+32,1);
+  let hs="";for(const k of R.hits)if(k.life>=10&&hs.length<300)hs+=enc(k.x+300,2)+enc(k.y+300,2)+enc(Math.max(0,HITK.indexOf(k.kind)),1)+enc((k.team?1:0)|(k.big?2:0)|(k.dir<0?4:0)|(k.ax!=null?8:0)|(k.sp?16:0),1)+enc((k.ax!=null?k.ax-k.x:0)/2+32,1)+enc((k.ay!=null?k.ay-k.y:0)/2+32,1);
   let ws="";for(const w of R.walls)ws+=enc(w.x+300,2)+enc(w.hp/w.maxHp*63,1)+enc((w.team?1:0)|(w.flash>0?2:0),1);
   const p=M.pl[1],cd={};for(const k in p.cds)if(p.cds[k]>0)cd[k]=Math.round(p.cds[k]*10)/10;const dc={};for(const k in R.disCd[1])if(R.disCd[1][k]>0)dc[k]=Math.round(R.disCd[1][k]*10)/10;
   return{t:Math.round(R.t*100)/100,n:Math.round(R.count*100)/100,ft:Math.round(R.fightT*100)/100,sh:R.shakeT,ov:R.over?1:0,w:R.winner,
@@ -3675,7 +3687,7 @@ function netApply(g){ // guest: lay the host's snapshot over the local, mirrored
   L.units=L.units.filter(u=>{if(seen.has(u.id))return true;NET.um.delete(u.id);
     if(!u.under&&!u.pupa)L.fx.push(fallen(u));return false;});
   L.shots=[];for(let i=0;i+7<=g.s.length;i+=7){const x=mx(dec(g.s,i,2)-300),y=dec(g.s,i+2,2)-300,k=dec(g.s,i+4,1),vx=-(dec(g.s,i+5,1)/4-8),vy=dec(g.s,i+6,1)/4-8;L.shots.push({x,y,px:x-vx,py:y-vy,vx,vy,sp:{glue:k===1,shred:k===2}});}
-  for(let i=0;i+8<=g.h.length;i+=8){const x=mx(dec(g.h,i,2)-300),y=dec(g.h,i+2,2)-300,fl=dec(g.h,i+5,1),k={x,y,kind:HITK[dec(g.h,i+4,1)],team:1-(fl&1),big:!!(fl&2),dir:fl&4?1:-1,life:14};
+  for(let i=0;i+8<=g.h.length;i+=8){const x=mx(dec(g.h,i,2)-300),y=dec(g.h,i+2,2)-300,fl=dec(g.h,i+5,1),k={x,y,kind:HITK[dec(g.h,i+4,1)],team:1-(fl&1),big:!!(fl&2),sp:!!(fl&16),dir:fl&4?1:-1,life:14};
     if(fl&8){k.ax=x-(dec(g.h,i+6,1)-32)*2;k.ay=y+(dec(g.h,i+7,1)-32)*2;}L.hits.push(k);}
   L.walls=[];for(let i=0;i+4<=g.wl.length;i+=4){const fl=dec(g.wl,i+3,1);L.walls.push({x:mx(dec(g.wl,i,2)-300),hp:dec(g.wl,i+2,1),maxHp:63,team:1-(fl&1),flash:fl&2?2:0,isWall:1});}
   const ef=[];for(const[id,ti,c,x,t,dur]of g.ef){const type=DISK[ti];if(!type)continue;let e=L.effects.find(o=>o.id===id);
