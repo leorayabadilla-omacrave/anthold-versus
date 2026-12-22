@@ -316,7 +316,7 @@ button.go:hover{box-shadow:5px 5px 0 var(--ink)}
 #units .card.reroll b{font:700 24px/1 var(--body)}#units .card.reroll small{display:block;font:700 10px var(--body);color:var(--muted)}
 #units .card.reroll .cfill{position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,1)*100%);background:var(--ember)}#units .card.reroll:not(.poor) .cfill{opacity:0}
 #units .card.reroll[aria-disabled=true]{opacity:.6}
-#units .hc{touch-action:none}.overlay{z-index:50}#disBanner{top:calc(74px + env(safe-area-inset-top,0px))!important;left:50%;right:auto;width:max-content;transform:translateX(-50%) skewY(-2deg)}#disBanner>div{padding:3px 0 6px!important;box-shadow:0 4px 0 var(--ember),0 -4px 0 var(--ember)!important}#disBanner.foe>div{box-shadow:0 4px 0 var(--ink),0 -4px 0 var(--ink)!important}#disBanner span{font-size:11px!important}#disBanner b{font-size:clamp(26px,4.6vw,52px)!important}.rstats{border-collapse:collapse;font:600 15px/1.3 var(--body);margin:4px 0 6px}.rstats th{text-align:left;font-weight:600;color:var(--muted);padding:3px 18px 3px 0}.rstats td{text-align:right;font-weight:700;padding:3px 0 3px 18px;font-variant-numeric:tabular-nums}.rstats thead td{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.rstats tr+tr th,.rstats tr+tr td{border-top:1px solid rgba(23,17,14,.15)}#dock #units .hc .cchips,#dock #units .hc .cdesc{display:none!important}#dock #units .hc:not(.merge) .crole{grid-row:2/4;align-self:center;font-size:15px!important}#dock #units .card.next img{width:40px!important;height:40px!important;object-fit:contain;transform:none!important;position:static!important}.deckpg .cx-head{flex-wrap:wrap}.deckpg #dkDeck{flex-wrap:wrap}.deckpg #dkDeck .slot{width:56px;height:68px}.deckpg .tc-art{overflow:hidden}.deckpg .tc-art img.art{width:100%!important;height:100%!important;border:0;border-radius:50%;object-fit:cover}#units .hc.armed{outline:3px solid var(--ember);outline-offset:2px;transform:translateY(-6px)}
+#units .hc{touch-action:none}.overlay{z-index:50}#disBanner{top:calc(74px + env(safe-area-inset-top,0px))!important;left:50%;right:auto;width:max-content;transform:translateX(-50%) skewY(-2deg)}#disBanner>div{padding:3px 0 6px!important;box-shadow:0 4px 0 var(--ember),0 -4px 0 var(--ember)!important}#disBanner.foe>div{box-shadow:0 4px 0 var(--ink),0 -4px 0 var(--ink)!important}#disBanner span{font-size:11px!important}#disBanner b{font-size:clamp(26px,4.6vw,52px)!important}.rstats{border-collapse:collapse;font:600 15px/1.3 var(--body);margin:4px 0 6px}.rstats th{text-align:left;font-weight:600;color:var(--muted);padding:3px 18px 3px 0}.rstats td{text-align:right;font-weight:700;padding:3px 0 3px 18px;font-variant-numeric:tabular-nums}.rstats thead td{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.rstats tr+tr th,.rstats tr+tr td{border-top:1px solid rgba(23,17,14,.15)}#dock #units .hc .cchips,#dock #units .hc .cdesc{display:none!important}#dock #units .hc:not(.merge) .crole{grid-row:2/4;align-self:center;font-size:15px!important}#dock #units .card.next img{width:40px!important;height:40px!important;object-fit:contain;transform:none!important;position:static!important}.deckpg .cx-head{flex-wrap:wrap}.deckpg #dkDeck{flex-wrap:wrap}.deckpg #dkDeck .slot{width:56px;height:68px}.deckpg .tc-art{overflow:hidden}.deckpg .tc-art img.art{width:100%!important;height:100%!important;border:0;border-radius:50%;object-fit:cover}
 
 #dock .card.hire{position:relative;display:grid;align-content:center;justify-items:start;gap:2px;min-width:0;padding:4px 10px;overflow:hidden}
 #dock .card.hire b{font:700 13px var(--body);text-transform:uppercase;letter-spacing:.04em}#dock .card.hire small{display:block;font:600 11px var(--body);color:var(--muted)}
@@ -524,10 +524,10 @@ html{overscroll-behavior:none}body{touch-action:pan-x pan-y}#hud,#hud *{touch-ac
 #boot{grid-column:1/-1;min-height:127px;margin:0;display:grid;place-items:center;font:600 18px var(--body)}#menu:has(#boot) :is(.foot,.net){visibility:hidden}
 #dock #units .hc.down{transform:translateY(3px) scale(.97);filter:brightness(.92);transition-duration:0s}
 #dock #units .card.reroll:not([aria-disabled=true]):active{transform:translateY(2px);box-shadow:none;background:var(--blush)}
-#dock #units .hc.merge.am .cmerge,#dock #units .hc.merge.as .csend{outline:3px solid var(--ember)}
-#dock #units .hc.merge.am .csend,#dock #units .hc.merge.as .cmerge{opacity:.45}
+
+
 #dock #units .hc.busy .cart{opacity:.45}#dock #units .hc.busy .ccost em{background:var(--ink)}
-#dock #units .hc.armed:is(.poor,.busy){outline:3px dashed var(--muted)}
+
 #dock .food.nudge{animation:nudge .25s;border-color:var(--ember)}@keyframes nudge{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 #dock #units .hc .cmerge.poor{background:#e9d49a;opacity:1;color:#4a3f36;box-shadow:none}
 @media (min-height:521px) and (pointer:fine){#dock #units .hc .cmerge{min-height:32px;font-size:14px;padding:4px 12px}#dock #units .hc .cmerge small{font-size:12px}#dock #units .hc .cbonus{display:inline!important;margin-left:8px}}
@@ -679,11 +679,11 @@ body:has(#toast:not([hidden])) #disBanner{top:calc(118px + env(safe-area-inset-t
   <div class="rules"><h2 id="pzH">How to play</h2>
   <p><b>Win.</b> Break their nest. At 0:00 both nests crumble and the healthier one wins.</p>
   <p><b>Food.</b> Cards cost food. It refills by itself up to 10, twice as fast in the last minute.</p>
-  <p><b>Play.</b> Drag a card onto your side, or tap it, then the field. Tap a card twice to send it from the nest.</p>
+  <p><b>Play.</b> Tap a card and it marches out of your nest.</p>
   <p><b>Roles.</b> ■ walkers beat ● ranged, ● beat ▲ flyers, ▲ beat ■. Many walkers can't reach flyers overhead.</p>
   <p><b>Merge.</b> Two the same? Tap the gold Merge button: +60% health and damage for each extra copy. 8-food knights can't merge.</p>
   <p><b>Stars.</b> Stars show how many were merged. Gold chevrons mark a veteran: 3 kills (2 for ants and bees), +15% health and damage.</p>
-  <p><b>Disasters.</b> Tap to aim, tap again to cast. They strike after 1 second.</p>
+  <p><b>Disasters.</b> Tap to cast. They strike after 1 second.</p>
   <p><b>Refresh.</b> ↻ swaps all 3 cards for 1 food.</p>
   <p><b>Army.</b> Big knights fill your army faster than small ones. Auto plays your cards for you.</p>
   <p class="keys"><b>Keys.</b> 1 to 3 pick a card · Shift + number merges · R refresh · A auto · P pause or resume · M sound.</p>
@@ -776,7 +776,7 @@ for(const k in SP)SP[k].id=k;
 const TRAIT={fly:1.2,splash:1.4,stun:1.15,burn:1.1,venom:1.15,lethal:1.25,shred:1.1,glue:1.15,dazzle:1.5,heal:1.6,chirp:1.4,cocoon:1.3,infest:1.3,raid:1.1,crush:1.15,
   leech:1.1,dive:1.1,charge:1.1,kick:1.05,shove:1.05,dodge:1.22,shield:1.1,steady:1.05,raptor:1.15,bigbite:1.1,burrow:1.25,leap:1.15,build:1.4,boom:1.4,toxic:1.1,grab:1.15};
 const DEPLOY={ants:{k:1.2,how:"Brood squads: each card hatches a group that marches together"},beetles:{k:.97,pupa:3.5,how:"Pupation: heavy beetles spend 3.5 seconds as a pupa before they emerge"},
-  butterflies:{k:0.7,pupa:2.5,how:"Chrysalis: butterflies emerge 2.5 seconds after hatching"},flies:{k:0.92,how:"Batches: cheap and fast"},
+  butterflies:{k:0.88,pupa:2.5,how:"Chrysalis: butterflies emerge 2.5 seconds after hatching"},flies:{k:0.84,how:"Batches: cheap and fast"},
   crickets:{k:0.9,how:"Nymphs: they hop straight out, ready to fight"},scorpions:{k:.95,how:"Stingers: armoured knights whose venom wears down whatever they hit"},
   bees:{k:0.8,cd:.7,how:"The hive: ready to fight the moment they are played"},termites:{k:1.1,how:"Builders: workers raise walls where they meet the enemy"}};
 function unitValue(sp){
@@ -888,7 +888,7 @@ const BOT_LEVELS={easy:{name:"Easy",inc:.8,think:1.2,cast:6},normal:{name:"Norma
 // every 4th attack is the species' special. Overtime at 3:00 doubles food; from 4:00 both nests crumble.
 const KC={nest:1900,round:240,ot:180,cap:12,start:150,baseInc:1,workerCost:4,workerMax:6,workerInc:.5,workerCd:2,size:100,hold:.5,gap:14,rank:3,
   pace:{walk:1.5,swing:1,dmg:1}, /* pace: walk 1.5 gets armies to the fight sooner; faster swings or harder hits (even 1.2) gave butterflies 80%+ wins */impact:4/8,special:4,specialDmg:1.75,stagger:.15,startWorkers:2,
-  elix:{max:10,start:6,base:.6},wave:{first:6,every:20,n:3},hand:3,merge:.6,mergeCost:.5,deck:8,deckCopies:3,deckDis:2,dropReach:.6,loadout:6,disLock:15,reroll:1,rerollCd:6}; // deck: 8 cards that cycle in order (up to 3 of a knight, up to 2 disasters); mergeCost: each extra merged copy costs half a card more; dropReach: how far toward midfield you can drop a knight (share of the way) // a 0-10 food bar, free insect waves, 3 dealt choices (matching knights can merge: +60% health and damage per extra copy), up to 6 boost cards
+  elix:{max:10,start:6,base:.6},wave:{first:6,every:20,n:3},hand:3,merge:.6,mergeCost:.5,deck:8,deckCopies:3,deckDis:2,loadout:6,disLock:15,reroll:1,rerollCd:6}; // deck: 8 cards that cycle in order (up to 3 of a knight, up to 2 disasters); mergeCost: each extra merged copy costs half a card more // a 0-10 food bar, free insect waves, 3 dealt choices (matching knights can merge: +60% health and damage per extra copy), up to 6 boost cards
 const isWorker=u=>!!(u.worker||u.sp.forage);
 const workerId=team=>CLASSES[M.pl[team].cls].species[0]; // a class's workers are its starter species, gathering instead of fighting
 const workersOf=team=>M.pl[team].workers||0; // workers are a count: they gather off-field, raising food income
@@ -920,15 +920,12 @@ function dealHand(p,slots){for(const j of slots)p.q.push(p.hand[j]);for(const j 
 function refreshHand(team){ // redeal all 3 choices for a little food, on a short cooldown
   const p=M.pl[team];if(!R||R.over||R.count>0||!p.hand||p.food<KC.reroll||(p.rerollT||0)>R.t)return false;
   if(NET.role==="g"){if(team===0)netOrder(["r"]);return false;}
-  p.food-=KC.reroll;p.rerollT=R.t+KC.rerollCd;dealHand(p,[0,1,2]);if(team===0){place=null;renderHand.prev=[];}sfx(team?"hatch":"pick",{x:R.bases[team].x,team});if(team===0)renderHand();return true;}
+  p.food-=KC.reroll;p.rerollT=R.t+KC.rerollCd;dealHand(p,[0,1,2]);if(team===0)renderHand.prev=[];sfx(team?"hatch":"pick",{x:R.bases[team].x,team});if(team===0)renderHand();return true;}
 const knightElix=id=>Math.max(2,Math.min(8,Math.round(SP[id].cost/10)));
 function cardCost(team,c){return c.startsWith("dis:")?DIS_ELIX[c.slice(4)]:knightElix(c);}
 const mergeCost=(base,n)=>Math.round(base*(1+KC.mergeCost*(n-1))); // +60% health and damage per extra copy for +50% price: a small reward, not a must
 const mergeN=(hand,i)=>{if(!SP[hand[i]])return 1;let n=hand.filter(c=>c===hand[i]).length;while(n>1&&mergeCost(knightElix(hand[i]),n)>KC.elix.max)n--;return n;};
 const playCost=(team,i,merge=true)=>{const p=M.pl[team],n=merge?mergeN(p.hand,i):1;return mergeCost(cardCost(team,p.hand[i]),n);};
-const dropEdge=team=>R.bases[team].x+(team?-1:1)*Math.abs(WW/2-R.bases[team].x)*KC.dropReach; // the farthest a knight can drop: most of the way to midfield, so a drop is never a free rush
-const deployX=(team,x)=>{if(x==null||!isFinite(x))return undefined;const dir=team?-1:1,lo=R.bases[team].x+dir*40,hi=dropEdge(team);
-  return dir>0?Math.max(lo,Math.min(hi,x)):Math.min(lo,Math.max(hi,x));};
 const elixRate=i=>KC.elix.base*(R.ot?2:1)*(M.pl[i].m?M.pl[i].m.food*M.pl[i].m.inc/6:1); // m.inc is 6 with no perks // a flat food rate (no workers); overtime doubles it
 const HOOK={worker:"Three per card",fire:"Burns 4 s",leafcutter:"Blocks 3 shots",army:"Grows per kill",wingedant:"Hits flyers",bullet:"Stuns 1.5 s",
  ladybug:"Heals itself",bombardier:"Hits a group",stag:"Cuts big knights",rhino:"Charge ×3",dung:"Nest ×2.5",
@@ -950,17 +947,17 @@ function cardInfo(cls,c){
 const disChips=d=>{const g=(re,ic,t,f)=>{const m=re.exec(d);return m?`<i title="${t}"><span>${ic}</span>${f(m[1])}</i>`:"";}; // a disaster's numbers, read from its description
   return g(/(\d+) damage/,"⚔","Damage",v=>v)+g(/for (\d+) s/,"⏱","Lasts",v=>v+" s")+g(/Nest: (\d+)%/,"⌂","Damage to the nest",v=>v+"%")+`<i title="It warns for 1 second before it strikes"><span>⚠</span>1 s</i>`;};
 const airShort=sp=>sp.air||sp.fly?"yes":sp.cls==="ants"?"ladder":sp.cls==="crickets"?"pounce":(sp.reach||0)>=40?"low":sp.cls==="termites"?"wall":"no"; // short anti-air word for the card; the tooltip has the full sentence
-function playCard(team,i,merge=true,x,lane){ // play the i-th card at spot x (none: from the nest); with merge, matching knights play as one (the bot always merges, you choose); every card used goes to the back of the deck
+function playCard(team,i,merge=true){ // play the i-th card, out of the nest; with merge, matching knights play as one (the bot always merges, you choose); every card used goes to the back of the deck
   const p=M.pl[team],c=p.hand&&p.hand[i],you=team===0&&!p.bot&&!botThink.on;if(!c||!R||R.over)return false;
-  if(R.count>0){if(you&&NET.role!=="g"&&R.t===0){R.first=[i,merge,x,lane];place=null;renderHand();toast("Ready! Goes in on Fight");}else if(you)toast("Wait for Fight!");return false;} // ordered during the opening count: it goes in on Fight
-  if(NET.role==="g"){if(team!==0||p.lockT&&R.t<p.lockT[i])return false;p.lockT=p.lockT||[0,0,0];p.lockT[i]=R.t+.25;place=null;netOrder(["p",i,merge?1:0,x==null?-1:Math.round(mx(x)),lane??-1]);renderHand();return true;} // online guest: the host plays it from its copy of this hand
+  if(R.count>0){if(you&&NET.role!=="g"&&R.t===0){R.first=[i,merge];renderHand();toast("Ready! Goes in on Fight");}else if(you)toast("Wait for Fight!");return false;} // ordered during the opening count: it goes in on Fight
+  if(NET.role==="g"){if(team!==0||p.lockT&&R.t<p.lockT[i])return false;p.lockT=p.lockT||[0,0,0];p.lockT[i]=R.t+.25;netOrder(["p",i,merge?1:0]);renderHand();return true;} // online guest: the host plays it from its copy of this hand
   if(p.lockT&&R.t<p.lockT[i])return false;const say=you?toast:()=>{};
   const cost=playCost(team,i,merge),n=merge?mergeN(p.hand,i):1;if(p.food<cost){if(you){toast(blockWhy(i,merge));foodNudge();}return false;}
   if(c.startsWith("dis:")){const k=c.slice(4);p.dis[k]=1;R.disCd[team][k]=0;if(!cast(team,k)){say("Two disasters are already waiting");return false;}}
-  else{if(capFull(team,c,n)){say("Your army is full: wait for a knight to fall");return false;}if(x!=null){const dx=deployX(team,x);for(let k=0;k<12;k++)R.puffs.push({x:dx+(Math.random()-.5)*36,y:groundY(dx)+LANE_DY[lane??2]-2,vx:k&1?(k&2?3:-3):(Math.random()-.5)*2.6,vy:-Math.random()*1.4,life:30,d:1});}
-    for(const u of spawn(team,c,deployX(team,x),lane)){u.star=n;if(n>1){u.maxHp*=1+KC.merge*(n-1);u.hp=u.maxHp;gold(u);R.waves.push({x:u.x,team,t:0});SHOUT(u.x,posY(u)-150,"Merged!",team,{big:true,word:true});sfx("vet",{x:u.x,team});}}if(n>1&&team===0)toast(`${SP[c].name} ×${n}: merged into one stronger ${SP[c].n>1?"squad":"knight"}`);}
-  p.food-=cost;if(you)buzz(n>1?[15,40,25]:15);{const dealt=[i,...p.hand.map((h,j)=>j!==i&&h===c?j:-1).filter(j=>j>=0)].slice(0,n);dealHand(p,dealt);p.lockT=p.lockT||[0,0,0];for(const j of dealt){p.lockT[j]=R.t+.25;if(team===0&&renderHand.prev)renderHand.prev[j]=null;}}sfx("hatch",{x:deployX(team,x)??R.bases[team].x,team});
-  if(team===0){place=null;renderHand();}return true;}
+  else{if(capFull(team,c,n)){say("Your army is full: wait for a knight to fall");return false;}
+    for(const u of spawn(team,c)){u.star=n;if(n>1){u.maxHp*=1+KC.merge*(n-1);u.hp=u.maxHp;gold(u);R.waves.push({x:u.x,team,t:0});SHOUT(u.x,posY(u)-150,"Merged!",team,{big:true,word:true});sfx("vet",{x:u.x,team});}}if(n>1&&team===0)toast(`${SP[c].name} ×${n}: merged into one stronger ${SP[c].n>1?"squad":"knight"}`);}
+  p.food-=cost;if(you)buzz(n>1?[15,40,25]:15);{const dealt=[i,...p.hand.map((h,j)=>j!==i&&h===c?j:-1).filter(j=>j>=0)].slice(0,n);dealHand(p,dealt);p.lockT=p.lockT||[0,0,0];for(const j of dealt){p.lockT[j]=R.t+.25;if(team===0&&renderHand.prev)renderHand.prev[j]=null;}}sfx("hatch",{x:R.bases[team].x,team});
+  if(team===0)renderHand();return true;}
 
 // ======================= boost cards: the collection =======================
 // Cards you collect and bring into battle (up to 6). Universal cards boost any class; the rest only their own class.
@@ -993,7 +990,7 @@ function saveLoadout(cls,d){try{localStorage.setItem("anthold-loadout-"+cls,JSON
 const randomLoadout=cls=>boostsFor(cls).sort(()=>Math.random()-.5).slice(0,KC.loadout).map(b=>b.id);
 function setOrder(team,k){if(!R||!(k==="advance"||k==="hold"))return;R.order[team]=k;if(team===0){say(0,k==="advance"?"Advance! The army marches on their nest":"Hold the line!");if(typeof renderOrder==="function")renderOrder();}}
 // ======================= match state =======================
-let M=null,R=null,state="menu",aim=null,paused=false,place=null,drag=null;
+let M=null,R=null,state="menu",aim=null,paused=false,drag=null;
 const mkPlayer=(cls,team)=>({cls,team,ups:{},dis:{},food:40,cds:{},bot:team===1,pts:0,tac:{},tacLv:{},free:0});
 const CLASS_TUNE={bees:-.07,butterflies:-.04,ants:.04,crickets:.02,termites:.08,flies:.08};
 function mods(p){ // class perks plus whatever power-ups this player has drafted; worked out once per tick in a match
@@ -1036,7 +1033,7 @@ function startRound(preview){
   M.pl[0].auto=autoOn&&NET.role!=="g";if(NET.role==="g"&&autoOn)setTimeout(()=>netOrder(["a",1]),500);
   M.pl.forEach((p,i)=>{p.food=KC.elix.start;p.cds={};p.free=0;p.ups={};p.dis={};p.tac={};
     if(!p.boosts)p.boosts=i===0&&!p.bot?loadLoadout(p.cls):(p.bot&&M.diff!=="hard"?["jelly","edge","march"]:randomLoadout(p.cls)).slice(0,i&&M.pl[0].boosts?M.pl[0].boosts.length:KC.loadout); // only the hard bot brings rare relics
-    if(!deckOk(p.cls,p.deck))p.deck=i===0&&!p.bot?loadDeck(p.cls):botDeck(p.cls);p.rerollT=0;shuffleDeck(p);});place=null;
+    if(!deckOk(p.cls,p.deck))p.deck=i===0&&!p.bot?loadDeck(p.cls):botDeck(p.cls);p.rerollT=0;shuffleDeck(p);});
   R.bases.forEach((b,i)=>{b.max=b.hp=KC.nest*mods(M.pl[i]).nest;});
   for(const p of M.pl)p.workers=0;
   CAM.x=WW;CAM.hold=0;pan=null;dropBake();show(null);renderDock();state="play";paused=false;aim=null;
@@ -1176,7 +1173,7 @@ function headroom(sp){ // empty share of a knight's frame above its head, read o
   if(HEADS[sp.id]!=null)return HEADS[sp.id];let c=animSprite(sp,0,0);if(!c)return 0;
   {const m=document.createElement("canvas");if(m.getContext("2d",{willReadFrequently:true}))c=poseBig(walkCanvas(sp,m),sp.id,0,{s:0});} // measured on a canvas kept in memory: reading one back from the graphics chip froze the game as each species first appeared
   try{const d=c.getContext("2d").getImageData(0,0,c.width,c.height).data,w=c.width;for(let y=0;y<c.height;y++){let n=0;for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>120)n++;if(n>w*.06)return HEADS[sp.id]=y/c.height;}}catch(e){}return HEADS[sp.id]=0;}
-const liftOf=(u,g)=>Math.min(u.alt,Math.max(30,g-VIEW.topY-18-165*Math.pow(u.sp.size||1,.6)*grow(u))); // as high as it flies, but its health bar stays under the score strip
+const liftOf=(u,g)=>Math.min(u.alt,Math.max(30,g-VIEW.topY-18-165*Math.pow(u.sp.size||1,.6)*depthK(u)*grow(u))); // as high as it flies, but its health bar stays under the score strip
 function posY(u){const g=groundY(u.x)+laneY(u);return u.sp.fly&&!u.cocoon?g-liftOf(u,g)+Math.sin(R.t*3+u.bob)*4*Math.max(0,Math.min(1,(u.alt-4)/40)):u.under?g+10:g;}
 
 function hurt(t,amt,src,kind){ // kind: "hit" (armor applies), "dot", "dis" (disaster); gives back the health really taken, -1 for a dodge
@@ -1240,10 +1237,10 @@ function auraBuffs(){ // chirp, dazzle, pollinate and swarm, recomputed every fr
 }
 
 const laneOk=(u,e)=>isAir(u)||isAir(e)||u.lane==null||e.lane==null||Math.abs(u.lane-e.lane)<=(u.sp.range>40?1:0);
-const chest=o=>posY(o)+(o.row||0)-(isTroop(o.sp)?70*Math.pow(o.sp.size||1,.6):14); // where a blow lands on the drawn knight (drawing only)
+const chest=o=>posY(o)+(o.row||0)-(isTroop(o.sp)?49*Math.pow(o.sp.size||1,.6):14); // where a blow lands on the drawn knight (drawing only)
 const SHOUT=(x,y,n,team,o)=>{if(R.pops.length>=24)return;const p={x,y,n,t:R.t,team,...o},near=R.pops.filter(q=>Math.abs(q.x-x)<(p.word?90:34)&&R.t-q.t<(p.word?.7:.35)); // numbers and words step aside for each other
   if(p.word&&near.some(q=>q.word))return;for(let k=0;k<3&&near.some(q=>Math.abs(q.y-p.y)<24);k++)p.y-=24;R.pops.push(p);};
-const BODY=34; // half a knight's drawn width: foes meet weapon to weapon instead of melting into one blob
+const BODY=26; // half a knight's drawn width: foes meet weapon to weapon instead of melting into one blob
 function pickTarget(u){ // nearest enemy in reach, roughly ahead; walls block walkers; the nest last
   const reach=u.sp.range+(u.sp.size||1)*20,nb=R.bases[1-u.team],atNest=Math.abs(nb.x-u.x)<NEST.r+reach;let best=null,bd=1e9;
   for(const e of R.units){
@@ -1297,7 +1294,7 @@ function land(u,t,d){ // effects once the blow (or the projectile) arrives
   if(u.special&&u.x!=null&&!u.sp.fly&&u.sp.range<=40)for(const i of[-26,-10,10,26])R.puffs.push({x:u.x+(u.sx||0)+i,y:posY(u)-2,vx:Math.sign(i)*.9,vy:-.25,life:26});
   if(t.atk&&!t.atk.hit&&d>t.maxHp*KC.stagger)t.atk=null; // a heavy blow knocks a wind-up out of its hands
   if(u.special&&stoppable)t.st.stun=Math.max(t.st.stun||0,.5);
-  if(!miss){R.hits.push({x:tx-(u.sp.range<=40?u.dir*14:0),y:chest(t),g:posY(t)+(t.row||0),team:u.team,life:14,kind,dir:u.dir,big:d>=18||!!u.special,sp:!!u.special,ax:u.sp.range>40||u.x==null?null:u.x+(u.sx||0)+u.dir*(u.sp.id==="bombardier"?52:14),ay:u.x!=null?chest(u)-(u.sp.id==="bombardier"?8:0):null}); // a blow lands on the breastplate
+  if(!miss){R.hits.push({x:tx-(u.sp.range<=40?u.dir*14:0),y:chest(t),g:posY(t)+(t.row||0),team:u.team,life:14,kind,dir:u.dir,big:d>=18||!!u.special,sp:!!u.special,ax:u.sp.range>40||u.x==null?null:u.x+(u.sx||0)+u.dir*(u.sp.id==="bombardier"?39:10),ay:u.x!=null?chest(u)-(u.sp.id==="bombardier"?8:0):null}); // a blow lands on the breastplate
     if(WEAPON(u.sp)==="toss"&&!isAir(t))t.toss=16;t.kbv=(t.kbv||0)+u.dir*Math.min(7,2+d*.15);} // an impact burst and a shove
   if(u.sp.burn)t.st.burn=4;
   if(u.sp.stun&&stoppable)t.st.stun=Math.max(t.st.stun||0,1.5);
@@ -1379,7 +1376,7 @@ function stepUnits(){
   R.units=R.units.filter(u=>!u.dead);
 }
 
-const MUZ={monarch:[45,78],morpho:[70,45],hawkmoth:[50,80],atlas:[45,80],nasute:[38,108],vinegaroon:[57,130],bombardier:[40,70]}; // the bow, wand or nozzle: forward and up from the feet
+const MUZ={monarch:[32,55],morpho:[49,32],hawkmoth:[35,56],atlas:[32,56],nasute:[27,76],vinegaroon:[40,91],bombardier:[28,49]}; // the bow, wand or nozzle: forward and up from the feet
 const shotXY=s=>{if(!s.src||!s.D0)return[s.x,s.y];const m=MUZ[s.sp.id]||[8,6],q=Math.max(0,1-7*(90-s.life)/s.D0),A=s.sp.glue||s.sp.shred||s.sp.splash?22:s.sp.guard?0:10; // drawing only; q: share of the flight left
   return[s.x+(s.src.dir||0)*(m[0]-8)*q+s.X0*q+(s.t.sx||0)*(1-q),s.y-(m[1]-6-(s.src.row||0))*q-(s.t.sp?posY(s.t)-6-chest(s.t):0)*(1-q)-A*Math.sin(Math.PI*q)];};
 function drawShots(){for(const s of R.shots){const[x,y]=shotXY(s),T=s.px==null?[x,y]:shotXY({...s,x:s.x-3*(s.x-s.px),y:s.y-3*(s.y-s.py),life:s.life+3}),acid=s.sp.shred||s.sp.splash,z=(s.spc?1.3:1)*(s.sp.guard?.75:1),core=s.spc?"#ffd257":TEAMC[s.team||0];
@@ -1574,16 +1571,11 @@ function cast(team,type){ // a disaster card: queue it (warning first); false wh
 function stepEffects(){const eng=disEngine();eng.advance(DT);R.effects=eng.active&&eng.active.phase==="active"?[eng.active]:[];}
 
 // ======================= the bot =======================
-function botX(team,c,ln){ // where the bot drops a knight: easy always uses the nest; otherwise meet the closest threat on its half, or join the front, ranged knights a step behind
-  const sp=SP[c];if(!sp||M.diff==="easy")return undefined;const dir=team?-1:1,b=R.bases[team].x,d=u=>(u.x-b)*dir,back=sp.range>40?150:50;
-  const foes=R.units.filter(u=>u.team!==team&&!u.dead&&!isWorker(u)&&(ln==null||isAir(u)||u.lane===ln)&&d(u)<Math.abs(WW/2-b));
-  if(foes.length)return b+dir*(Math.min(...foes.map(d))-back);
-  const mine=R.units.filter(u=>u.team===team&&!u.dead&&!isWorker(u)&&(ln==null||u.lane===ln));return mine.length?b+dir*(Math.max(...mine.map(d))-back):undefined;}
 function botThink(team){
   const p=M.pl[team],e=1-team,cls=CLASSES[p.cls],mine=R.units.filter(u=>u.team===team&&!u.dead&&!isWorker(u)),theirs=R.units.filter(u=>u.team===e&&!u.dead&&!isWorker(u));
   const near=theirs.filter(u=>Math.abs(u.x-R.bases[team].x)<450).length,want={easy:3,normal:5,hard:6}[M.diff]||5;
   // the order: hold until the army is worth clearly more than theirs (or overtime), and always hold when they are at the door
-  const hand=p.hand||[],play=i=>{const ln=0;return playCard(team,i,true,botX(team,hand[i],ln),ln);},can=i=>p.food>=playCost(team,i)&&(SP[hand[i]]?!capFull(team,hand[i],mergeN(hand,i)):disReady(team,hand[i]));
+  const hand=p.hand||[],play=i=>playCard(team,i),can=i=>p.food>=playCost(team,i)&&(SP[hand[i]]?!capFull(team,hand[i],mergeN(hand,i)):disReady(team,hand[i]));
   if(theirs.length>=5||near>=3){const d=hand.findIndex((c,i)=>c.startsWith("dis:")&&can(i));if(d>=0){play(d);return;}} // a disaster on a real force
   const fc=[0,0,0];for(const u of theirs)fc["wfr".indexOf(roleOf(u.sp))]++;const dom=fc.some(Boolean)?"wfr"[fc.indexOf(Math.max(...fc))]:null;
   const flyers=theirs.filter(isAir).length,aa=mine.filter(u=>reachOf(u)>=90).length;
@@ -1663,7 +1655,7 @@ function update(){
   });
   M.pl.forEach((p,i)=>{if(p.bot&&(R.botT-=0)<=1e9){}});
   if(R.t>=R.waveT){R.waveT+=KC.wave.every;for(let i=0;i<2;i++)for(let k=0;k<KC.wave.n;k++)spawn(i,"bug_"+M.pl[i].cls,R.bases[i].x+(i?-1:1)*(40+k*16),k%LANES);if(R.waveT===KC.wave.first+2*KC.wave.every)say(-1,"Small insects join both sides for free every 20 seconds");} // a free insect wave from each nest
-  if((R.botT-=DT)<=0){R.botT=BOT_LEVELS[M.diff].think;for(const p of M.pl)if(p.bot||p.auto&&!(p.team===0&&(drag||place&&R.t-(place.t??R.t)<4))){botThink.on=1;botThink(p.team);botThink.on=0;}} // Auto: the bot's brain plays your side
+  if((R.botT-=DT)<=0){R.botT=BOT_LEVELS[M.diff].think;for(const p of M.pl)if(p.bot||p.auto&&!(p.team===0&&drag)){botThink.on=1;botThink(p.team);botThink.on=0;}} // Auto: the bot's brain plays your side
   stepEffects();stepUnits();stepShots();stepBases();
   for(const u of R.units){{const L=LANE_DY[u.lane??2];u.ly=u.ly==null?L:u.ly+(L-u.ly)*.12;}const d=u.prevX!=null?u.x-u.prevX:0;if(d*u.dir<-.3&&!isWorker(u))u.pushT=R.t;u.prevX=u.x;} // shoved back by a blow, a gale or a twister
   cosmetics();for(const u of R.units){if(u.kbv)u.kbv*=.78;if(u.toss>0)u.toss--;}
@@ -1705,7 +1697,7 @@ function endRound(w){
 const KRES=4,INKC="#17110e",EMBER="#cf3d26",BONE="#f6eed3",PAPER="#ebe2c0",TEAMC=["#2f78d6",EMBER]; // team colours: blue is always you, red always them
 const isTroop=sp=>!sp.bug&&sp.id!=="maggot"&&!sp.forage; // a played knight: not a free wave insect, a maggot or a forager
 const LANES=1,LANE_DY=[0,0,0]; // one path; the arena's ground line is where the feet, the nests and the effects all stand
-const laneY=u=>u.ly??LANE_DY[u.lane??2],depthK=u=>1;
+const laneY=u=>u.ly??LANE_DY[u.lane??2],depthK=u=>.7; // how big every knight is drawn: its body, shadow, ring and stride together
 const fallen=u=>{const l=ANIM_PNG[u.sp.id]?90:50;return{x:u.x+(u.sx||0),y:posY(u),sx:u.x+(u.sx||0),sy:posY(u)+dep(u)-laneY(u),gy:groundY(u.x)+dep(u),px:3.5*depthK(u)*grow(u),st:u.stA||0,ph:u.stride||0, // where, how big and in what stance it fell
   team:u.team,vx:(Math.random()-.5)*2,vy:-3,rot:0,life:l,l0:l,sp:u.sp,dir:u.dir,vet:u.vet,air:altOf(u)>12};};
 const dep=u=>laneY(u)+(u.row||0); // a little depth per walker, so a crowd stands in ranks instead of one blob
@@ -2727,7 +2719,7 @@ function draw(){
     {const hk=fl?Math.max(.3,1-altOf(u)/160):1,sz=depthK(u)*Math.pow(u.sp.size||1,.6)*grow(u),gy=groundY(u.x)-1+dep(u); // the one shadow every knight casts (the sprites carry none): sized to the knight, fading as a flyer climbs
      ctx.fillStyle="rgba(23,17,14,.13)";ctx.globalAlpha=hk;ctx.beginPath();ctx.ellipse(u.x+(u.kbv||0),gy,32*sz*hk,7*sz*hk,0,0,7);ctx.fill();
      ctx.fillStyle="rgba(23,17,14,.2)";ctx.beginPath();ctx.ellipse(u.x+(u.kbv||0),gy,21*sz*hk,4.4*sz*hk,0,0,7);ctx.fill();ctx.globalAlpha=1;}
-    if(isTroop(u.sp)){const hk=fl?Math.max(.6,1-altOf(u)/160):1,gw=grow(u),rx=31*Math.pow(u.sp.size||1,.6)*gw*hk,ry=7*gw*hk,gy=groundY(u.x)-1+dep(u),rgx=u.x+(u.kbv||0),ring=(a,b,w,c)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(rgx,gy,a,b,0,0,7);ctx.stroke();};
+    if(isTroop(u.sp)){const hk=fl?Math.max(.6,1-altOf(u)/160):1,gw=depthK(u)*grow(u),rx=31*Math.pow(u.sp.size||1,.6)*gw*hk,ry=7*gw*hk,gy=groundY(u.x)-1+dep(u),rgx=u.x+(u.kbv||0),ring=(a,b,w,c)=>{ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(rgx,gy,a,b,0,0,7);ctx.stroke();};
       ctx.fillStyle=TEAMC[u.team];ctx.globalAlpha=.45*hk;ctx.beginPath();ctx.ellipse(rgx,gy,rx,ry,0,0,7);ctx.fill();ctx.globalAlpha=hk;ring(rx,ry,5.5,INK);ring(rx,ry,3,TEAMC[u.team]);if(u.star>1)ring(rx+5,ry+2,2,"#e2b33c"); // knights look alike on both sides: a dark-edged team ring at their feet, gold round a merged one
       ctx.fillStyle=TEAMC[u.team];ctx.strokeStyle=INK;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(rgx+u.dir*(rx+11),gy);ctx.lineTo(rgx+u.dir*(rx+1),gy-5);ctx.lineTo(rgx+u.dir*(rx+1),gy+5);ctx.closePath();ctx.fill();ctx.stroke();ctx.globalAlpha=1;} // and a point the way it faces
     const qx=u.x+u.dir*(ranged?-lunge*2:lunge*5-wind*2)+jit+(u.kbv||0),ol=[]; // no team halo round the knight: it buried the art; the ring at its feet says whose it is
@@ -2935,15 +2927,6 @@ function drawOver(){ // drawn after the bug sprites, so impacts and the countdow
   for(const u of R.units)if(R.t-(u.born??-9)<1&&!u.under&&!u.sp.fly&&!(u.pupa>0)&&Math.abs(u.x-R.bases[u.team].x)<160){ctx.globalAlpha=1-(R.t-u.born);for(const[w,c]of[[4.5,INK],[2.2,BONE]]){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.ellipse(u.x,posY(u)+(u.row||0),36,10,0,0,7);ctx.stroke();}ctx.globalAlpha=1;} // hatch shield
   if(state==="play"&&R.order&&R.order[0]==="hold"){const x=holdX(0),g=groundY(x),on=R.order[0]==="hold";ctx.save();ctx.globalAlpha=on?.75:.3;ctx.setLineDash([6,6]);ctx.strokeStyle=INK;ctx.lineWidth=2; // your hold line
     ctx.beginPath();ctx.moveTo(x,g+4);ctx.lineTo(x,g-90);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=INK;ctx.font="700 13px 'Barlow Condensed',sans-serif";ctx.textAlign="center";ctx.fillText("hold line",x,g-96);ctx.restore();}
-  if(state==="play"&&place&&!R.over&&!SP[M.pl[0].hand[place.i]]){const c=M.pl[0].hand[place.i],t="Tap again or tap the field to cast";drawStrike((c||"").slice(4),0,clock); // a disaster in hand: who it will hit
-    ctx.save();ctx.textAlign="center";ctx.font="700 26px 'Barlow Condensed',sans-serif";ctx.lineJoin="round";ctx.lineWidth=6;ctx.strokeStyle=INK;const y=groundY(CAM.x)-150;ctx.strokeText(t,CAM.x,y);ctx.fillStyle=BONE;ctx.fillText(t,CAM.x,y);ctx.restore();}
-  else if(state==="play"&&place&&!R.over){const h=dropEdge(0),mn=place.merge?mergeN(M.pl[0].hand,place.i):1,bad=R.count<=0&&blockWhy(place.i,place.merge);ctx.save();ctx.globalAlpha=.22;ctx.fillStyle=INK;ctx.fillRect(h,0,WW-h,WH); // the far side, where you can't drop
-    ctx.globalAlpha=.85;ctx.setLineDash([8,6]);ctx.strokeStyle=BONE;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(h,0);ctx.lineTo(h,WH);ctx.stroke();ctx.setLineDash([]);
-    for(let l=0;l<LANES;l++){const hot=l===place.lane&&place.x!=null;ctx.globalAlpha=hot?.7:.5;ctx.fillStyle=bad?EMBER:"#ffd257";ctx.beginPath();const x0=R.bases[0].x+40;for(let xx=x0;xx<=h;xx+=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]-15);for(let xx=h;xx>=x0;xx-=20)ctx.lineTo(xx,groundY(xx)+LANE_DY[l]+15);ctx.closePath();ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.stroke();} // where you can drop a knight
-    {const free=place.x==null,x=free?(R.bases[0].x+40+h)/2:deployX(0,place.x),g=groundY(x)+LANE_DY[place.lane??2];ctx.globalAlpha=free?.5:.9;ctx.fillStyle=bad?EMBER:"#ffd257";ctx.beginPath();ctx.ellipse(x,g,30,9,0,0,7);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.stroke();
-      {const sp=SP[M.pl[0].hand[place.i]],im=sp&&(animSprite(sp,0,0)||bugSprite(sp,1));if(im){const z=3.5*(1+.15*(mn-1)),h=im.height/(im.k||1)*z,w=im.width/(im.k||1)*z;ctx.globalAlpha=free||bad?.4:.72;ctx.drawImage(im,x-w/2,g-h+4,w,h);
-        const n=mn>1?"★".repeat(mn):sp.n>1?"×"+sp.n:"";if(n){ctx.globalAlpha=.95;ctx.font="700 18px 'Barlow Condensed',sans-serif";ctx.textAlign="center";ctx.lineWidth=4;ctx.strokeText(n,x+34,g-60);ctx.fillStyle="#ffd257";ctx.fillText(n,x+34,g-60);ctx.lineWidth=2;}ctx.globalAlpha=.9;}} // the knight itself, where it will land
-      if(!free){ctx.beginPath();ctx.moveTo(x,g);ctx.lineTo(x,g-80);ctx.stroke();}}ctx.restore();}
   drawTunnels(clock);drawDisasters(calm?0:clock);
   if(state==="rend"&&$("rend").hidden){ctx.save();ctx.translate(CAM.x,(VIEW.mid*DPR()-oy)/scale-30);ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="120px 'Rubik Dirt', Impact, sans-serif"; // the word before the result card
     const n=R.winner===0?"Victory!":R.winner===1?"Defeat":"Draw";ctx.lineJoin="round";ctx.lineWidth=10;ctx.strokeStyle=BONE;ctx.strokeText(n,0,0);ctx.fillStyle=R.winner===0?TEAMC[0]:EMBER;ctx.fillText(n,-6,5);ctx.fillStyle=INK;ctx.fillText(n,0,0);ctx.restore();}
@@ -2988,19 +2971,19 @@ function renderDock(){
   $("clashBox").innerHTML=`<b id="ordT">Army</b><span id="ordF"></span>`;renderHand();
 }
 function renderHand(){ // your 3 cards: cost, art, stats and what it does; matching knights show the merge
-  const p=M.pl[0],box=$("units");if(!p.hand||drag&&drag.moved)return;box.innerHTML=""; // never under a finger
+  const p=M.pl[0],box=$("units");if(!p.hand)return;box.innerHTML="";
   const prev=renderHand.prev||[];renderHand.prev=[...p.hand]; // cards that changed since the last draw deal in
-  if(place&&prev[place.i]!==p.hand[place.i])place=null; // the picked card left the hand
+
   p.hand.forEach((c,i)=>{const f=cardInfo(p.cls,c),n=mergeN(p.hand,i),b=document.createElement("button");b.className="card hc"+(n>1?" merge":"")+(c.startsWith("dis:")?" dis":"");b.id="h_"+i;
     b.setAttribute("aria-label",`${f.name}, ${f.role.replace(/<[^>]*>|[■●▲]/g,"").trim()}, ${cardCost(0,c)} food${n>1?`. You hold ${n}: Shift+${i+1} merges them`:""}`);b.title=f.title+(n>1?` You hold ${n}: press Merge (or Shift+${i+1}) to play them as one knight with +${Math.round(KC.merge*(n-1)*100)}% health and damage.`:"");
     b.innerHTML=`<span class="ccost"><em class="ec"></em></span><span class="cart"><img class="${f.pix?"pix":"art"}" src="${f.img}" alt=""></span><span class="cbody"><b><kbd>${i+1}</kbd>${f.name}</b><span class="crole">${f.role}</span>${f.chips?`<span class="cchips">${f.chips}</span>`:""}<span class="cdesc">${f.desc}</span><span class="chook">${f.hook}</span></span>`+
       (n>1?`<span class="cmerge" title="Play all ${n} as one knight: +${Math.round(KC.merge*(n-1)*100)}% health and damage"><em>Merge ×${n}</em> <small><i class="mt">${playCost(0,i,true)} food</i> <s>${playCost(0,i,false)*n}</s></small><span class="cbonus">♥ ${Math.round(f.hp*(1+KC.merge*(n-1)))} · ⚔ ${Math.round(f.dmg*(1+KC.merge*(n-1)))} · +${Math.round(KC.merge*(n-1)*100)}%</span></span><span class="csend">Send 1</span>`:"")+`<i class="cfill"></i>`;
-    b.style.setProperty("--cc",SIGIL[p.cls].col);if(prev[i]!==c)b.classList.add("deal");if(place&&place.i===i)b.classList.add("armed",place.merge?"am":"as");
-    b.onpointerdown=e=>{if(e.button>0||drag&&!e.isPrimary)return; // one finger owns the card; a lone new finger replaces a stale drag, so cards never lock up
+    b.style.setProperty("--cc",SIGIL[p.cls].col);if(prev[i]!==c)b.classList.add("deal");
+    b.onpointerdown=e=>{if(e.button>0||drag&&!e.isPrimary)return; // one finger owns the card; a lone new finger replaces a stale press, so cards never lock up
       const mg=b.querySelector(".cmerge"),mr=!!mg&&(e.pointerType==="mouse"?mg.contains(e.target):e.clientX>=mg.getBoundingClientRect().left-4); // touch: the whole right part of the card merges
-      drag={id:e.pointerId,i,merge:mr,sx:e.clientX,sy:e.clientY,t:performance.now(),was:place&&place.i===i?place:null,moved:false,out:false};
+      drag={id:e.pointerId,i,merge:mr,sx:e.clientX,sy:e.clientY,t:performance.now()};
       audioInit();sfx("pick");buzz(8);b.classList.add("down");};
-    b.onclick=e=>{if(e.detail===0)armCard(i,e.shiftKey||!!e.target.closest(".cmerge"));}; // keyboard activation; taps and drags go through pointer events
+    b.onclick=e=>{if(e.detail===0&&state==="play"&&!paused)playCard(0,i,e.shiftKey||!!e.target.closest(".cmerge"));}; // keyboard activation; taps go through pointer events
     box.appendChild(b);});
   if(p.next){const f=cardInfo(p.cls,p.next),nx=document.createElement("div");nx.className="card next";nx.title="Next card: "+f.name;nx.innerHTML=`<small>Next ${cardCost(0,p.next)}</small><img class="${f.pix?"pix":"art"}" src="${f.img}" alt="${f.name}">`;box.appendChild(nx);}
   const rb=document.createElement("button");rb.className="card reroll";rb.id="hRe";rb.title=`Refresh: deal 3 new choices (${KC.reroll} food, then ${KC.rerollCd} s to recharge). Key R`;
@@ -3089,10 +3072,10 @@ function coach(){
   const el=$("coach"),p=M&&M.pl[0];if(!el)return;if(state!=="play"||coach.step>=9||!R||p.auto){if(!el.hidden)el.hidden=true;return;}
   const s=coach.step,next=n=>{coach.step=n;coach.t=R.t;},pair=p.hand.some((c,i)=>mergeN(p.hand,i)>1);
   if(s>=2&&!coach.mg&&pair&&!coach.mt)coach.mt=R.t;if(coach.mt&&!coach.mg&&(!pair||R.t-coach.mt>8))coach.mg=1; // the merge line shows while there is a pair to merge
-  if(s===0&&place)next(1);else if(s===1&&!place)next(R.made[0]>0?2:0);else if(s===0&&R.made[0]>0)next(2);else if((s===2||s===3)&&R.t-coach.t>7)next(s+1);
+  if(s===0&&R.made[0]>0)next(2);else if((s===2||s===3)&&R.t-coach.t>7)next(s+1);
   else if(s===4&&(coach.mg&&R.t-coach.t>10||R.t-coach.t>120)){next(9);coach.done=1;pref("met","1");toast("Full rules: press Pause");}
   const t=coach.step<9&&coach.mt&&!coach.mg?"Two alike! Tap the gold MERGE button for one stronger knight":
-    [R.first?"":"Tap a knight card","Now tap your side of the field to drop your knight","Cards cost food. It refills on the left, so keep sending knights","Break their nest before they break yours",R.t-coach.t<10?"■ beats ●, ● beats ▲, ▲ beats ■":""][coach.step]||"";
+    [R.first?"":"Tap a knight card to send it in","","Cards cost food. It refills on the left, so keep sending knights","Break their nest before they break yours",R.t-coach.t<10?"■ beats ●, ● beats ▲, ▲ beats ■":""][coach.step]||"";
   if(el.textContent!==t)el.textContent=t;if(el.hidden===!!t)el.hidden=!t;}
 coach.step=9;coach.done=(()=>{try{return!!localStorage.getItem("anthold-met");}catch(e){return false;}})();
 // class cards show the knight from each class sheet (knights/final), cropped to the knight half
@@ -3760,53 +3743,30 @@ function draftScreen(){
 
 // ======================= input =======================
 function world(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left-ox)/scale,(e.clientY-r.top-oy)/scale];}
-// place: a picked card waiting for a spot {i,merge,x}; drag: a card under a finger
+// a tap on a card sends it from the nest at once. drag: the card under a finger {id,i,merge,sx,sy,t}
 function blockWhy(i,merge){const p=M.pl[0],c=p.hand[i],cost=playCost(0,i,merge); // why a card can't be played right now, in words
   if(!disReady(0,c))return"Two disasters are already waiting";
   if(p.food<cost)return`Need ${cost} food: ready in ${Math.ceil((cost-p.food)/elixRate(0))} s`;
   return SP[c]&&capFull(0,c,merge?mergeN(p.hand,i):1)?"Army full: wait for a knight to fall":"";}
 function foodNudge(){const f=document.querySelector("#dock .food");f.classList.remove("nudge");void f.offsetWidth;f.classList.add("nudge");setTimeout(()=>f.classList.remove("nudge"),400);}
-function armCard(i,merge){const p=M.pl[0],c=p.hand&&p.hand[i];if(!c||state!=="play")return;
-  if(place&&place.i===i&&place.merge===merge){playCard(0,i,merge);return;} // tapped twice: send it from the nest (a disaster: cast it)
-  place={i,merge,x:null,t:R.t};const why=R.count>0?"":blockWhy(i,merge);
-  if(why){toast(why);if(why.startsWith("Need"))foodNudge();}
-  else if(SP[c]&&coach.step>=9&&!pref("tip-drop")){pref("tip-drop","1");toast("Tap the field to drop it. Tap the bar below to put it back.");}
-  renderHand();}
-function dropAt(e,i,merge){const[x,y]=world(e);if(!SP[M.pl[0].hand[i]])return playCard(0,i,merge); // a disaster needs no spot
-  if(x>WW/2){toast("Too far: drop on your side");return false;}return playCard(0,i,merge,x,laneAt(x,y));}
-const laneAt=(x,y)=>{let b=2,bd=1e9;for(let l=0;l<LANES;l++){const d=Math.abs(y-(groundY(x)+LANE_DY[1]+(l-1)*Math.max(40,(LANE_DY[2]-LANE_DY[0])/2)));if(d<bd){bd=d;b=l;}}return b;}; // the lane nearest the pointer
-const overField=e=>document.elementFromPoint(e.clientX,e.clientY)===cv; // the bare field, not the dock or a bar over it
 const unpress=()=>document.querySelectorAll("#units .down").forEach(b=>b.classList.remove("down"));
-addEventListener("pointermove",e=>{if(drag&&e.pointerId!==drag.id)return;
-  if(drag&&!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>14){drag.moved=true;unpress();place={i:drag.i,merge:drag.merge,x:null};
-    document.querySelectorAll("#units .hc").forEach((b,i)=>{const on=i===place.i;b.classList.toggle("armed",on);b.classList.toggle("am",on&&place.merge);b.classList.toggle("as",on&&!place.merge);});} // only a class changes: rebuilding the cards would delete the one under the finger, and some phones then drop the drag
-  if(drag&&drag.moved&&overField(e))drag.out=true;
-  if(place){const w=world(e);place.x=overField(e)&&w[0]<=WW/2?w[0]:null;place.lane=laneAt(w[0],w[1]);}});
-addEventListener("pointerup",e=>{const d=drag;if(!d||e.pointerId!==d.id)return;drag=null;unpress();if(state!=="play")return;
-  if(!d.out&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<40){ // a rolling tap is still a tap
-    if(d.moved)place=d.was;else if(e.pointerType==="touch"&&performance.now()-d.t>500){const b=$("h_"+d.i);if(b)toast(b.title);return;} // held: read the card
-    armCard(d.i,d.merge);return;}
-  if(overField(e)){if(dropAt(e,d.i,d.merge))return;if(!d.field&&!R.first)place=null;}else place=null; // let go over the dock: put back. A refused tap stays picked; a refused drag does not
-  renderHand();});
-addEventListener("pointercancel",e=>{if(!drag||e.pointerId!==drag.id)return;if(drag.moved)place=null;drag=null;unpress();if(state==="play"&&M)renderHand();});
-for(const id of["dock","top"])$(id).addEventListener("pointerdown",e=>{if(place&&!drag&&!e.target.closest("button")){place=null;renderHand();}});
+addEventListener("pointerup",e=>{const d=drag;if(!d||e.pointerId!==d.id)return;drag=null;unpress();if(state!=="play"||Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>40)return; // a rolling tap is still a tap; slide off the card to cancel
+  if(e.pointerType==="touch"&&performance.now()-d.t>500){const b=$("h_"+d.i);if(b)toast(b.title);return;} // held: read the card
+  playCard(0,d.i,d.merge);});
+addEventListener("pointercancel",e=>{if(drag&&e.pointerId===drag.id){drag=null;unpress();}});
 cv.addEventListener("pointermove",e=>{if(aim)aim.x=world(e)[0];});
 cv.addEventListener("pointerdown",e=>{if(state!=="play"||e.button>0)return;
-  if(drag&&!drag.moved){place={i:drag.i,merge:drag.merge,x:null};drag=null;unpress();} // the other thumb is still on the card
-  if(place&&!drag){const w=world(e);place.x=w[0]<=WW/2?w[0]:null;place.lane=laneAt(...w);drag={id:e.pointerId,i:place.i,merge:place.merge,sx:e.clientX,sy:e.clientY,moved:true,out:true,field:true};return;} // it lands when the finger lifts, so you can aim, or slide to the dock to cancel
   if(!aim)return;const[x]=world(e);cast(0,aim.type,x);renderDock();});
 addEventListener("contextmenu",e=>{if(e.target.tagName!=="INPUT")e.preventDefault();});addEventListener("dragstart",e=>e.preventDefault());
-cv.addEventListener("contextmenu",e=>{if(drag&&e.pointerType!=="mouse")return;drag=null;aim=null;if(place){place=null;renderHand();}});
+cv.addEventListener("contextmenu",e=>{if(drag&&e.pointerType!=="mouse")return;drag=null;unpress();aim=null;});
 addEventListener("keydown",e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;if(state==="pause"&&/^(p|escape)$/i.test(e.key)){$("resume").click();return;}
   if(state!=="play")return;
-  if(place&&(e.key==="ArrowLeft"||e.key==="ArrowRight")&&SP[M.pl[0].hand[place.i]]){place.x=deployX(0,(place.x??R.bases[0].x+40)+(e.key==="ArrowLeft"?-40:40));place.t=R.t;e.preventDefault();return;} // a picked card moves along the field; Enter drops it
-  if(e.key==="Enter"&&place&&place.x!=null){e.preventDefault();playCard(0,place.i,place.merge,place.x,0);return;}
-  if(e.key==="Escape"){aim=null;if(place){place=null;renderHand();}return;}
+  if(e.key==="Escape"){aim=null;return;}
   if(e.key==="p"||e.key==="P"){pause();return;}
   if(e.key==="a"||e.key==="A"){setAuto(!autoOn);return;}
   if(e.key==="r"||e.key==="R"){askRefresh();return;}
-  const d=/^Digit(\d)$/.exec(e.code),i=d?+d[1]-1:+e.key-1;if(i>=0&&i<KC.hand){armCard(i,e.shiftKey);return;} // a number picks the card (again: send it from the nest); Shift+number merges
+  const d=/^Digit(\d)$/.exec(e.code),i=d?+d[1]-1:+e.key-1;if(i>=0&&i<KC.hand){playCard(0,i,e.shiftKey);return;} // a number sends the card; Shift+number merges
 });
 const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem("anthold-"+k);localStorage.setItem("anthold-"+k,v);}catch(e){return null;}}; // one remembered setting
 let vibOn=pref("vibrate")!=="off";const buzz=n=>{if(vibOn)try{navigator.vibrate&&navigator.vibrate(n);}catch(e){}};
@@ -3816,7 +3776,7 @@ const mark=()=>{try{if(!(history.state&&history.state.m))history.pushState({m:1}
 addEventListener("popstate",()=>{if(state==="play"||state==="pause"){mark();pause();}});
 const helpUI=on=>{$("pzT").textContent=on?"How to play":"Paused";$("pQuit").hidden=$("pzH").hidden=on;$("resume").textContent=on?"Back":"Resume";}; // the pause page doubles as the menu's help page
 $("helpBtn").onclick=()=>{helpUI(true);show("pause");$("resume").focus();};
-function pause(){if(state!=="play")return;if(M&&M.online){toast("An online match can't be paused");return;}state="pause";awake(false);helpUI(false);$("toast").hidden=true;place=null;drag=null;aim=null;show("pause");$("resume").focus();}
+function pause(){if(state!=="play")return;if(M&&M.online){toast("An online match can't be paused");return;}state="pause";awake(false);helpUI(false);$("toast").hidden=true;drag=null;aim=null;show("pause");$("resume").focus();}
 {const b=$("musBtn"),paint=()=>{b.textContent="Music "+(musOn?"on":"off");};setTimeout(paint);b.onclick=()=>{musOn=!musOn;pref("music",musOn?"on":"off");paint();};}
 {const b=$("shakeBtn"),paint=()=>{b.textContent="Shake "+(shakeOff?"off":"on");};paint();b.onclick=()=>{shakeOff=!shakeOff;pref("shake",shakeOff?"off":"on");paint();};}
 $("sndMenu").onclick=$("sndBtn").onclick=$("sndPause").onclick=()=>setSound(!soundOn);
@@ -3921,7 +3881,7 @@ function netTick(){ // every frame, both seats
     const g=NET.gp;
     if(state==="draft"&&NET.ready===M.round&&g&&g.d&&g.d.rd===M.round){netDraftIn(M.pl[1],g.d);startRound();}
     if(state==="play"&&g&&Array.isArray(g.i))for(const o of g.i)if(Array.isArray(o)&&o[0]>NET.inSeq){NET.inSeq=o[0];
-      if(o[1]==="p"&&(o[2]|0)===o[2]&&o[2]>=0&&o[2]<KC.hand)playCard(1,o[2],!!o[3],typeof o[4]==="number"&&o[4]>=0?o[4]:undefined,o[5]===0||o[5]===1||o[5]===2?o[5]:undefined);
+      if(o[1]==="p"&&(o[2]|0)===o[2]&&o[2]>=0&&o[2]<KC.hand)playCard(1,o[2],!!o[3]);
       else if(o[1]==="r")refreshHand(1);
       else if(o[1]==="c"&&DIS[o[2]])cast(1,o[2],mx(+o[3]||0));else if(o[1]==="s")callSwarm(1);else if(o[1]==="a")M.pl[1].auto=!!o[2];else if(o[1]==="k"&&TACS[o[2]]&&!(R.clash&&!R.clash.done))R.tac[1]=o[2];}
     const ph=state==="draft"?"draft":R&&(state==="play"||state==="rend")?"play":"lobby";
